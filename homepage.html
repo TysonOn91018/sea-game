@@ -3,28 +3,23 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <title>KAIHATSU · 海底工厂展示</title><link rel="icon" href="data:,">
- <link rel="stylesheet" href="homepage.css?v=1.0.216">
+ <link rel="stylesheet" href="homepage.css?v=1.0.217">
 </head>
 <body class="world-display">
  <main id="worldViewport" class="world-viewport" aria-label="海底工厂地图，可拖动查看">
   <div id="worldScene" class="world-scene"><div id="worldCanvas" class="world-canvas"><div id="worldFactories" class="world-factories"></div></div></div>
  </main>
- <div class="world-controls">
-  <span class="world-room">大家的海底世界</span>
-  <span id="connectionStatus" class="world-status" role="status">连接中…</span>
-  <button id="shareRoom" class="world-button" type="button">打开游戏</button>
- </div>
+ <img class="world-logo" src="img/homepage/logo.svg?v=1.0.217" alt="海発 KAIHATSU">
+ <span id="connectionStatus" class="world-sr-only" role="status">连接中…</span>
  <section id="worldEmpty" class="world-empty">
   <span class="world-eyebrow">KAIHATSU · 一起建设海底世界</span>
   <h1>等待第一座工厂升起</h1>
   <p>打开游戏，完成你的工厂建造。<br>你的工厂就会出现在这片海里。</p>
   <button id="emptyShareRoom" class="world-button world-button-pink" type="button">打开游戏</button>
  </section>
- <div id="factoryNotification" class="world-notification" role="status" aria-live="polite" aria-atomic="true" hidden>
-  <span id="notificationText">新工厂建成了！</span>
- </div>
+ <div id="factoryNotification" class="world-notifications" role="log" aria-live="polite" aria-label="新工厂通知"></div>
  <div class="world-footer"><span id="factoryCount">0 座工厂</span><span id="mapHint">地图自动适配窗口</span></div>
- <script src="firebase-config.js?v=1.0.216"></script>
- <script src="firebase-world.js?v=1.0.216"></script>
- <script src="homepage.js?v=1.0.216"></script>
+ <script src="firebase-config.js?v=1.0.217"></script>
+ <script src="firebase-world.js?v=1.0.217"></script>
+ <script src="homepage.js?v=1.0.217"></script>
 </body></html>

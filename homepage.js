@@ -42,22 +42,30 @@
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  entry.card.title=entry.card.getAttribute('aria-label');
-  const source=`img/homepage/${factory.type}.svg?v=1.0.216`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.217`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){entry.card.classList.add('is-new','is-rising');later(()=>entry.card.classList.remove('is-rising'),3000);later(()=>entry.card.classList.remove('is-new'),7500)}
   updateCount();return entry;
  }
+ function notifyFactory(factory){
+  const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.217';star.alt='';
+  const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
+  notice.append(star,label);stack.append(notice);
+  while(stack.children.length>3)stack.firstElementChild.remove();
+  later(()=>notice.remove(),10000);
+ }
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.216`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.217`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
-  $('notificationText').textContent='新工厂建成了！';$('factoryNotification').hidden=false;
-  entry.card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest',inline:'center'});
+  notifyFactory(factory);
+  const viewport=$('worldViewport'),page=Math.floor([...factories.keys()].indexOf(factory.id)/positions.length);
+  viewport.scrollTo({left:page*viewport.clientWidth,top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?800:3800;
-  later(()=>{$('factoryNotification').hidden=true;busy=false;celebrateNext()},duration);
+  later(()=>{busy=false;celebrateNext()},duration);
  }
  function receive(kind,factory){
   if(kind==='factory_updated'){
@@ -75,7 +83,7 @@
    initial(items){
     connectionGeneration++;for(const timer of timers)clearTimeout(timer);timers.clear();
     queue=[];queued.clear();busy=false;factories.clear();
-    $('worldFactories').replaceChildren();fitScene(0);$('factoryNotification').hidden=true;
+    $('worldFactories').replaceChildren();fitScene(0);$('factoryNotification').replaceChildren();
     for(const factory of items)renderFactory(factory);updateCount();
    },
    event:receive,
@@ -85,7 +93,7 @@
   });
  }
  function openGame(){window.open('index.html','_blank','noopener')}
- $('shareRoom').onclick=openGame;$('emptyShareRoom').onclick=openGame;
+ $('emptyShareRoom').onclick=openGame;
  const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('room');history.replaceState(null,'',cleanUrl);
  document.addEventListener('visibilitychange',celebrateNext);
  let drag=null;const viewport=$('worldViewport');
