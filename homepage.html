@@ -3,11 +3,20 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <title>KAIHATSU · 海底工厂展示</title><link rel="icon" href="data:,">
- <link rel="stylesheet" href="homepage.css?v=1.0.218">
+ <link rel="stylesheet" href="homepage.css?v=1.0.219">
 </head>
 <body class="world-display">
  <main id="worldViewport" class="world-viewport" aria-label="海底工厂地图，可拖动查看">
   <div class="sea-ambient" aria-hidden="true">
+   <div class="sea-creatures">
+    <div class="sea-swimmer sea-fish-orange"><img src="img/homepage/reef-fish.svg?v=1.0.219" alt=""></div>
+    <div class="sea-swimmer sea-fish-blue"><img src="img/homepage/blue-fish.svg?v=1.0.219" alt=""></div>
+    <div class="sea-swimmer sea-turtle"><img src="img/homepage/turtle.svg?v=1.0.219" alt=""></div>
+    <div class="sea-jelly sea-jelly-pink"><div class="jelly-bell"><i></i><i></i></div><div class="jelly-arms"><i></i><i></i><i></i><i></i></div></div>
+    <div class="sea-jelly sea-jelly-lilac"><div class="jelly-bell"><i></i><i></i></div><div class="jelly-arms"><i></i><i></i><i></i><i></i></div></div>
+    <div class="sea-kelp sea-kelp-left"><i></i><i></i><i></i><i></i></div>
+    <div class="sea-kelp sea-kelp-right"><i></i><i></i><i></i><i></i></div>
+   </div>
    <div class="sea-rays"><i></i><i></i><i></i></div>
    <div class="sea-shimmer"></div>
    <div id="seaBubbles" class="sea-bubbles"></div>
@@ -16,7 +25,8 @@
   </div>
   <div id="worldScene" class="world-scene"><div id="worldCanvas" class="world-canvas"><div id="worldFactories" class="world-factories"></div></div></div>
  </main>
- <img class="world-logo" src="img/homepage/logo.svg?v=1.0.218" alt="海発 KAIHATSU">
+ <div id="seaRipples" class="sea-ripples" aria-hidden="true"></div>
+ <img class="world-logo" src="img/homepage/logo.svg?v=1.0.219" alt="海発 KAIHATSU">
  <span id="connectionStatus" class="world-sr-only" role="status">连接中…</span>
  <section id="worldEmpty" class="world-empty">
   <span class="world-eyebrow">KAIHATSU · 一起建设海底世界</span>
@@ -26,7 +36,7 @@
  </section>
  <div id="factoryNotification" class="world-notifications" role="log" aria-live="polite" aria-label="新工厂通知"></div>
  <div class="world-footer"><span id="factoryCount">0 座工厂</span><span id="mapHint">地图自动适配窗口</span></div>
- <script src="firebase-config.js?v=1.0.218"></script>
- <script src="firebase-world.js?v=1.0.218"></script>
- <script src="homepage.js?v=1.0.218"></script>
+ <script src="firebase-config.js?v=1.0.219"></script>
+ <script src="firebase-world.js?v=1.0.219"></script>
+ <script src="homepage.js?v=1.0.219"></script>
 </body></html>

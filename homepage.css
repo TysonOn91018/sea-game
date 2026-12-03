@@ -1,6 +1,6 @@
 :root{font-family:"Hiragino Maru Gothic ProN","Microsoft YaHei",system-ui,sans-serif;color:#243c46;--sea-cream:#fff9df;--sea-pink:#ef8cbc;--sea-blue:#65aace;--sea-ink:#26353d}
 *{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,article:focus-visible{outline:3px solid #1b688e;outline-offset:4px}[hidden]{display:none!important}
- .world-display{background:linear-gradient(#fff8df 0%,#b8e9fa 20%,#79bfe9 100%)}.world-viewport{position:fixed;inset:0;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#70acc6 #c6edf7;cursor:grab;touch-action:pan-x;background:#b8e9fa url('img/homepage/sea-background.svg?v=1.0.218') center top/cover no-repeat}
+ .world-display{background:linear-gradient(#fff8df 0%,#b8e9fa 20%,#79bfe9 100%)}.world-viewport{position:fixed;inset:0;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#70acc6 #c6edf7;cursor:grab;touch-action:pan-x;background:#b8e9fa url('img/homepage/sea-background.svg?v=1.0.219') center top/cover no-repeat}
 .world-viewport.is-dragging{cursor:grabbing;user-select:none}.world-scene{position:relative;flex:none;margin:auto;width:100%;height:100%;isolation:isolate}.world-canvas{position:absolute;left:0;top:0;width:1440px;height:1024px;transform-origin:top left;overflow:hidden}
 .world-factories{position:absolute;inset:0}.world-factory{position:absolute;width:218px;height:522px;transform:translateX(-50%);margin:0;outline-offset:-4px;overflow:visible}
 .world-factory img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
@@ -19,7 +19,7 @@
 @keyframes notification-in{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
 .world-footer{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:24px;right:24px;z-index:3;display:flex;justify-content:space-between;pointer-events:none;font-size:12px;color:#fff;text-shadow:0 1px 3px #33627a}.world-footer span:first-child{font-weight:700}
 .world-dialog{width:min(460px,calc(100vw - 32px));max-height:90dvh;overflow:auto;border:1px solid #334a54;border-radius:26px;padding:30px;background:#fff9eb;color:#29434e;box-shadow:0 5px 0 #26353d;margin:auto}.world-dialog::backdrop{background:#294d6266}.world-dialog h2{font-size:24px;margin:12px 0}.world-dialog p{line-height:1.7}.world-dialog label{display:block;font-size:13px;margin:16px 0 8px;color:#5e7b86}.dialog-close{position:absolute;right:13px;top:10px;border:0;background:transparent;font-size:28px;color:#607b86;min-width:38px;min-height:38px}.join-link-row{display:flex;gap:9px}.join-link-row input{min-width:0;flex:1;border:1px solid #a4bac0;border-radius:12px;padding:11px;background:#fffef9;color:#314c57;font-size:14px}.share-room-code strong{font-size:22px;letter-spacing:.2em;margin-left:12px}.world-text-button{border:0;background:none;padding:16px 0 0;color:#577e8d;text-decoration:underline;font-size:13px}.form-message{font-size:13px;color:#a75264;min-height:22px;margin:12px 0 0}
-.join-page{display:grid;place-items:center;background:#c0eafa url('img/homepage/sea-background.svg?v=1.0.218') center/cover no-repeat;overflow:auto;padding:24px}.join-card{position:relative;width:min(430px,100%);border:1px solid #2e4854;border-radius:28px;background:#fff9eaf5;padding:30px;box-shadow:0 5px 0 #314a56}.join-card h1{font-size:26px;margin:12px 0}.join-card p{font-size:14px;line-height:1.8;color:#607d89}.join-card label{display:block;margin:20px 0 8px;font-size:14px;font-weight:700}.join-card input{width:100%;padding:13px;border:1px solid #93afb9;border-radius:13px;background:#fffef9;font-size:17px;color:#274b5b}.join-card button[type=submit]{width:100%;margin-top:26px}.join-card small{display:block;margin-top:18px;color:#67818b;line-height:1.7}.join-card a{color:#557c8e}
+.join-page{display:grid;place-items:center;background:#c0eafa url('img/homepage/sea-background.svg?v=1.0.219') center/cover no-repeat;overflow:auto;padding:24px}.join-card{position:relative;width:min(430px,100%);border:1px solid #2e4854;border-radius:28px;background:#fff9eaf5;padding:30px;box-shadow:0 5px 0 #314a56}.join-card h1{font-size:26px;margin:12px 0}.join-card p{font-size:14px;line-height:1.8;color:#607d89}.join-card label{display:block;margin:20px 0 8px;font-size:14px;font-weight:700}.join-card input{width:100%;padding:13px;border:1px solid #93afb9;border-radius:13px;background:#fffef9;font-size:17px;color:#274b5b}.join-card button[type=submit]{width:100%;margin-top:26px}.join-card small{display:block;margin-top:18px;color:#67818b;line-height:1.7}.join-card a{color:#557c8e}
 @media(prefers-reduced-motion:reduce){.world-factory.is-rising,.world-factory.is-rising .factory-name,.world-notification{animation:none}.factory-body::before{transition:none}}
 
 /* Quiet underwater atmosphere, behind factories and outside all input handling. */
@@ -45,3 +45,36 @@
 @keyframes sea-fish-bob{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
 .sea-paused .sea-ambient *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.sea-ambient *{animation:none!important}.sea-bubbles,.sea-school{display:none}.sea-rays{opacity:.1}.sea-shimmer{opacity:.25}}
+
+/* Distinct reef visitors and a gentle response when the water is touched. */
+.sea-creatures{position:absolute;inset:0}
+.sea-swimmer{position:absolute;left:-160px;top:28%;width:76px;opacity:.85;animation:reef-cross 34s linear -12s infinite}
+.sea-swimmer img{display:block;width:100%;height:auto;animation:reef-fin 2.6s ease-in-out infinite alternate;transform-origin:30% 50%}
+.sea-fish-blue{top:62%;width:61px;animation-duration:41s;animation-delay:-30s}
+.sea-fish-blue img{animation-delay:-1.3s}
+.sea-turtle{top:76%;width:100px;opacity:.7;animation-duration:66s;animation-delay:-25s}
+.sea-turtle img{animation-duration:5s}
+.sea-jelly{position:absolute;left:9%;top:48%;width:62px;height:118px;opacity:.7;--jelly:#f1b8de;--jelly-edge:#ac96c5;animation:jelly-drift 13s ease-in-out infinite alternate}
+.sea-jelly-lilac{left:63%;top:30%;scale:.72;--jelly:#c7c2ef;--jelly-edge:#9ca3ce;animation-duration:17s;animation-delay:-8s}
+.jelly-bell{position:absolute;top:0;left:0;width:100%;height:45px;border:1.5px solid var(--jelly-edge);border-radius:55% 55% 25% 25%;background:radial-gradient(ellipse at 30% 25%,#fff9,transparent 42%),linear-gradient(var(--jelly),#eefaff99);animation:jelly-pulse 3.5s ease-in-out infinite;transform-origin:50% 100%}
+.jelly-bell i{position:absolute;top:26px;left:21px;width:3px;height:4px;border-radius:50%;background:#7c749e}
+.jelly-bell i+i{left:38px}
+.jelly-arms{position:absolute;top:42px;left:0;width:100%;height:68px}
+.jelly-arms i{position:absolute;top:0;left:13px;width:8px;height:58px;border-left:2px solid var(--jelly-edge);border-radius:50%;transform-origin:50% 0;animation:jelly-arm 3.5s ease-in-out infinite alternate}
+.jelly-arms i:nth-child(2){left:25px;height:70px;animation-delay:-1s}.jelly-arms i:nth-child(3){left:37px;height:62px;animation-delay:-2s}.jelly-arms i:nth-child(4){left:48px;height:46px;animation-delay:-.5s}
+.sea-kelp{position:absolute;bottom:-18px;left:15%;width:66px;height:140px;opacity:.65;transform-origin:50% 100%;animation:kelp-sway 7s ease-in-out infinite alternate}
+.sea-kelp-right{left:auto;right:6%;height:180px;scale:.85;animation-delay:-4s;animation-duration:9s}
+.sea-kelp::before{content:'';position:absolute;left:30px;bottom:0;width:3px;height:95%;background:#66a99c;border-radius:50%}
+.sea-kelp i{position:absolute;left:8px;bottom:26px;width:29px;height:57px;border-radius:85% 0 85% 0;background:linear-gradient(45deg,#76b9aa,#a1d8b0);transform:rotate(-30deg);transform-origin:100% 100%}
+.sea-kelp i:nth-child(2){left:30px;bottom:52px;transform:rotate(30deg) scaleX(-1)}.sea-kelp i:nth-child(3){bottom:78px;scale:.85}.sea-kelp i:nth-child(4){left:30px;bottom:104px;transform:rotate(30deg) scaleX(-1);scale:.7}
+.sea-ripples{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.sea-ripple{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border:2px solid #efffffbd;border-radius:50%;animation:water-touch 1.6s ease-out both}
+.sea-ripple::after{content:'';position:absolute;inset:16px;border:1px solid #fff9;border-radius:50%}
+@keyframes reef-cross{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 320px))}}
+@keyframes reef-fin{from{transform:translateY(-7px) rotate(-3deg)}to{transform:translateY(7px) rotate(3deg)}}
+@keyframes jelly-drift{from{transform:translate(0,18px) rotate(-4deg)}to{transform:translate(22px,-25px) rotate(5deg)}}
+@keyframes jelly-pulse{0%,100%{transform:scale(1,.93)}50%{transform:scale(.92,1.07)}}
+@keyframes jelly-arm{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes kelp-sway{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@keyframes water-touch{from{transform:scale(.15);opacity:.9}to{transform:scale(2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sea-swimmer,.sea-jelly,.sea-kelp,.sea-ripple{display:none}}

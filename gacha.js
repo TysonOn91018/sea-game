@@ -39,7 +39,7 @@ function renderGacha(){
  setText($('gachaBalance'),number(state.coins));
  const color=state.gachaColor||0;
  for(const [el,file] of [[$('gachaEjected'),`capsule-${color}`],[$('gachaCapsuleButton').querySelector('img'),`capsule-${color}`],[$('gachaCapsuleTop'),`capsule-top-${color}`],[$('gachaCapsuleBottom'),`capsule-bottom-${color}`]]){
-  const src=`img/gacha/${file}.svg?v=1.0.218`;if(el.getAttribute('src')!==src)el.src=src;
+  const src=`img/gacha/${file}.svg?v=1.0.219`;if(el.getAttribute('src')!==src)el.src=src;
  }
  setText($('gachaPrice'),gachaCopy('每次 100 金币 · 服装等概率抽取','1回100コイン・各アイテム同確率','100 coins per draw · equal odds'));
  $('gachaMachineRig').hidden=!(machine||spinning);$('gachaEjected').hidden=!spinning;$('gachaCapsuleButton').hidden=!capsule;$('gachaResult').hidden=!(result||opening);

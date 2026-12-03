@@ -17,7 +17,7 @@
    const page=Math.floor(index/positions.length),[x]=positions[index%positions.length];
    entry.card.style.left=`${(x+page)*scenePageWidth}px`;index++;
   }
-  $('mapHint').textContent=pages>1?'左右拖动，看看大家的工厂':'地图自动适配窗口';
+  $('mapHint').textContent=pages>1?'拖动探索 · 点击海水泛起涟漪':'点击海水，泛起涟漪';
  }
  const positions=[[.15,.24],[.44,.35],[.27,.55],[.59,.59],[.72,.28],[.84,.66],[.90,.48]];
  // Ambient sea motion uses a fixed number of CSS animations, without a render loop.
@@ -52,14 +52,14 @@
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  const source=`img/homepage/${factory.type}.svg?v=1.0.218`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.219`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){entry.card.classList.add('is-new','is-rising');later(()=>entry.card.classList.remove('is-rising'),3000);later(()=>entry.card.classList.remove('is-new'),7500)}
   updateCount();return entry;
  }
  function notifyFactory(factory){
   const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
-  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.218';star.alt='';
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.219';star.alt='';
   const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
   notice.append(star,label);stack.append(notice);
   while(stack.children.length>3)stack.firstElementChild.remove();
@@ -68,7 +68,7 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.218`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.219`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   notifyFactory(factory);
@@ -109,6 +109,18 @@
  let drag=null;const viewport=$('worldViewport');
  viewport.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.setPointerCapture(event.pointerId);viewport.classList.add('is-dragging')});
  viewport.addEventListener('pointermove',event=>{if(!drag)return;viewport.scrollLeft=drag.left+drag.x-event.clientX;viewport.scrollTop=drag.top+drag.y-event.clientY});
+ // Distinguish taps from dragging the map. Keep transient effects bounded.
+ let waterTouch=null;
+ viewport.addEventListener('pointerdown',event=>{if(event.button!==0)return;waterTouch={x:event.clientX,y:event.clientY,id:event.pointerId}});
+ viewport.addEventListener('pointercancel',()=>{waterTouch=null});
+ viewport.addEventListener('pointerup',event=>{
+  const start=waterTouch;waterTouch=null;
+  if(!start||event.pointerId!==start.id||Math.hypot(event.clientX-start.x,event.clientY-start.y)>8||event.clientY<innerHeight*.16||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const layer=$('seaRipples'),ripple=document.createElement('i');ripple.className='sea-ripple';
+  ripple.style.left=`${event.clientX}px`;ripple.style.top=`${event.clientY}px`;layer.append(ripple);
+  while(layer.children.length>6)layer.firstElementChild.remove();
+  setTimeout(()=>ripple.remove(),1700);
+ });
  const endDrag=()=>{drag=null;viewport.classList.remove('is-dragging')};viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
  window.addEventListener('pagehide',()=>{stream?.();stream=null});
  window.addEventListener('resize',()=>fitScene());
