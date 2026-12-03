@@ -1,0 +1,106 @@
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id), factories=new Map(),queued=new Set(),timers=new Set();
+ let stream=null,busy=false,queue=[],connectionGeneration=0;
+ const designWidth=1440,designHeight=1024;
+ let scenePageWidth=designWidth;
+ function fitScene(count=factories.size){
+  const viewport=$('worldViewport'),pages=Math.max(1,Math.ceil(count/positions.length));
+  const scale=Math.min(viewport.clientWidth/designWidth,viewport.clientHeight/designHeight);
+  scenePageWidth=viewport.clientWidth/scale;
+  $('worldScene').style.width=`${pages*viewport.clientWidth}px`;
+  $('worldScene').style.height=`${viewport.clientHeight}px`;
+  $('worldCanvas').style.height=`${viewport.clientHeight/scale}px`;
+  $('worldCanvas').style.width=`${pages*scenePageWidth}px`;
+  $('worldCanvas').style.transform=`scale(${scale})`;
+  let index=0;for(const entry of factories.values()){
+   const page=Math.floor(index/positions.length),[x]=positions[index%positions.length];
+   entry.card.style.left=`${(x+page)*scenePageWidth}px`;index++;
+  }
+  $('mapHint').textContent=pages>1?'左右拖动，看看大家的工厂':'地图自动适配窗口';
+ }
+ const positions=[[.15,.24],[.44,.35],[.27,.55],[.59,.59],[.72,.28],[.84,.66],[.90,.48]];
+ const products={apple:'苹果工厂',juice:'苹果汁工厂',computer:'电脑工厂'};
+ const later=(fn,delay)=>{const timer=setTimeout(()=>{timers.delete(timer);fn()},delay);timers.add(timer);return timer};
+ function status(message,state){$('connectionStatus').textContent=message;$('connectionStatus').dataset.state=state}
+ function updateCount(){const count=factories.size;$('factoryCount').textContent=`${count} 座工厂`;$('worldEmpty').hidden=count>0}
+ function place(card,index){
+  const page=Math.floor(index/positions.length),[x,y]=positions[index%positions.length];
+  fitScene(index+1);
+  card.style.left=`${(x+page)*scenePageWidth}px`;card.style.top=`${y*100}%`;
+ }
+ function renderFactory(factory,animate=false){
+  let entry=factories.get(factory.id);
+  if(!entry){
+   const card=document.createElement('article');card.className='world-factory';card.tabIndex=0;
+   card.dataset.factoryId=factory.id;
+   const body=document.createElement('div');body.className='factory-body';
+   const image=document.createElement('img');image.alt='';image.draggable=false;image.loading=animate?'eager':'lazy';image.decoding='async';
+   const name=document.createElement('span');name.className='factory-name';
+   body.append(image);card.append(body,name);place(card,factories.size);$('worldFactories').append(card);
+   entry={card,image,name};factories.set(factory.id,entry);
+  }
+  entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
+  entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
+  entry.card.title=entry.card.getAttribute('aria-label');
+  const source=`img/homepage/${factory.type}.svg?v=1.0.215`;
+  if(entry.image.getAttribute('src')!==source)entry.image.src=source;
+  if(animate){entry.card.classList.add('is-new','is-rising');later(()=>entry.card.classList.remove('is-rising'),3000);later(()=>entry.card.classList.remove('is-new'),7500)}
+  updateCount();return entry;
+ }
+ async function celebrateNext(){
+  if(busy||!queue.length||document.hidden)return;
+  busy=true;const factory=queue.shift();
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.215`;
+  await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
+  const entry=renderFactory(factory,true);
+  $('notificationText').textContent='新工厂建成了！';$('factoryNotification').hidden=false;
+  entry.card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest',inline:'center'});
+  const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?800:3800;
+  later(()=>{$('factoryNotification').hidden=true;busy=false;celebrateNext()},duration);
+ }
+ function receive(kind,factory){
+  if(kind==='factory_updated'){
+   const pending=queue.find(item=>item.id===factory.id);if(pending)Object.assign(pending,factory);
+   if(factories.has(factory.id))renderFactory(factory);
+   return;
+  }
+  if(factories.has(factory.id)||queued.has(factory.id))return;
+  queued.add(factory.id);queue.push(factory);celebrateNext();
+ }
+ async function connect(){
+  status('连接中…','connecting');
+  if(stream)stream();
+  stream=await window.factoryCloud.subscribe({
+   initial(items){
+    connectionGeneration++;for(const timer of timers)clearTimeout(timer);timers.clear();
+    queue=[];queued.clear();busy=false;factories.clear();
+    $('worldFactories').replaceChildren();fitScene(0);$('factoryNotification').hidden=true;
+    for(const factory of items)renderFactory(factory);updateCount();
+   },
+   event:receive,
+   remove(id){const entry=factories.get(id);entry?.card.remove();factories.delete(id);updateCount();fitScene()},
+   status,
+   error(error){status('连接失败','error');$('worldEmpty').querySelector('p').textContent=`云端连接失败：${error.message}`}
+  });
+ }
+ function openGame(){window.open('index.html','_blank','noopener')}
+ $('shareRoom').onclick=openGame;$('emptyShareRoom').onclick=openGame;
+ const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('room');history.replaceState(null,'',cleanUrl);
+ document.addEventListener('visibilitychange',celebrateNext);
+ let drag=null;const viewport=$('worldViewport');
+ viewport.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};viewport.setPointerCapture(event.pointerId);viewport.classList.add('is-dragging')});
+ viewport.addEventListener('pointermove',event=>{if(!drag)return;viewport.scrollLeft=drag.left+drag.x-event.clientX;viewport.scrollTop=drag.top+drag.y-event.clientY});
+ const endDrag=()=>{drag=null;viewport.classList.remove('is-dragging')};viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
+ window.addEventListener('pagehide',()=>{stream?.();stream=null});
+ window.addEventListener('resize',()=>fitScene());
+ fitScene();
+ window.addEventListener('pageshow',event=>{if(event.persisted)start()});
+ async function start(){
+  try{await connect()}catch(error){
+   status(window.factoryCloud?.configured?'连接失败':'等待 Firebase 配置','error');
+   $('worldEmpty').querySelector('p').textContent=error.message;
+  }
+ }
+ start();
+})();
