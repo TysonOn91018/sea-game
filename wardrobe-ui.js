@@ -20,7 +20,7 @@ const wardrobeNav=document.createElement('nav');wardrobeNav.id='wardrobeCategory
 for(const id of wardrobeCategoryOrder){
  const group=WARDROBE_CATEGORIES.find(group=>group.id===id);if(!group)continue;
  const button=document.createElement('button');button.type='button';button.dataset.category=id;button.setAttribute('aria-label',t(group.name));button.title=t(group.name);button.setAttribute('aria-pressed','false');
- const img=document.createElement('img');img.alt='';img.src=['suit','skin','helmet','neck','shirt','outerwear','pants'].includes(id)?`img/closet/${id}.svg?v=1.0.221`:group.items.find(item=>item.id)?.icon;
+ const img=document.createElement('img');img.alt='';img.src=['suit','skin','helmet','neck','shirt','outerwear','pants'].includes(id)?`img/closet/${id}.svg?v=1.0.222`:group.items.find(item=>item.id)?.icon;
  button.append(img);button.onclick=()=>chooseWardrobeCategory(id);wardrobeNav.append(button);
 }
 $('wardrobeScroll').before(wardrobeNav);
@@ -70,5 +70,5 @@ undo.onclick=()=>{
  const fish=document.querySelector('.fish-character')?.contentWindow;if(!fish?.characterWardrobeReady?.()||!wardrobeHistory.length)return;
  state.outfit=fish.restoreCharacterOutfit(sanitizeWardrobeOutfit(wardrobeHistory.pop()));wardrobeSelected=null;save();renderWardrobe();
 };
-$('wardrobeGacha').querySelector('img').src='img/gacha/machine.svg?v=1.0.221';
+$('wardrobeGacha').querySelector('img').src='img/gacha/machine.svg?v=1.0.222';
 renderWardrobe();
