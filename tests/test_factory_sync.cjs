@@ -31,3 +31,11 @@ test('cloud errors preserve pending work and retry',async()=>{
 test('missing configuration preserves builds without repeated network calls',async()=>{
  const a=create({configured:false});a.context.state.phase='ready';a.report();await settle();assert.equal(a.requests.length,0);assert.equal(a.job().stage,1);assert.equal(a.timers.size,0);
 });
+test('changing a name updates pending completed work without losing its stage',async()=>{
+ const a=create({online:false});a.context.state.phase='ready';a.context.state.stage=3;a.report();
+ a.context.state.phase='construction';a.storage.set('sea-game-world-name','小海');a.events['factory-player-name-changed']();
+ assert.equal(a.job().name,'小海');assert.equal(a.job().stage,3);assert.equal(a.job().renameOnly,undefined);
+});
+test('naming an unbuilt factory sends rename-only work',async()=>{
+ const a=create({online:false});a.storage.set('sea-game-world-name','小海');a.events['factory-player-name-changed']();assert.equal(a.job().renameOnly,true);
+});

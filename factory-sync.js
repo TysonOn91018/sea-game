@@ -27,6 +27,13 @@
  }
  window.reportFactoryToDisplay=publish;
  window.factoryWorldSync={getSummary:()=>({configured:!!window.factoryCloud?.configured,pending:read()?1:0,error:lastError})};
+ window.addEventListener('factory-player-name-changed',()=>{
+  if(['ready','operation'].includes(state.phase)){publish();return}
+  let name;try{name=localStorage.getItem('sea-game-world-name')?.trim().slice(0,24)}catch{}
+  if(!name)return;
+  const old=read();
+  if(write(old?{...old,name}:{name,stage:1,renameOnly:true}))flush();
+ });
  window.addEventListener('online',flush);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
  window.addEventListener('storage',event=>{if(event.key===KEY)flush()});

@@ -31,3 +31,8 @@ test('blank configuration fails clearly without loading SDK',async()=>{
  const context={window:{},load:()=>{throw Error('unexpected network')}};vm.createContext(context);vm.runInContext(source.replaceAll('import(', 'load('),context);
  assert.equal(context.window.factoryCloud.configured,false);await assert.rejects(context.window.factoryCloud.publish({stage:1}),/Firebase 尚未配置/);
 });
+test('rename-only never creates a factory and preserves an existing factory level',async()=>{
+ const a=setup();await a.cloud.publish({name:'小海',stage:1,renameOnly:true});assert.equal(a.writes(),0);
+ await a.cloud.publish({name:'小鱼',stage:3});await a.cloud.publish({name:'小海',stage:1,renameOnly:true});
+ assert.equal(a.record().name,'小海');assert.equal(a.record().stage,3);assert.equal(a.record().createdAt,a.stamp);assert.equal(a.writes(),2);
+});

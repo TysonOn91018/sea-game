@@ -43,7 +43,7 @@
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
   entry.card.title=entry.card.getAttribute('aria-label');
-  const source=`img/homepage/${factory.type}.svg?v=1.0.215`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.216`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){entry.card.classList.add('is-new','is-rising');later(()=>entry.card.classList.remove('is-rising'),3000);later(()=>entry.card.classList.remove('is-new'),7500)}
   updateCount();return entry;
@@ -51,7 +51,7 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.215`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.216`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   $('notificationText').textContent='新工厂建成了！';$('factoryNotification').hidden=false;

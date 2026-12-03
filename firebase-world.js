@@ -29,6 +29,7 @@
    const ref=s.doc(db,'factories',user.uid);
    await s.runTransaction(db,async transaction=>{
     const existing=await transaction.get(ref),old=existing.exists()?existing.data():null;
+    if(job.renameOnly&&!old)return;
     const stage=Math.max(old?.stage||1,job.stage);
     if(old&&old.stage===stage&&old.name===job.name)return;
     const record={ownerId:user.uid,name:job.name,stage,updatedAt:s.serverTimestamp()};
