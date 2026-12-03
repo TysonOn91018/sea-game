@@ -63,3 +63,9 @@ node --test tests/test_factory_sync.cjs tests/test_firebase_world.cjs
 ```
 
 目前仍需填入真实 Firebase 配置、启用匿名登录并发布规则，才能验证真实跨设备同步。SDK 使用 Firebase 官方 CDN，离线且尚未加载过 SDK 时不能建立首次连接。
+
+## 首页昼夜变化
+
+首页按查看设备的当地时间更新太阳、月亮、天空渐变和海水明暗。日出固定为 06:00，日落固定为 18:00；这是游戏化的时间表现，不使用定位，也不计算当地真实天文日出日落。每 30 秒校准，后台暂停定时器，回到页面时立即跟随当前时间。
+
+时间逻辑验证：`node --test tests/test_sky_clock.cjs`。
