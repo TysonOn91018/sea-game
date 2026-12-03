@@ -20,6 +20,16 @@
   $('mapHint').textContent=pages>1?'左右拖动，看看大家的工厂':'地图自动适配窗口';
  }
  const positions=[[.15,.24],[.44,.35],[.27,.55],[.59,.59],[.72,.28],[.84,.66],[.90,.48]];
+ // Ambient sea motion uses a fixed number of CSS animations, without a render loop.
+ const bubbleLayer=$('seaBubbles');
+ for(let i=0;i<16;i++){
+  const bubble=document.createElement('i');
+  bubble.className='sea-bubble';
+  bubble.style.cssText=`--x:${(i*37+7)%100}%;--size:${8+(i*11)%31}px;--duration:${22+(i*7)%23}s;--delay:-${(i*13)%43}s;--drift:${i%2?1:-1}`;
+  bubbleLayer.append(bubble);
+ }
+ function pauseSea(){document.body.classList.toggle('sea-paused',document.hidden)}
+ document.addEventListener('visibilitychange',pauseSea);pauseSea();
  const products={apple:'苹果工厂',juice:'苹果汁工厂',computer:'电脑工厂'};
  const later=(fn,delay)=>{const timer=setTimeout(()=>{timers.delete(timer);fn()},delay);timers.add(timer);return timer};
  function status(message,state){$('connectionStatus').textContent=message;$('connectionStatus').dataset.state=state}
@@ -42,14 +52,14 @@
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  const source=`img/homepage/${factory.type}.svg?v=1.0.217`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.218`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){entry.card.classList.add('is-new','is-rising');later(()=>entry.card.classList.remove('is-rising'),3000);later(()=>entry.card.classList.remove('is-new'),7500)}
   updateCount();return entry;
  }
  function notifyFactory(factory){
   const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
-  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.217';star.alt='';
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.218';star.alt='';
   const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
   notice.append(star,label);stack.append(notice);
   while(stack.children.length>3)stack.firstElementChild.remove();
@@ -58,7 +68,7 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.217`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.218`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   notifyFactory(factory);
