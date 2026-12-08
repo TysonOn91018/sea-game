@@ -74,7 +74,7 @@
     }else if(stage==='intro'){
       picture('7.svg');button('工場を選ぶ',180,48,1000,177,()=>go('sector'));button('見た目に戻る',54,890,190,86,()=>go('editor'));
     }else if(stage==='sector'){
-      picture('8.svg');namedHeader();button('農業を選ぶ',327,304,295,380,()=>{sector='agriculture';factory=-1;go('factory');});button('畜産業を選ぶ',751,304,295,380,()=>{sector='livestock';factory=-1;go('factory');});button('戻る',54,890,190,86,()=>go('intro'));
+      picture('8.svg');namedHeader();button('農業を選ぶ',226.5,319.5,385.65,385.65,()=>{sector='agriculture';factory=-1;go('factory');}).classList.add('sector-hit');button('畜産業を選ぶ',753.151,319.5,385.65,385.65,()=>{sector='livestock';factory=-1;go('factory');}).classList.add('sector-hit');button('戻る',54,890,190,86,()=>go('intro'));
     }else if(stage==='factory'){
       picture(`${sector}-background.svg`);namedHeader();
       const labels=sector==='agriculture'?agriculture:livestock;
