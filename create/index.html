@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>魚人のものがたり — iPad</title>
-<link rel="stylesheet" href="style.css?v=1.0.226.2">
+<link rel="stylesheet" href="style.css?v=1.0.227.2">
 </head>
 <body>
 <main class="story" aria-label="魚人のものがたり">
@@ -27,7 +27,8 @@
     <img class="six-card six-card-middle" src="assets/story-six-middle.svg?v=start-breath-2" alt="" draggable="false">
     <img class="six-card six-card-right" src="assets/story-six-right.svg?v=start-breath-2" alt="" draggable="false">
     <img class="seven-factories" src="assets/story-seven-factories.svg?v=start-breath-2" alt="" draggable="false">
-    <button class="advance-hit" id="advance" type="button" aria-label="次のページへ"></button>
+    <div class="advance-hit" id="advance" aria-hidden="true"></div>
+    <p class="story-swipe-hint" id="story-swipe-hint" role="status"></p>
     <button class="story-button-hit" id="story-button" type="button" aria-label="STORY を読む"></button>
     <div class="home-skip-cover" aria-hidden="true"></div>
     <button class="home-skip-button" id="home-skip" type="button" aria-label="ストーリーをスキップしてはじめる"><span class="home-skip-label">ストーリーを<strong>スキップ</strong>してはじめる</span><span class="home-skip-arrow" aria-hidden="true"></span></button>
@@ -40,10 +41,11 @@
   </div>
 </main>
 <dialog id="coming-soon"><p>iPad版の魚人づくりは準備中です。</p><button type="button">ストーリーに戻る</button></dialog>
-<script src="../onboarding-profile.js?v=1.0.226"></script>
+<script src="../onboarding-profile.js?v=1.0.227"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="transitions.js?v=3"></script>
-<script src="creation.js?v=1.0.226"></script>
-<script src="story.js?v=transitions-1"></script>
+<script src="creation.js?v=1.0.227"></script>
+<script src="story-swipe.js?v=1.0.227"></script>
+<script src="story.js?v=1.0.227"></script>
 </body>
 </html>
