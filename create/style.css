@@ -197,3 +197,5 @@
 @media(prefers-reduced-motion:reduce){.creation-hit.sector-hit{transition:none}}
 /* Center with explicit dimensions, without percentage translation. */
 .creation-frame{inset:0;margin:auto;translate:none;height:min(100dvh,calc(100vw * 1024 / 1366))}
+/* Hidden overflow can still auto-scroll focused buttons; clip cannot. */
+#creation,.story{overflow:clip}
