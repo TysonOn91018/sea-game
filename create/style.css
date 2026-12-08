@@ -1,0 +1,201 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#213e56;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif}.story{width:100%;height:100dvh;display:grid;place-items:center}.story-frame{container-type:inline-size;position:relative;width:min(100vw,calc(100dvh * 1366 / 1024));aspect-ratio:1366/1024;overflow:hidden;cursor:pointer;outline:none;touch-action:manipulation}.story-frame:focus-within{outline:4px solid #ffdb65;outline-offset:3px}.story-art{position:absolute;left:0;top:calc(var(--page,0) * -100%);display:block;width:100%;height:800%;max-width:none;user-select:none;pointer-events:none}.story-controls{position:absolute;right:2.2%;bottom:2.3%;display:flex;align-items:center;gap:10px;padding:5px 8px;border:1.5px solid #201b17;border-radius:30px;background:#fff9daec;box-shadow:0 0 0 3px #fff9da80;font-family:"Hiragino Sans",sans-serif;font-size:14px;color:#28211a}.story-controls button{width:34px;height:34px;border:1.5px solid #201b17;border-radius:50%;background:#ffe78a;color:#201b17;font-size:26px;line-height:1;cursor:pointer}.story-controls button:disabled{opacity:.35;cursor:default}.story-controls button:focus-visible{outline:3px solid #2b9ce8}
+@media(max-width:700px){.story-controls{gap:5px;font-size:11px}.story-controls button{width:28px;height:28px;font-size:20px}}
+
+.advance-hit,.skip-hit,.start-hit{position:absolute;border:0;background:transparent;cursor:pointer}.advance-hit{inset:0;width:100%;height:100%}.skip-hit{display:none;left:32%;top:2.3%;width:38%;height:7%}.start-hit{display:none;left:32%;top:25%;width:38%;height:52%;border-radius:50%}.story-frame[data-page="0"] .skip-hit,.story-frame[data-page="7"] .start-hit{display:block}.story-frame[data-page="7"] .advance-hit{display:none}.story-frame button:focus-visible{outline:4px solid #ffdb65;outline-offset:2px}.story-controls{z-index:2}#coming-soon{max-width:min(90vw,440px);border:2px solid #173d50;border-radius:20px;background:#fff9da;color:#173d50;text-align:center;padding:28px;font-size:20px}#coming-soon::backdrop{background:#173d5088}#coming-soon button{border:2px solid #173d50;border-radius:100px;background:#ffe78a;padding:10px 20px;font:inherit;cursor:pointer}
+
+.story-frame[data-page="0"] .story-controls{display:none}
+
+.story-button-hit{display:none;position:absolute;z-index:1;left:51.43%;top:50.05%;width:25.4%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.story-frame[data-page="0"] .story-button-hit{display:block}
+.story-button-hit::before,.story-button-hit::after{content:"";position:absolute;inset:2%;border-radius:50%;pointer-events:none;opacity:0}
+.story-button-hit.is-pressed::before{animation:story-tap-fill .36s ease-out both}
+.story-button-hit.is-pressed::after{border:2px solid rgba(255,255,255,.85);animation:story-tap-ring .42s ease-out both}
+.story-button-hit.is-pressed{animation:story-tap-press .42s ease-out both}
+@keyframes story-tap-press{0%,100%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(.965)}}
+@keyframes story-tap-fill{0%{opacity:0}30%{opacity:1;background:rgba(255,255,255,.12)}100%{opacity:0}}
+@keyframes story-tap-ring{0%{opacity:.7;transform:scale(.88)}100%{opacity:0;transform:scale(1.13)}}
+@media(prefers-reduced-motion:reduce){.story-button-hit.is-pressed,.story-button-hit.is-pressed::before,.story-button-hit.is-pressed::after{animation:none}}
+.story-frame[data-page="7"] .start-hit{z-index:2;left:51.43%;top:50.05%;width:38%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);touch-action:manipulation}
+.start-hit::before,.start-hit::after{content:"";position:absolute;inset:2%;border-radius:50%;pointer-events:none;opacity:0}
+.start-hit.is-pressed::before{animation:story-tap-fill .36s ease-out both}
+.start-hit.is-pressed::after{border:2px solid rgba(255,255,255,.85);animation:story-tap-ring .42s ease-out both}
+.start-hit.is-pressed{animation:story-tap-press .42s ease-out both}
+@media(prefers-reduced-motion:reduce){.start-hit.is-pressed,.start-hit.is-pressed::before,.start-hit.is-pressed::after{animation:none}}
+
+/* STORY 1–6: one consistent skip button; no skip on the cover or ending. */
+.home-skip-cover{display:none;position:absolute;z-index:1;left:30%;top:2%;width:42%;height:8.5%;pointer-events:none;background:#fff9da;mask-image:radial-gradient(ellipse 72% 72% at center,#000 72%,transparent 100%)}
+.story-frame[data-page="0"] .home-skip-cover{display:block}
+.story-two-copy{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;color:white;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-size:2.2cqw;font-weight:400;line-height:1.68;letter-spacing:.01em}
+.story-frame[data-page="1"] .story-two-copy{display:block}
+.story-two-top{position:absolute;right:4.5%;top:9.1%;text-align:right;white-space:nowrap}
+.story-two-bottom{position:absolute;left:5.8%;bottom:8.6%;text-align:left;white-space:nowrap}
+.story-two-copy .line{display:block;min-height:1.68em}
+.story-two-copy .letter{display:inline-block;opacity:0}
+@media(prefers-reduced-motion:reduce){.story-two-copy .letter{opacity:1!important}}
+
+
+/* The supplied SVG already contains the exact SKIP artwork on Story 1–6. */
+.story-skip-hit{display:none;position:absolute;z-index:3;right:2.15%;bottom:2.85%;width:15.1%;height:5.3%;border:0;border-radius:999px;background:transparent;cursor:pointer}
+.story-frame[data-page="1"] .story-skip-hit,.story-frame[data-page="2"] .story-skip-hit,.story-frame[data-page="3"] .story-skip-hit,.story-frame[data-page="4"] .story-skip-hit,.story-frame[data-page="5"] .story-skip-hit,.story-frame[data-page="6"] .story-skip-hit{display:block}
+.story-skip-hit:focus-visible{outline:2px solid white;outline-offset:3px}
+
+/* Story 2: the four supplied illustrations arrive in order. */
+.third-object{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;opacity:0}
+.story-frame[data-page="2"] .third-object{display:block}
+
+.story-three-copy{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-size:2cqw;font-weight:400;line-height:1.68;letter-spacing:0}
+.story-frame[data-page="2"] .story-three-copy{display:block}
+.story-three-top{position:absolute;top:7.4%;left:5%;right:5%;text-align:center;white-space:nowrap}
+.story-three-bottom{position:absolute;bottom:5.1%;left:10%;right:10%;text-align:center;white-space:nowrap}
+.story-three-copy .line{display:block;min-height:1.68em}
+.story-three-copy .letter{display:inline-block;opacity:0}
+@media(prefers-reduced-motion:reduce){.story-three-copy .letter{opacity:1!important}}
+
+/* Fourth story screen: twinkling stars and the original 「もうパンパン！」 artwork. */
+.fourth-layer{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.story-frame[data-page="3"] .fourth-layer{display:block}
+.story-frame[data-page="3"] .fourth-stars-a{animation:fourth-twinkle-a 2.6s ease-in-out infinite alternate}
+.story-frame[data-page="3"] .fourth-stars-b{animation:fourth-twinkle-b 3.3s ease-in-out infinite alternate}
+@keyframes fourth-twinkle-a{from{opacity:.45;filter:brightness(.85)}to{opacity:1;filter:brightness(1.18)}}
+@keyframes fourth-twinkle-b{from{opacity:1;filter:brightness(1.12)}to{opacity:.42;filter:brightness(.8)}}
+.fourth-full-title{opacity:0;transform-origin:51% 48%}
+.story-frame[data-page="3"].fourth-playing .fourth-full-title{animation:fourth-title-pop .95s 2.35s cubic-bezier(.2,.9,.2,1) both,fourth-title-breathe 2.2s 3.3s ease-in-out infinite alternate}
+@keyframes fourth-title-pop{0%{opacity:0;transform:scale(.55) rotate(-6deg);filter:drop-shadow(0 0 0 #ffe681)}55%{opacity:1;transform:scale(1.15) rotate(2deg);filter:drop-shadow(0 0 18px #ffe681)}78%{transform:scale(.96) rotate(-1deg)}100%{opacity:1;transform:scale(1) rotate(0);filter:drop-shadow(0 0 8px #ffe681)}}
+@keyframes fourth-title-breathe{from{transform:scale(1);filter:drop-shadow(0 0 8px #ffe681)}to{transform:scale(1.025);filter:drop-shadow(0 0 16px #ffe681)}}
+.story-four-copy{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-size:2cqw;font-weight:400;line-height:1.68}
+.story-frame[data-page="3"] .story-four-copy{display:block}
+.story-four-top{position:absolute;left:5.2%;top:7%;text-align:left;white-space:nowrap}
+.story-four-copy .line{display:block;min-height:1.68em}
+.story-four-copy .letter{display:inline-block;opacity:0}
+@media(prefers-reduced-motion:reduce){.story-frame[data-page="3"] .fourth-full-title{opacity:1!important;animation:none!important}.story-frame[data-page="3"] .fourth-stars-a,.story-frame[data-page="3"] .fourth-stars-b{animation:none!important}.story-four-copy .letter{opacity:1!important}}
+
+/* Story 1: the original stars twinkle independently above the Earth. */
+.second-star-layer{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.story-frame[data-page="1"] .second-star-layer{display:block}
+.story-frame[data-page="1"] .second-stars-a{animation:second-twinkle-a 2.7s ease-in-out infinite alternate}
+.story-frame[data-page="1"] .second-stars-b{animation:second-twinkle-b 3.4s ease-in-out infinite alternate}
+@keyframes second-twinkle-a{from{opacity:.42;filter:brightness(.82)}to{opacity:1;filter:brightness(1.2)}}
+@keyframes second-twinkle-b{from{opacity:1;filter:brightness(1.12)}to{opacity:.48;filter:brightness(.86)}}
+@media(prefers-reduced-motion:reduce){.story-frame[data-page="1"] .second-star-layer{animation:none!important}}
+
+/* Stronger, staggered twinkle on the second and third screens. */
+.third-star-layer{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.story-frame[data-page="2"] .third-star-layer{display:block}
+.story-frame[data-page="1"] .second-stars-a,.story-frame[data-page="2"] .third-stars-a,.story-frame[data-page="3"] .fourth-stars-a{animation:star-flash-a 1.45s ease-in-out infinite alternate}
+.story-frame[data-page="1"] .second-stars-b,.story-frame[data-page="2"] .third-stars-b,.story-frame[data-page="3"] .fourth-stars-b{animation:star-flash-b 1.8s .25s ease-in-out infinite alternate}
+@keyframes star-flash-a{0%{opacity:.13;filter:brightness(.65)}100%{opacity:1;filter:brightness(1.9) drop-shadow(0 0 7px #fff0a0)}}
+@keyframes star-flash-b{0%{opacity:1;filter:brightness(1.8) drop-shadow(0 0 7px #fff0a0)}100%{opacity:.16;filter:brightness(.65)}}
+@media(prefers-reduced-motion:reduce){.story-frame[data-page="2"] .third-star-layer{animation:none!important}}
+
+/* Remaining story narration follows the supplied page layouts. */
+.story-later-copy{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-weight:400;font-size:2cqw;line-height:1.68;color:white}
+.story-frame[data-page="4"] .story-later-copy,.story-frame[data-page="5"] .story-later-copy,.story-frame[data-page="6"] .story-later-copy,.story-frame[data-page="7"] .story-later-copy{display:block}
+.story-later-top,.story-later-bottom{position:absolute;white-space:nowrap}
+.story-later-copy .line{display:block;min-height:1.68em}
+.story-later-copy .letter{display:inline-block;opacity:0}
+.story-frame[data-page="4"] .story-later-top{top:6.5%;right:4.5%;text-align:right}
+.story-frame[data-page="4"] .story-later-bottom{bottom:4.5%;left:4.2%;text-align:left}
+.story-frame[data-page="5"] .story-later-top,.story-frame[data-page="6"] .story-later-top{top:6.7%;left:4.2%;text-align:left}
+.story-frame[data-page="7"] .story-later-top{top:7.2%;left:5.8%;text-align:left;color:#198bdd}
+.story-frame[data-page="7"] .story-later-bottom{bottom:10.7%;left:0;right:0;text-align:center;font-size:3.2cqw;color:white}
+@media(prefers-reduced-motion:reduce){.story-later-copy .letter{opacity:1!important}}
+
+/* Cover page: story skip button from the supplied iPad layout. */
+.home-skip-button{display:none;position:absolute;z-index:2;top:2.85%;left:32.7%;width:37.7%;height:6.25%;padding:0 2.3% 0 3.6%;align-items:center;justify-content:space-between;border:1.5px solid #20a4f7;border-radius:999px;background:#fffdf2;color:#169ef4;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-size:1.58cqw;font-weight:400;letter-spacing:.035em;white-space:nowrap;cursor:pointer}
+.story-frame[data-page="0"] .home-skip-button{display:flex}
+.home-skip-label{display:block;flex:none}.home-skip-label strong{font-weight:700}
+.home-skip-arrow{position:relative;display:block;flex:none;width:19%;height:2px;background:currentColor}
+.home-skip-arrow::after{content:"";position:absolute;right:0;top:50%;width:11px;height:11px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.home-skip-button:hover{background:#fff;box-shadow:0 0 0 3px #dff4ff}
+.home-skip-button:active{transform:scale(.985)}
+
+/* The fifth page's imagination cloud appears once and stays in place. */
+.imagination-layer{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;transform-origin:43% 42%;opacity:0}
+.story-frame[data-page="4"] .imagination-layer{display:block;animation:imagination-appear .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes imagination-appear{0%{opacity:0;transform:translateY(24px) scale(.94)}70%{opacity:1;transform:translateY(-4px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.story-frame[data-page="4"] .imagination-layer{opacity:1;animation:none!important}}
+
+/* Story page six: the three photo cards settle into their supplied positions in order. */
+.six-card{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;opacity:0}
+.story-frame[data-page="5"] .six-card{display:block;animation:six-card-arrive .75s cubic-bezier(.18,.8,.25,1) both}
+.story-frame[data-page="5"] .six-card-left{animation-delay:.2s}
+.story-frame[data-page="5"] .six-card-middle{animation-delay:.65s}
+.story-frame[data-page="5"] .six-card-right{animation-delay:1.1s}
+@keyframes six-card-arrive{0%{opacity:0;transform:translateY(35px) scale(.96)}65%{opacity:1;transform:translateY(-5px) scale(1.008)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.story-frame[data-page="5"] .six-card{opacity:1;animation:none!important}}
+
+.seven-factories{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.story-frame[data-page="6"] .seven-factories{display:block}
+
+/* Preserve the artwork proportions; extend its colors behind the stage. */
+.story{position:relative;isolation:isolate;overflow:hidden}
+.story-backdrop{position:absolute;width:min(100vw,calc(100dvh * 1366 / 1024));aspect-ratio:1366/1024;overflow:hidden;transform:scale(3,1.15);filter:blur(32px);pointer-events:none;z-index:-1}
+.story-backdrop .story-art{top:calc(var(--page,0) * -100%)}
+
+[hidden]{display:none!important}
+#creation{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#e5f4fa;isolation:isolate}
+.creation-frame{container-type:inline-size;position:relative;width:min(100vw,calc(100dvh * 1366 / 1024));aspect-ratio:1366/1024}
+.creation-art,.creation-controls{position:absolute;inset:0;width:100%;height:100%}
+.creation-art{pointer-events:none;user-select:none}
+.creation-backdrop{position:absolute;width:100%;height:100%;object-fit:cover;filter:blur(40px);transform:scale(1.15);opacity:.7;z-index:-1}
+.creation-hit,.creation-copy,.creation-name,.creation-range,.creation-character{position:absolute}
+.creation-hit{border:0;padding:0;background:transparent;border-radius:999px;cursor:pointer;color:#392f2a;font:600 1.8cqw "Hiragino Sans",sans-serif}
+.creation-hit:focus-visible{outline:3px solid #19a6f4;outline-offset:2px}.creation-hit:hover{box-shadow:inset 0 0 0 2px #ffffff88}.creation-hit.is-choice{border-radius:50%;box-shadow:0 0 0 4px #ffe861,0 0 20px 8px #ffea77}
+.creation-copy{display:flex;align-items:center;justify-content:center;font:500 2.5cqw "Hiragino Sans",sans-serif;color:#392f2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.creation-copy.cream{background:#f8f1e6}.creation-copy.name-header{background:#fffdfb;font-weight:700;font-size:2.7cqw}
+.creation-name{border:1.5px solid #afa99a;border-radius:1.3cqw;background:#e9e5d8;color:#392f2a;font:400 2.3cqw "Hiragino Sans",sans-serif;text-align:center;padding:0 1cqw;outline:none}.creation-name:focus{background:white;border-color:#29a7f7}.creation-name::placeholder{color:#aaa697}
+.creation-character{pointer-events:none;transform-origin:50% 100%}.character-body{width:100%;height:100%;transform-origin:50% 100%}.character-hat{position:absolute;left:26%;top:-2%;width:46%;height:24%;object-fit:contain}
+.creation-range{padding:0;margin:0;appearance:none;background:transparent;cursor:pointer;accent-color:#ec96b8}.creation-range::-webkit-slider-runnable-track{height:4px;background:#86817b;border:1px solid #514d47;border-radius:9px}.creation-range::-webkit-slider-thumb{appearance:none;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#ec96b8;border:1px solid #604f56;margin-top:-.65cqw}
+.creation-enabled{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(84.8% 32% 4% 32%);pointer-events:none}
+
+.creation-hit:not(:empty){background:#fff9da;border:1px solid #b8a77c;padding:.3cqw}
+
+/* The group project supplies the catalog and the fitted garment renderer. */
+.wardrobe-renderer{position:fixed;left:-10000px;top:0;width:700px;height:900px;border:0;pointer-events:none}
+.group-character{display:flex;align-items:flex-end;justify-content:center}
+.group-character>svg{width:100%;height:100%;overflow:visible}
+.group-tabs{position:absolute;display:grid;grid-template-rows:repeat(10,1fr);background:#392f2a;z-index:2;overflow:hidden}
+.group-tabs button{min-height:0;min-width:0;border:0;border-radius:.7cqw;background:transparent;padding:.65cqw;cursor:pointer}
+.group-tabs img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
+.group-tabs button[aria-selected="true"]{background:#f3efe9}
+.group-tabs button[aria-selected="true"] img{filter:brightness(0)}
+.creation-copy.group-heading{background:#ff8bb4;font-weight:900;font-size:3cqw;color:#392f2a}
+.group-wardrobe{position:absolute;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:7.8cqw;gap:.8cqw;padding:.3cqw .7cqw .7cqw;background:#f8f1e6;overflow-y:auto;overscroll-behavior:contain;align-content:start;scrollbar-width:thin;scrollbar-color:#ec96b8 #ece4d7}
+.group-garment{min-width:0;min-height:0;border:1px solid transparent;border-radius:.8cqw;background:#ece4d7;padding:.6cqw;cursor:pointer;font-size:4cqw;color:#93877d}
+.group-garment img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.group-garment[aria-pressed="true"]{background:#ffe3ee;border-color:#ec96b8}
+.group-garment:focus-visible,.group-tabs button:focus-visible{outline:2px solid #20a4f7;outline-offset:-2px}
+
+.factory-visual{position:absolute;inset:0;pointer-events:none;transition:filter .2s,opacity .2s;z-index:1}
+.factory-visual>img{display:block;width:100%;height:100%}
+.factory-visual.muted{filter:grayscale(1) sepia(1) saturate(1.5) hue-rotate(145deg);opacity:.58}
+.factory-visual.selected{z-index:2;animation:factory-select-pop .5s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 .7cqw #ffe65d) drop-shadow(0 0 .3cqw #fff4a3)}
+.factory-selected-label{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#ffdc32;color:#fff;font:700 1.8cqw "Hiragino Sans",sans-serif;white-space:nowrap}
+.creation-hit.factory-hit{z-index:3;border-radius:30%;box-shadow:none}
+.creation-hit.factory-hit:hover{box-shadow:none}
+@keyframes factory-select-pop{0%{transform:translateY(0) scale(1)}55%{transform:translateY(-1cqw) scale(1.17)}80%{transform:translateY(-.6cqw) scale(1.09)}100%{transform:translateY(-.7cqw) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.factory-visual.selected{animation:none;transform:translateY(-.7cqw) scale(1.12)}}
+
+/* Keep the action area above every animated factory stem and glow. */
+.factory-footer{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(84% 0 0);pointer-events:none;z-index:4}
+.creation-enabled{z-index:5}
+#creation[data-stage="factory"] .creation-hit:not(.factory-hit){z-index:6}
+
+
+.transfer-qr{position:absolute;background:white;padding:1.2cqw;border-radius:1cqw;box-shadow:0 0 0 .8cqw #fff}.transfer-qr svg{display:block;width:100%;height:100%}.transfer-start{display:block}.transfer-start:hover{background:#ffffff22}
+
+.profile-error{position:fixed;top:0;left:5%;right:5%;z-index:100;padding:12px;border-radius:12px;background:#fff9da;color:#392f2a;text-align:center}
+/* Keep the artboard centered independently of the blurred grid backdrop. */
+.creation-frame{position:absolute;left:50%;top:50%;translate:-50% -50%}
+
+/* Industry choices follow the exact circles in 8.svg. */
+.creation-hit.sector-hit{border-radius:50%;box-shadow:none;transition:background .18s ease,box-shadow .18s ease;outline-offset:.6cqw}
+.creation-hit.sector-hit:hover{box-shadow:none}
+@media(hover:hover){.creation-hit.sector-hit:hover{background:radial-gradient(circle,transparent 55%,#fff8 100%);box-shadow:0 0 1.8cqw .35cqw #72dbff80}}
+.creation-hit.sector-hit:active{background:#ffffff26;box-shadow:inset 0 0 1.2cqw #5bcdf35c}
+.creation-hit.sector-hit:focus-visible{outline:2px solid #20a4f7;box-shadow:0 0 1.6cqw #72dbff80}
+@media(prefers-reduced-motion:reduce){.creation-hit.sector-hit{transition:none}}
+/* Center with explicit dimensions, without percentage translation. */
+.creation-frame{inset:0;margin:auto;translate:none;height:min(100dvh,calc(100vw * 1024 / 1366))}
+/* Hidden overflow can still auto-scroll focused buttons; clip cannot. */
+#creation,.story{overflow:clip}

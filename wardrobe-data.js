@@ -8,7 +8,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "orange-juice-suit",
         "name": "橙汁饮料套装",
-        "icon": "character/upstream/svg/orange-juice-suit.svg",
+        "icon": "create/wardrobe/svg/orange-juice-suit.svg",
         "pieces": {
           "skin": "olive-color-skin",
           "outerwear": "drink-cup",
@@ -19,7 +19,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "warrior-suit",
         "name": "战士套装",
-        "icon": "character/upstream/svg/warrior-suit.svg",
+        "icon": "create/wardrobe/svg/warrior-suit.svg",
         "pieces": {
           "helmet": "black-spiky-hair",
           "skin": "muscle-tan",
@@ -32,7 +32,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "ronin-suit",
         "name": "浪客套装",
-        "icon": "character/upstream/svg/ronin-suit.svg",
+        "icon": "create/wardrobe/svg/ronin-suit.svg",
         "pieces": {
           "skin": "muscle-tan",
           "helmet": "triangle-straw-hat",
@@ -47,7 +47,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "ninja-suit",
         "name": "忍者套装",
-        "icon": "character/upstream/svg/ninja-suit.svg",
+        "icon": "create/wardrobe/svg/ninja-suit.svg",
         "pieces": {
           "skin": "flesh-3",
           "helmet": "ninja-hood",
@@ -61,7 +61,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "monk-suit",
         "name": "僧人套装",
-        "icon": "character/upstream/svg/monk-suit.svg",
+        "icon": "create/wardrobe/svg/monk-suit.svg",
         "pieces": {
           "skin": "flesh-3",
           "helmet": "lotus-hat",
@@ -75,7 +75,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "walker-suit",
         "name": "行者套装",
-        "icon": "character/upstream/svg/walker-suit.svg",
+        "icon": "create/wardrobe/svg/walker-suit.svg",
         "pieces": {
           "skin": "monkey",
           "helmet": "golden-circlet",
@@ -89,7 +89,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "chef-suit",
         "name": "厨师套装",
-        "icon": "character/upstream/svg/chef-suit.svg",
+        "icon": "create/wardrobe/svg/chef-suit.svg",
         "pieces": {
           "skin": "flesh-3",
           "helmet": "chef-hat",
@@ -102,7 +102,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "gyaru-suit",
         "name": "辣妹套装",
-        "icon": "character/upstream/svg/gyaru-suit.svg",
+        "icon": "create/wardrobe/svg/gyaru-suit.svg",
         "pieces": {
           "skin": "gyaru",
           "helmet": "yellow-bow-hair",
@@ -116,7 +116,7 @@ const WARDROBE_CATEGORIES=[
         "id": "farmer-suit",
         "name": "农夫套装",
         "defaultSkin": true,
-        "icon": "character/upstream/svg/farmer-suit.svg",
+        "icon": "create/wardrobe/svg/farmer-suit.svg",
         "pieces": {
           "neck": "scarf",
           "pants": "jumpsuit"
@@ -126,7 +126,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "fisher-suit",
         "name": "渔人套装",
-        "icon": "character/upstream/svg/fisher-suit.svg",
+        "icon": "create/wardrobe/svg/fisher-suit.svg",
         "pieces": {
           "skin": "blue-color-skin",
           "helmet": "yellow-hat",
@@ -139,7 +139,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "working-fish-suit",
         "name": "工鱼套装",
-        "icon": "character/upstream/svg/working-fish-suit.svg",
+        "icon": "create/wardrobe/svg/working-fish-suit.svg",
         "pieces": {
           "skin": "cyan-color-skin",
           "pants": "navy-jumpsuit",
@@ -150,7 +150,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "beach-suit",
         "name": "海滩套装",
-        "icon": "character/upstream/svg/beach-suit.svg",
+        "icon": "create/wardrobe/svg/beach-suit.svg",
         "pieces": {
           "skin": "flesh-4",
           "shirt": "shell-top",
@@ -161,7 +161,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "streaker-suit",
         "name": "裸奔套装",
-        "icon": "character/upstream/svg/streaker-suit.svg",
+        "icon": "create/wardrobe/svg/streaker-suit.svg",
         "pieces": {
           "skin": "lipstick-fish",
           "helmet": "pink-ribbon-hair",
@@ -173,7 +173,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "angel-suit",
         "name": "天使套装",
-        "icon": "character/upstream/svg/angel-suit.svg",
+        "icon": "create/wardrobe/svg/angel-suit.svg",
         "pieces": {
           "skin": "flesh-8",
           "helmet": "angel-halo",
@@ -186,7 +186,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "astronaut-suit",
         "name": "宇航员套装",
-        "icon": "character/upstream/svg/astronaut-suit.svg",
+        "icon": "create/wardrobe/svg/astronaut-suit.svg",
         "pieces": {
           "helmet": "space-helmet",
           "outerwear": "space-shirt",
@@ -199,7 +199,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "topknot-suit",
         "name": "小辫子男套装",
-        "icon": "character/upstream/svg/topknot-suit.svg",
+        "icon": "create/wardrobe/svg/topknot-suit.svg",
         "pieces": {
           "skin": "flesh-6",
           "helmet": "topknot-hair",
@@ -213,7 +213,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "secondary-suit",
         "name": "中学生套装",
-        "icon": "character/upstream/svg/secondary-suit.svg",
+        "icon": "create/wardrobe/svg/secondary-suit.svg",
         "pieces": {
           "skin": "flesh-5",
           "helmet": "secondary-hat",
@@ -226,7 +226,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "student-suit",
         "name": "小学生套装",
-        "icon": "character/upstream/svg/student-suit.svg",
+        "icon": "create/wardrobe/svg/student-suit.svg",
         "pieces": {
           "skin": "flesh-4",
           "helmet": "student-hat",
@@ -239,7 +239,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "blue-worker-suit",
         "name": "蓝色工人套装",
-        "icon": "character/upstream/svg/blue-worker-suit.svg",
+        "icon": "create/wardrobe/svg/blue-worker-suit.svg",
         "pieces": {
           "skin": "flesh-3",
           "helmet": "white-worker-helmet",
@@ -252,7 +252,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "worker-suit",
         "name": "橙色工人套装",
-        "icon": "character/upstream/svg/worker-suit.svg",
+        "icon": "create/wardrobe/svg/worker-suit.svg",
         "pieces": {
           "skin": "flesh-3",
           "helmet": "worker-helmet",
@@ -265,7 +265,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "kappa-suit",
         "name": "河童套装",
-        "icon": "character/upstream/svg/kappa-suit.svg",
+        "icon": "create/wardrobe/svg/kappa-suit.svg",
         "pieces": {
           "skin": "kappa",
           "helmet": "kappa-hair",
@@ -276,7 +276,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "jobs-suit",
         "name": "乔布斯套装",
-        "icon": "character/upstream/svg/jobs-suit.svg",
+        "icon": "create/wardrobe/svg/jobs-suit.svg",
         "pieces": {
           "skin": "flesh-2",
           "helmet": "round-glasses",
@@ -289,7 +289,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "clown-suit",
         "name": "小丑鱼人套装",
-        "icon": "character/upstream/svg/clown-suit.svg",
+        "icon": "create/wardrobe/svg/clown-suit.svg",
         "pieces": {
           "skin": "clown",
           "helmet": "party-hat"
@@ -299,7 +299,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "shark-suit",
         "name": "鲨鱼人套装",
-        "icon": "character/upstream/svg/shark-suit.svg",
+        "icon": "create/wardrobe/svg/shark-suit.svg",
         "pieces": {
           "skin": "flesh",
           "helmet": "shark-hood",
@@ -310,7 +310,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "ivory-suit",
         "name": "金色国王套装",
-        "icon": "character/upstream/svg/ivory-suit.svg",
+        "icon": "create/wardrobe/svg/ivory-suit.svg",
         "pieces": {
           "skin": "yellow-color-skin",
           "helmet": "gold-crown",
@@ -324,7 +324,7 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "navy-suit",
         "name": "藏蓝西装套装",
-        "icon": "character/upstream/svg/navy-suit.svg",
+        "icon": "create/wardrobe/svg/navy-suit.svg",
         "pieces": {
           "skin": "flesh",
           "outerwear": "suit-jacket",
@@ -342,223 +342,223 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "tears-cyan",
         "name": "青蓝泪珠皮肤",
-        "icon": "character/upstream/svg/tears-cyan.svg",
+        "icon": "create/wardrobe/svg/tears-cyan.svg",
         "rarity": "R"
       },
       {
         "id": "tears-lime",
         "name": "浅绿泪珠皮肤",
-        "icon": "character/upstream/svg/tears-lime.svg",
+        "icon": "create/wardrobe/svg/tears-lime.svg",
         "rarity": "R"
       },
       {
         "id": "tears-green",
         "name": "草绿泪珠皮肤",
-        "icon": "character/upstream/svg/tears-green.svg",
+        "icon": "create/wardrobe/svg/tears-green.svg",
         "rarity": "R"
       },
       {
         "id": "monkey",
         "name": "猴子皮肤",
-        "icon": "character/upstream/svg/monkey-skin.svg",
+        "icon": "create/wardrobe/svg/monkey-skin.svg",
         "rarity": "R"
       },
       {
         "id": "gyaru",
         "name": "辣妹皮肤",
-        "icon": "character/upstream/svg/gyaru-skin.svg",
+        "icon": "create/wardrobe/svg/gyaru-skin.svg",
         "rarity": "R"
       },
       {
         "id": "sponge",
         "name": "海绵皮肤",
-        "icon": "character/upstream/svg/sponge-skin.svg",
+        "icon": "create/wardrobe/svg/sponge-skin.svg",
         "rarity": "R"
       },
       {
         "id": "blue-color-skin",
         "name": "蓝色皮肤",
-        "icon": "character/upstream/svg/blue-color-skin.svg",
+        "icon": "create/wardrobe/svg/blue-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "cyan-color-skin",
         "name": "亮蓝色皮肤",
-        "icon": "character/upstream/svg/cyan-color-skin.svg",
+        "icon": "create/wardrobe/svg/cyan-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "red-color-skin",
         "name": "红色皮肤",
-        "icon": "character/upstream/svg/red-color-skin.svg",
+        "icon": "create/wardrobe/svg/red-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "orange-color-skin",
         "name": "橙色皮肤",
-        "icon": "character/upstream/svg/orange-color-skin.svg",
+        "icon": "create/wardrobe/svg/orange-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "yellow-color-skin",
         "name": "黄色皮肤",
-        "icon": "character/upstream/svg/yellow-color-skin.svg",
+        "icon": "create/wardrobe/svg/yellow-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "purple-color-skin",
         "name": "紫色皮肤",
-        "icon": "character/upstream/svg/purple-color-skin.svg",
+        "icon": "create/wardrobe/svg/purple-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "olive-color-skin",
         "name": "黄绿色皮肤",
-        "icon": "character/upstream/svg/olive-color-skin.svg",
+        "icon": "create/wardrobe/svg/olive-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "green-color-skin",
         "name": "绿色皮肤",
-        "icon": "character/upstream/svg/green-color-skin.svg",
+        "icon": "create/wardrobe/svg/green-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "pink-color-skin",
         "name": "粉色皮肤",
-        "icon": "character/upstream/svg/pink-color-skin.svg",
+        "icon": "create/wardrobe/svg/pink-color-skin.svg",
         "rarity": "N"
       },
       {
         "id": "rainbow-color-skin",
         "name": "渐变彩色皮肤",
-        "icon": "character/upstream/svg/rainbow-color-skin.svg",
+        "icon": "create/wardrobe/svg/rainbow-color-skin.svg",
         "rarity": "SR"
       },
       {
         "id": "scar",
         "name": "刀疤皮肤",
-        "icon": "character/upstream/svg/scar.svg",
+        "icon": "create/wardrobe/svg/scar.svg",
         "rarity": "N"
       },
       {
         "id": "lipstick-fish",
         "name": "口红鱼皮肤",
-        "icon": "character/upstream/svg/lipstick-fish.svg",
+        "icon": "create/wardrobe/svg/lipstick-fish.svg",
         "rarity": "R"
       },
       {
         "id": "flesh-8",
         "name": "肉色皮肤8",
-        "icon": "character/upstream/svg/flesh-8.svg",
+        "icon": "create/wardrobe/svg/flesh-8.svg",
         "rarity": "N"
       },
       {
         "id": "flesh-7",
         "name": "肉色皮肤7",
-        "icon": "character/upstream/svg/flesh-7.svg",
+        "icon": "create/wardrobe/svg/flesh-7.svg",
         "rarity": "N"
       },
       {
         "id": "muscle-tan",
         "name": "肉色5肌肉皮肤",
-        "icon": "character/upstream/svg/muscle-tan.svg",
+        "icon": "create/wardrobe/svg/muscle-tan.svg",
         "rarity": "R"
       },
       {
         "id": "muscle-white",
         "name": "白皙肌肉皮肤",
-        "icon": "character/upstream/svg/muscle-white.svg",
+        "icon": "create/wardrobe/svg/muscle-white.svg",
         "rarity": "R"
       },
       {
         "id": "muscle-gray",
         "name": "灰色肌肉皮肤",
-        "icon": "character/upstream/svg/muscle-gray.svg",
+        "icon": "create/wardrobe/svg/muscle-gray.svg",
         "rarity": "R"
       },
       {
         "id": "muscle",
         "name": "肉色肌肉皮肤",
-        "icon": "character/upstream/svg/muscle-skin.svg",
+        "icon": "create/wardrobe/svg/muscle-skin.svg",
         "rarity": "R"
       },
       {
         "id": "flesh-6",
         "name": "肉色皮肤6",
-        "icon": "character/upstream/svg/flesh-6.svg",
+        "icon": "create/wardrobe/svg/flesh-6.svg",
         "rarity": "N"
       },
       {
         "id": "hypnotic",
         "name": "迷幻眼皮肤",
-        "icon": "character/upstream/svg/hypnotic.svg",
+        "icon": "create/wardrobe/svg/hypnotic.svg",
         "rarity": "SR"
       },
       {
         "id": "flesh-5",
         "name": "肉色皮肤5",
-        "icon": "character/upstream/svg/flesh-5.svg",
+        "icon": "create/wardrobe/svg/flesh-5.svg",
         "rarity": "N"
       },
       {
         "id": "flesh-4",
         "name": "肉色皮肤4",
-        "icon": "character/upstream/svg/flesh-4.svg",
+        "icon": "create/wardrobe/svg/flesh-4.svg",
         "rarity": "N"
       },
       {
         "id": "little-yellow-fish",
         "name": "小黄鱼皮肤",
-        "icon": "character/upstream/svg/little-yellow-fish.svg",
+        "icon": "create/wardrobe/svg/little-yellow-fish.svg",
         "rarity": "N"
       },
       {
         "id": "flesh-3",
         "name": "肉色皮肤3",
-        "icon": "character/upstream/svg/flesh-3.svg",
+        "icon": "create/wardrobe/svg/flesh-3.svg",
         "rarity": "N"
       },
       {
         "id": "kappa",
         "name": "河童皮肤",
-        "icon": "character/upstream/svg/kappa.svg",
+        "icon": "create/wardrobe/svg/kappa.svg",
         "rarity": "R"
       },
       {
         "id": "flesh-2",
         "name": "肉色皮肤2",
-        "icon": "character/upstream/svg/flesh-2.svg",
+        "icon": "create/wardrobe/svg/flesh-2.svg",
         "rarity": "N"
       },
       {
         "id": "milk-frog",
         "name": "奶鱼",
-        "icon": "character/upstream/svg/milk-frog.svg",
+        "icon": "create/wardrobe/svg/milk-frog.svg",
         "rarity": "N"
       },
       {
         "id": "pochita",
         "name": "大眼睛皮肤",
-        "icon": "character/upstream/svg/pochita.svg",
+        "icon": "create/wardrobe/svg/pochita.svg",
         "rarity": "N"
       },
       {
         "id": "flesh",
         "name": "肉色皮肤1",
-        "icon": "character/upstream/svg/flesh-skin.svg",
+        "icon": "create/wardrobe/svg/flesh-skin.svg",
         "rarity": "N"
       },
       {
         "id": "clown",
         "name": "小丑皮肤",
-        "icon": "character/upstream/svg/clown-skin.svg",
+        "icon": "create/wardrobe/svg/clown-skin.svg",
         "rarity": "R"
       },
       {
         "id": "alien",
         "name": "外星皮肤",
-        "icon": "character/upstream/svg/alien-skin.svg",
+        "icon": "create/wardrobe/svg/alien-skin.svg",
         "rarity": "R"
       }
     ]
@@ -570,301 +570,301 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "triangle-straw-hat",
         "name": "三角草帽",
-        "icon": "character/upstream/svg/triangle-straw-hat.svg",
+        "icon": "create/wardrobe/svg/triangle-straw-hat.svg",
         "rarity": "N"
       },
       {
         "id": "ninja-hood",
         "name": "忍者兜帽",
-        "icon": "character/upstream/svg/ninja-hood.svg",
+        "icon": "create/wardrobe/svg/ninja-hood.svg",
         "rarity": "R"
       },
       {
         "id": "lotus-hat",
         "name": "莲花帽",
-        "icon": "character/upstream/svg/lotus-hat.svg",
+        "icon": "create/wardrobe/svg/lotus-hat.svg",
         "rarity": "R"
       },
       {
         "id": "golden-circlet",
         "name": "金箍",
-        "icon": "character/upstream/svg/golden-circlet.svg",
+        "icon": "create/wardrobe/svg/golden-circlet.svg",
         "rarity": "SR"
       },
       {
         "id": "chef-hat",
         "name": "白色厨师帽",
-        "icon": "character/upstream/svg/chef-hat.svg",
+        "icon": "create/wardrobe/svg/chef-hat.svg",
         "rarity": "N"
       },
       {
         "id": "yellow-bow-hair",
         "name": "黄色蝴蝶结发型",
-        "icon": "character/upstream/svg/yellow-bow-hair.svg",
+        "icon": "create/wardrobe/svg/yellow-bow-hair.svg",
         "rarity": "N"
       },
       {
         "id": "red-baseball-cap",
         "name": "红色鸭舌帽",
-        "icon": "character/upstream/svg/red-baseball-cap.svg",
+        "icon": "create/wardrobe/svg/red-baseball-cap.svg",
         "rarity": "N"
       },
       {
         "id": "blue-baseball-cap",
         "name": "蓝色鸭舌帽",
-        "icon": "character/upstream/svg/blue-baseball-cap.svg",
+        "icon": "create/wardrobe/svg/blue-baseball-cap.svg",
         "rarity": "N"
       },
       {
         "id": "green-baseball-cap",
         "name": "绿色鸭舌帽",
-        "icon": "character/upstream/svg/green-baseball-cap.svg",
+        "icon": "create/wardrobe/svg/green-baseball-cap.svg",
         "rarity": "N"
       },
       {
         "id": "black-baseball-cap",
         "name": "黑色鸭舌帽",
-        "icon": "character/upstream/svg/black-baseball-cap.svg",
+        "icon": "create/wardrobe/svg/black-baseball-cap.svg",
         "rarity": "N"
       },
       {
         "id": "yellow-baseball-cap",
         "name": "黄色鸭舌帽",
-        "icon": "character/upstream/svg/yellow-baseball-cap.svg",
+        "icon": "create/wardrobe/svg/yellow-baseball-cap.svg",
         "rarity": "N"
       },
       {
         "id": "white-baseball-cap",
         "name": "白色鸭舌帽",
-        "icon": "character/upstream/svg/white-baseball-cap.svg",
+        "icon": "create/wardrobe/svg/white-baseball-cap.svg",
         "rarity": "N"
       },
       {
         "id": "blue-diving-goggles",
         "name": "蓝色潜水镜",
-        "icon": "character/upstream/svg/blue-diving-goggles.svg",
+        "icon": "create/wardrobe/svg/blue-diving-goggles.svg",
         "rarity": "N"
       },
       {
         "id": "pink-diving-goggles",
         "name": "粉红色潜水镜",
-        "icon": "character/upstream/svg/pink-diving-goggles.svg",
+        "icon": "create/wardrobe/svg/pink-diving-goggles.svg",
         "rarity": "N"
       },
       {
         "id": "blue-eye-band",
         "name": "蓝色眼带",
-        "icon": "character/upstream/svg/blue-eye-band.svg",
+        "icon": "create/wardrobe/svg/blue-eye-band.svg",
         "rarity": "N"
       },
       {
         "id": "red-eye-band",
         "name": "红色眼带",
-        "icon": "character/upstream/svg/red-eye-band.svg",
+        "icon": "create/wardrobe/svg/red-eye-band.svg",
         "rarity": "N"
       },
       {
         "id": "black-eye-band",
         "name": "黑色眼带",
-        "icon": "character/upstream/svg/black-eye-band.svg",
+        "icon": "create/wardrobe/svg/black-eye-band.svg",
         "rarity": "N"
       },
       {
         "id": "teardrop-earrings",
         "name": "水滴耳环",
-        "icon": "character/upstream/svg/teardrop-earrings.svg",
+        "icon": "create/wardrobe/svg/teardrop-earrings.svg",
         "rarity": "N"
       },
       {
         "id": "pink-ribbon-hair",
         "name": "粉红色飘带发型",
-        "icon": "character/upstream/svg/pink-ribbon-hair.svg",
+        "icon": "create/wardrobe/svg/pink-ribbon-hair.svg",
         "rarity": "N"
       },
       {
         "id": "angel-halo",
         "name": "天使光环",
-        "icon": "character/upstream/svg/angel-halo.svg",
+        "icon": "create/wardrobe/svg/angel-halo.svg",
         "rarity": "SR"
       },
       {
         "id": "yellow-spiky-hair",
         "name": "黄色刺猬头",
-        "icon": "character/upstream/svg/yellow-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/yellow-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "purple-spiky-hair",
         "name": "紫色刺猬头",
-        "icon": "character/upstream/svg/purple-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/purple-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "blue-spiky-hair",
         "name": "蓝色刺猬头",
-        "icon": "character/upstream/svg/blue-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/blue-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "red-spiky-hair",
         "name": "红色刺猬头",
-        "icon": "character/upstream/svg/red-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/red-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "black-spiky-hair",
         "name": "黑色刺猬头",
-        "icon": "character/upstream/svg/black-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/black-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "white-spiky-hair",
         "name": "白色刺猬头",
-        "icon": "character/upstream/svg/white-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/white-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "green-spiky-hair",
         "name": "绿色刺猬头",
-        "icon": "character/upstream/svg/green-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/green-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "pink-spiky-hair",
         "name": "粉色刺猬头",
-        "icon": "character/upstream/svg/pink-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/pink-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "orange-spiky-hair",
         "name": "橙色刺猬头",
-        "icon": "character/upstream/svg/orange-spiky-hair.svg",
+        "icon": "create/wardrobe/svg/orange-spiky-hair.svg",
         "rarity": "N"
       },
       {
         "id": "space-helmet",
         "name": "宇航员头盔",
-        "icon": "character/upstream/svg/space-helmet.svg",
+        "icon": "create/wardrobe/svg/space-helmet.svg",
         "rarity": "R"
       },
       {
         "id": "topknot-hair",
         "name": "深蓝色小辫头",
-        "icon": "character/upstream/svg/topknot-hair.svg",
+        "icon": "create/wardrobe/svg/topknot-hair.svg",
         "rarity": "N"
       },
       {
         "id": "white-topknot-hair",
         "name": "白色小辫头",
-        "icon": "character/upstream/svg/white-topknot-hair.svg",
+        "icon": "create/wardrobe/svg/white-topknot-hair.svg",
         "rarity": "N"
       },
       {
         "id": "green-topknot-hair",
         "name": "绿色小辫头",
-        "icon": "character/upstream/svg/green-topknot-hair.svg",
+        "icon": "create/wardrobe/svg/green-topknot-hair.svg",
         "rarity": "N"
       },
       {
         "id": "long-braid-hair",
         "name": "红色长辫发",
-        "icon": "character/upstream/svg/long-braid-hair.svg",
+        "icon": "create/wardrobe/svg/long-braid-hair.svg",
         "rarity": "N"
       },
       {
         "id": "black-long-braid-hair",
         "name": "黑色长辫发",
-        "icon": "character/upstream/svg/black-long-braid-hair.svg",
+        "icon": "create/wardrobe/svg/black-long-braid-hair.svg",
         "rarity": "N"
       },
       {
         "id": "white-long-braid-hair",
         "name": "白色长辫发",
-        "icon": "character/upstream/svg/white-long-braid-hair.svg",
+        "icon": "create/wardrobe/svg/white-long-braid-hair.svg",
         "rarity": "N"
       },
       {
         "id": "secondary-hat",
         "name": "中学生帽子",
-        "icon": "character/upstream/svg/secondary-hat.svg",
+        "icon": "create/wardrobe/svg/secondary-hat.svg",
         "rarity": "N"
       },
       {
         "id": "student-hat",
         "name": "小学生帽子",
-        "icon": "character/upstream/svg/student-hat.svg",
+        "icon": "create/wardrobe/svg/student-hat.svg",
         "rarity": "N"
       },
       {
         "id": "white-worker-helmet",
         "name": "白色工人安全帽",
-        "icon": "character/upstream/svg/white-worker-helmet.svg",
+        "icon": "create/wardrobe/svg/white-worker-helmet.svg",
         "rarity": "N"
       },
       {
         "id": "worker-helmet",
         "name": "黄色工人安全帽",
-        "icon": "character/upstream/svg/worker-helmet.svg",
+        "icon": "create/wardrobe/svg/worker-helmet.svg",
         "rarity": "N"
       },
       {
         "id": "kappa-hair",
         "name": "河童发型",
-        "icon": "character/upstream/svg/kappa-hair.svg",
+        "icon": "create/wardrobe/svg/kappa-hair.svg",
         "rarity": "R"
       },
       {
         "id": "round-glasses",
         "name": "棕框眼镜",
-        "icon": "character/upstream/svg/round-glasses.svg",
+        "icon": "create/wardrobe/svg/round-glasses.svg",
         "rarity": "N"
       },
       {
         "id": "party-hat",
         "name": "派对帽",
-        "icon": "character/upstream/svg/party-hat.svg",
+        "icon": "create/wardrobe/svg/party-hat.svg",
         "rarity": "N"
       },
       {
         "id": "large-party-hat",
         "name": "大派对帽",
-        "icon": "character/upstream/svg/large-party-hat.svg",
+        "icon": "create/wardrobe/svg/large-party-hat.svg",
         "rarity": "N"
       },
       {
         "id": "shark-hood",
         "name": "鲨鱼头套",
-        "icon": "character/upstream/svg/shark-hood.svg",
+        "icon": "create/wardrobe/svg/shark-hood.svg",
         "rarity": "R"
       },
       {
         "id": "chainsaw",
         "name": "电锯头盔",
-        "icon": "character/upstream/svg/chainsaw.svg",
+        "icon": "create/wardrobe/svg/chainsaw.svg",
         "rarity": "R"
       },
       {
         "id": "batfish-cowl",
         "name": "尖耳头罩",
-        "icon": "character/upstream/svg/batfish-cowl.svg",
+        "icon": "create/wardrobe/svg/batfish-cowl.svg",
         "rarity": "R"
       },
       {
         "id": "plain",
         "name": "氧气头盔",
-        "icon": "character/upstream/svg/toukui.svg",
+        "icon": "create/wardrobe/svg/toukui.svg",
         "rarity": "N"
       },
       {
         "id": "yellow-hat",
         "name": "黄色宽檐帽",
-        "icon": "character/upstream/svg/yellow-hat.svg",
+        "icon": "create/wardrobe/svg/yellow-hat.svg",
         "rarity": "N"
       },
       {
         "id": "gold-crown",
         "name": "金色皇冠",
-        "icon": "character/upstream/svg/gold-crown.svg",
+        "icon": "create/wardrobe/svg/gold-crown.svg",
         "rarity": "SR"
       }
     ]
@@ -876,31 +876,31 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "small-red-scarf",
         "name": "深红小围脖",
-        "icon": "character/upstream/svg/small-red-scarf.svg",
+        "icon": "create/wardrobe/svg/small-red-scarf.svg",
         "rarity": "N"
       },
       {
         "id": "prayer-beads",
         "name": "佛珠项链",
-        "icon": "character/upstream/svg/prayer-beads.svg",
+        "icon": "create/wardrobe/svg/prayer-beads.svg",
         "rarity": "R"
       },
       {
         "id": "small-blue-scarf",
         "name": "小蓝围脖",
-        "icon": "character/upstream/svg/small-blue-scarf.svg",
+        "icon": "create/wardrobe/svg/small-blue-scarf.svg",
         "rarity": "N"
       },
       {
         "id": "cigarette",
         "name": "叼烟",
-        "icon": "character/upstream/svg/cigarette.svg",
+        "icon": "create/wardrobe/svg/cigarette.svg",
         "rarity": "N"
       },
       {
         "id": "scarf",
         "name": "红围巾",
-        "icon": "character/upstream/svg/decoration-scarf.svg",
+        "icon": "create/wardrobe/svg/decoration-scarf.svg",
         "rarity": "N"
       }
     ]
@@ -912,126 +912,126 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "pink-heart-bra",
         "name": "粉色心心内衣",
-        "icon": "character/upstream/svg/pink-heart-bra.svg",
+        "icon": "create/wardrobe/svg/pink-heart-bra.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "gray-scoop-tee",
         "name": "灰色深圆领弧摆短袖",
-        "icon": "character/upstream/svg/gray-scoop-tee.svg",
+        "icon": "create/wardrobe/svg/gray-scoop-tee.svg",
         "rarity": "N"
       },
       {
         "id": "shell-top",
         "name": "白色贝壳上衣",
-        "icon": "character/upstream/svg/shell-top.svg",
+        "icon": "create/wardrobe/svg/shell-top.svg",
         "sleeveless": true,
         "rarity": "R"
       },
       {
         "id": "mosaic-top",
         "name": "马赛克上衣",
-        "icon": "character/upstream/svg/mosaic-top.svg",
+        "icon": "create/wardrobe/svg/mosaic-top.svg",
         "rarity": "R"
       },
       {
         "id": "angel-vest",
         "name": "天使配色无袖背心",
-        "icon": "character/upstream/svg/angel-vest.svg",
+        "icon": "create/wardrobe/svg/angel-vest.svg",
         "sleeveless": true,
         "rarity": "R"
       },
       {
         "id": "white-tie-shirt",
         "name": "白色衬衫",
-        "icon": "character/upstream/svg/white-tie-shirt.svg",
+        "icon": "create/wardrobe/svg/white-tie-shirt.svg",
         "rarity": "N"
       },
       {
         "id": "black-turtleneck-tee",
         "name": "高领黑色半袖",
-        "icon": "character/upstream/svg/black-turtleneck-tee.svg",
+        "icon": "create/wardrobe/svg/black-turtleneck-tee.svg",
         "rarity": "N"
       },
       {
         "id": "batfish-armor",
         "name": "鱼徽战衣",
-        "icon": "character/upstream/svg/batfish-armor.svg",
+        "icon": "create/wardrobe/svg/batfish-armor.svg",
         "rarity": "R"
       },
       {
         "id": "ivory-tunic",
         "name": "白金束腰阔袖上衣",
-        "icon": "character/upstream/svg/ivory-tunic.svg",
+        "icon": "create/wardrobe/svg/ivory-tunic.svg",
         "rarity": "SR"
       },
       {
         "id": "plain",
         "name": "普通长袖上衣",
-        "icon": "character/upstream/svg/decoration-shirt.svg",
+        "icon": "create/wardrobe/svg/decoration-shirt.svg",
         "rarity": "N"
       },
       {
         "id": "blue-vest",
         "name": "蓝色 V 领背心",
-        "icon": "character/upstream/svg/blue-vest.svg",
+        "icon": "create/wardrobe/svg/blue-vest.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "yellow-tee",
         "name": "黄色宽松短袖",
-        "icon": "character/upstream/svg/yellow-tee.svg",
+        "icon": "create/wardrobe/svg/yellow-tee.svg",
         "rarity": "N"
       },
       {
         "id": "patched-tee",
         "name": "补丁短袖",
-        "icon": "character/upstream/svg/patched-tee.svg",
+        "icon": "create/wardrobe/svg/patched-tee.svg",
         "rarity": "N"
       },
       {
         "id": "red-triangle",
         "name": "红色三角衣服",
-        "icon": "character/upstream/svg/red-triangle.svg",
+        "icon": "create/wardrobe/svg/red-triangle.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "coral-tee",
         "name": "红色短款短袖",
-        "icon": "character/upstream/svg/coral-tee.svg",
+        "icon": "create/wardrobe/svg/coral-tee.svg",
         "rarity": "N"
       },
       {
         "id": "red-cropped-tee-2",
         "name": "红色短款短袖2",
-        "icon": "character/upstream/svg/red-cropped-tee-2.svg",
+        "icon": "create/wardrobe/svg/red-cropped-tee-2.svg",
         "rarity": "N"
       },
       {
         "id": "black-cropped-tee",
         "name": "黑色短款短袖",
-        "icon": "character/upstream/svg/black-cropped-tee.svg",
+        "icon": "create/wardrobe/svg/black-cropped-tee.svg",
         "rarity": "N"
       },
       {
         "id": "loose-tee",
         "name": "宽松T恤",
-        "icon": "character/upstream/svg/loose-tee.svg",
+        "icon": "create/wardrobe/svg/loose-tee.svg",
         "rarity": "N"
       },
       {
         "id": "loose-long-sleeve",
         "name": "宽松长袖上衣",
-        "icon": "character/upstream/svg/loose-long-sleeve.svg",
+        "icon": "create/wardrobe/svg/loose-long-sleeve.svg",
         "rarity": "N"
       },
       {
         "id": "cinched-long-sleeve",
         "name": "收口宽松长袖",
-        "icon": "character/upstream/svg/cinched-long-sleeve.svg",
+        "icon": "create/wardrobe/svg/cinched-long-sleeve.svg",
         "rarity": "N"
       }
     ]
@@ -1043,308 +1043,308 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "black-red-sweatpants",
         "name": "黑红宽松卫裤",
-        "icon": "character/upstream/svg/black-red-sweatpants.svg",
+        "icon": "create/wardrobe/svg/black-red-sweatpants.svg",
         "rarity": "N"
       },
       {
         "id": "ninja-sweatpants",
         "name": "深蓝拼黑宽松卫裤",
-        "icon": "character/upstream/svg/ninja-sweatpants.svg",
+        "icon": "create/wardrobe/svg/ninja-sweatpants.svg",
         "rarity": "N"
       },
       {
         "id": "white-sweatpants",
         "name": "白色拼白宽松卫裤",
-        "icon": "character/upstream/svg/white-sweatpants.svg",
+        "icon": "create/wardrobe/svg/white-sweatpants.svg",
         "rarity": "N"
       },
       {
         "id": "walker-sweatpants",
         "name": "橙棕行者卫裤",
-        "icon": "character/upstream/svg/walker-sweatpants.svg",
+        "icon": "create/wardrobe/svg/walker-sweatpants.svg",
         "rarity": "N"
       },
       {
         "id": "black-gray-sweatpants",
         "name": "黑灰宽松卫裤",
-        "icon": "character/upstream/svg/black-gray-sweatpants.svg",
+        "icon": "create/wardrobe/svg/black-gray-sweatpants.svg",
         "rarity": "N"
       },
       {
         "id": "mosaic-pants",
         "name": "马赛克裤子",
-        "icon": "character/upstream/svg/mosaic-pants.svg",
+        "icon": "create/wardrobe/svg/mosaic-pants.svg",
         "rarity": "R"
       },
       {
         "id": "white-loose-wide-trousers",
         "name": "白色超阔长裤",
-        "icon": "character/upstream/svg/white-loose-wide-trousers.svg",
+        "icon": "create/wardrobe/svg/white-loose-wide-trousers.svg",
         "rarity": "N"
       },
       {
         "id": "space-trousers",
         "name": "宇航配色宽松卫裤",
-        "icon": "character/upstream/svg/space-trousers.svg",
+        "icon": "create/wardrobe/svg/space-trousers.svg",
         "rarity": "R"
       },
       {
         "id": "dark-gray-slight-wide-trousers",
         "name": "深灰色微阔长裤",
-        "icon": "character/upstream/svg/dark-gray-slight-wide-trousers.svg",
+        "icon": "create/wardrobe/svg/dark-gray-slight-wide-trousers.svg",
         "rarity": "N"
       },
       {
         "id": "black-slight-wide-trousers",
         "name": "黑色微阔长裤",
-        "icon": "character/upstream/svg/black-slight-wide-trousers.svg",
+        "icon": "create/wardrobe/svg/black-slight-wide-trousers.svg",
         "rarity": "N"
       },
       {
         "id": "green-ultra-shorts",
         "name": "绿色微阔超短裤",
-        "icon": "character/upstream/svg/green-ultra-shorts.svg",
+        "icon": "create/wardrobe/svg/green-ultra-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "student-shorts",
         "name": "藏蓝小学生短裤",
-        "icon": "character/upstream/svg/student-shorts.svg",
+        "icon": "create/wardrobe/svg/student-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "blue-worker-trousers",
         "name": "深蓝工人裤",
-        "icon": "character/upstream/svg/blue-worker-trousers.svg",
+        "icon": "create/wardrobe/svg/blue-worker-trousers.svg",
         "rarity": "N"
       },
       {
         "id": "worker-trousers",
         "name": "橙色工人裤",
-        "icon": "character/upstream/svg/worker-trousers.svg",
+        "icon": "create/wardrobe/svg/worker-trousers.svg",
         "rarity": "N"
       },
       {
         "id": "batfish-trousers",
         "name": "深灰战裤",
-        "icon": "character/upstream/svg/batfish-trousers.svg",
+        "icon": "create/wardrobe/svg/batfish-trousers.svg",
         "rarity": "R"
       },
       {
         "id": "royal-trousers",
         "name": "国王白长裤",
-        "icon": "character/upstream/svg/royal-trousers.svg",
+        "icon": "create/wardrobe/svg/royal-trousers.svg",
         "rarity": "R"
       },
       {
         "id": "suit-trousers",
         "name": "藏蓝西装长裤",
-        "icon": "character/upstream/svg/suit-trousers.svg",
+        "icon": "create/wardrobe/svg/suit-trousers.svg",
         "rarity": "N"
       },
       {
         "id": "plain",
         "name": "紧身裤",
-        "icon": "character/upstream/svg/decoration-pants.svg",
+        "icon": "create/wardrobe/svg/decoration-pants.svg",
         "rarity": "N"
       },
       {
         "id": "jumpsuit",
         "name": "蓝色连体裤",
-        "icon": "character/upstream/svg/decoration-jumpsuit.svg",
+        "icon": "create/wardrobe/svg/decoration-jumpsuit.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "navy-jumpsuit",
         "name": "深蓝色连体裤",
-        "icon": "character/upstream/svg/navy-jumpsuit.svg",
+        "icon": "create/wardrobe/svg/navy-jumpsuit.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "pink-polka-boxers",
         "name": "粉色波点四角内裤",
-        "icon": "character/upstream/svg/pink-polka-boxers.svg",
+        "icon": "create/wardrobe/svg/pink-polka-boxers.svg",
         "rarity": "N"
       },
       {
         "id": "red-shorts",
         "name": "红色四角内裤",
-        "icon": "character/upstream/svg/red-shorts.svg",
+        "icon": "create/wardrobe/svg/red-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "white-boxers",
         "name": "白色四角内裤",
-        "icon": "character/upstream/svg/white-boxers.svg",
+        "icon": "create/wardrobe/svg/white-boxers.svg",
         "rarity": "N"
       },
       {
         "id": "black-boxers",
         "name": "黑色四角内裤",
-        "icon": "character/upstream/svg/black-boxers.svg",
+        "icon": "create/wardrobe/svg/black-boxers.svg",
         "rarity": "N"
       },
       {
         "id": "red-briefs",
         "name": "红色三角内裤",
-        "icon": "character/upstream/svg/red-briefs.svg",
+        "icon": "create/wardrobe/svg/red-briefs.svg",
         "rarity": "N"
       },
       {
         "id": "white-briefs",
         "name": "白色三角内裤",
-        "icon": "character/upstream/svg/white-briefs.svg",
+        "icon": "create/wardrobe/svg/white-briefs.svg",
         "rarity": "N"
       },
       {
         "id": "black-briefs",
         "name": "黑色三角内裤",
-        "icon": "character/upstream/svg/black-briefs.svg",
+        "icon": "create/wardrobe/svg/black-briefs.svg",
         "rarity": "N"
       },
       {
         "id": "pink-shorts",
         "name": "粉色短裤",
-        "icon": "character/upstream/svg/pink-shorts.svg",
+        "icon": "create/wardrobe/svg/pink-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "orange-shorts",
         "name": "橙色短裤",
-        "icon": "character/upstream/svg/orange-shorts.svg",
+        "icon": "create/wardrobe/svg/orange-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "black-shorts",
         "name": "黑色短裤",
-        "icon": "character/upstream/svg/black-shorts.svg",
+        "icon": "create/wardrobe/svg/black-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "slight-wide-shorts",
         "name": "灰青色微阔短裤",
-        "icon": "character/upstream/svg/slight-wide-shorts.svg",
+        "icon": "create/wardrobe/svg/slight-wide-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "extra-wide-shorts",
         "name": "灰青色阔腿短裤",
-        "icon": "character/upstream/svg/extra-wide-shorts.svg",
+        "icon": "create/wardrobe/svg/extra-wide-shorts.svg",
         "rarity": "N"
       },
       {
         "id": "red-thong",
         "name": "红色丁字裤",
-        "icon": "character/upstream/svg/red-thong.svg",
+        "icon": "create/wardrobe/svg/red-thong.svg",
         "rarity": "N"
       },
       {
         "id": "green-thong",
         "name": "绿色丁字裤",
-        "icon": "character/upstream/svg/green-thong.svg",
+        "icon": "create/wardrobe/svg/green-thong.svg",
         "rarity": "N"
       },
       {
         "id": "purple-thong",
         "name": "紫色丁字裤",
-        "icon": "character/upstream/svg/purple-thong.svg",
+        "icon": "create/wardrobe/svg/purple-thong.svg",
         "rarity": "N"
       },
       {
         "id": "white-thong",
         "name": "白色丁字裤",
-        "icon": "character/upstream/svg/white-thong.svg",
+        "icon": "create/wardrobe/svg/white-thong.svg",
         "rarity": "N"
       },
       {
         "id": "black-thong",
         "name": "黑色丁字裤",
-        "icon": "character/upstream/svg/black-thong.svg",
+        "icon": "create/wardrobe/svg/black-thong.svg",
         "rarity": "N"
       },
       {
         "id": "denim-jeans",
         "name": "牛仔蓝普通牛仔裤",
-        "icon": "character/upstream/svg/denim-jeans.svg",
+        "icon": "create/wardrobe/svg/denim-jeans.svg",
         "rarity": "N"
       },
       {
         "id": "washed-denim-jeans",
         "name": "牛仔蓝水洗牛仔裤",
-        "icon": "character/upstream/svg/washed-denim-jeans.svg",
+        "icon": "create/wardrobe/svg/washed-denim-jeans.svg",
         "rarity": "N"
       },
       {
         "id": "light-denim-jeans",
         "name": "浅牛仔蓝普通牛仔裤",
-        "icon": "character/upstream/svg/light-denim-jeans.svg",
+        "icon": "create/wardrobe/svg/light-denim-jeans.svg",
         "rarity": "N"
       },
       {
         "id": "light-ripped-denim-jeans",
         "name": "浅牛仔蓝小破洞牛仔裤",
-        "icon": "character/upstream/svg/light-ripped-denim-jeans.svg",
+        "icon": "create/wardrobe/svg/light-ripped-denim-jeans.svg",
         "rarity": "N"
       },
       {
         "id": "dark-denim-jeans",
         "name": "深牛仔蓝普通牛仔裤",
-        "icon": "character/upstream/svg/dark-denim-jeans.svg",
+        "icon": "create/wardrobe/svg/dark-denim-jeans.svg",
         "rarity": "N"
       },
       {
         "id": "dark-large-ripped-denim-jeans",
         "name": "深牛仔蓝大破洞牛仔裤",
-        "icon": "character/upstream/svg/dark-large-ripped-denim-jeans.svg",
+        "icon": "create/wardrobe/svg/dark-large-ripped-denim-jeans.svg",
         "rarity": "N"
       },
       {
         "id": "jobs-gradient-jeans",
         "name": "渐变牛仔",
-        "icon": "character/upstream/svg/jobs-gradient-jeans.svg",
+        "icon": "create/wardrobe/svg/jobs-gradient-jeans.svg",
         "rarity": "N"
       },
       {
         "id": "denim-jumpsuit",
         "name": "牛仔蓝连体工装裤",
-        "icon": "character/upstream/svg/denim-jumpsuit.svg",
+        "icon": "create/wardrobe/svg/denim-jumpsuit.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "light-denim-jumpsuit",
         "name": "浅牛仔蓝连体工装裤",
-        "icon": "character/upstream/svg/light-denim-jumpsuit.svg",
+        "icon": "create/wardrobe/svg/light-denim-jumpsuit.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "dark-denim-jumpsuit",
         "name": "深牛仔蓝连体工装裤",
-        "icon": "character/upstream/svg/dark-denim-jumpsuit.svg",
+        "icon": "create/wardrobe/svg/dark-denim-jumpsuit.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "orange-jumpsuit",
         "name": "橙色连体工装裤",
-        "icon": "character/upstream/svg/orange-jumpsuit.svg",
+        "icon": "create/wardrobe/svg/orange-jumpsuit.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "pink-jumpsuit",
         "name": "粉红色连体工装裤",
-        "icon": "character/upstream/svg/pink-jumpsuit.svg",
+        "icon": "create/wardrobe/svg/pink-jumpsuit.svg",
         "sleeveless": true,
         "rarity": "N"
       },
       {
         "id": "loose-wide-pants",
         "name": "几何拼贴阔腿裤",
-        "icon": "character/upstream/svg/loose-wide-pants.svg",
+        "icon": "create/wardrobe/svg/loose-wide-pants.svg",
         "rarity": "N"
       }
     ]
@@ -1356,140 +1356,140 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "drink-cup",
         "name": "饮料杯外套",
-        "icon": "character/upstream/svg/drink-cup.svg",
+        "icon": "create/wardrobe/svg/drink-cup.svg",
         "sleeveless": true,
         "rarity": "R"
       },
       {
         "id": "ronin-shirt",
         "name": "深蓝行者外套",
-        "icon": "character/upstream/svg/ronin-shirt.svg",
+        "icon": "create/wardrobe/svg/ronin-shirt.svg",
         "rarity": "R"
       },
       {
         "id": "ninja-shirt",
         "name": "忍者上衣",
-        "icon": "character/upstream/svg/ninja-shirt.svg",
+        "icon": "create/wardrobe/svg/ninja-shirt.svg",
         "rarity": "R"
       },
       {
         "id": "monk-robe",
         "name": "袈裟上衣",
-        "icon": "character/upstream/svg/monk-robe.svg",
+        "icon": "create/wardrobe/svg/monk-robe.svg",
         "rarity": "R"
       },
       {
         "id": "walker-shirt",
         "name": "行者上衣",
-        "icon": "character/upstream/svg/walker-shirt.svg",
+        "icon": "create/wardrobe/svg/walker-shirt.svg",
         "rarity": "R"
       },
       {
         "id": "white-chef-jacket",
         "name": "白色厨师上衣",
-        "icon": "character/upstream/svg/white-chef-jacket.svg",
+        "icon": "create/wardrobe/svg/white-chef-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "duck-swim-ring",
         "name": "黄鸭子游泳圈",
-        "icon": "character/upstream/svg/duck-swim-ring.svg",
+        "icon": "create/wardrobe/svg/duck-swim-ring.svg",
         "rarity": "N"
       },
       {
         "id": "pink-striped-swim-ring",
         "name": "粉色条纹游泳圈",
-        "icon": "character/upstream/svg/pink-striped-swim-ring.svg",
+        "icon": "create/wardrobe/svg/pink-striped-swim-ring.svg",
         "rarity": "N"
       },
       {
         "id": "red-white-swim-ring",
         "name": "红白条纹游泳圈",
-        "icon": "character/upstream/svg/red-white-swim-ring.svg",
+        "icon": "create/wardrobe/svg/red-white-swim-ring.svg",
         "rarity": "N"
       },
       {
         "id": "sheer-blue-striped-swim-ring",
         "name": "蓝色半透明条纹游泳圈",
-        "icon": "character/upstream/svg/sheer-blue-striped-swim-ring.svg",
+        "icon": "create/wardrobe/svg/sheer-blue-striped-swim-ring.svg",
         "rarity": "R"
       },
       {
         "id": "sheer-pink-swim-ring",
         "name": "粉色半透明游泳圈",
-        "icon": "character/upstream/svg/sheer-pink-swim-ring.svg",
+        "icon": "create/wardrobe/svg/sheer-pink-swim-ring.svg",
         "rarity": "R"
       },
       {
         "id": "space-shirt",
         "name": "宇航配色宽松卫衣",
-        "icon": "character/upstream/svg/space-shirt.svg",
+        "icon": "create/wardrobe/svg/space-shirt.svg",
         "rarity": "R"
       },
       {
         "id": "charcoal-blazer",
         "name": "深灰西装外套",
-        "icon": "character/upstream/svg/charcoal-blazer.svg",
+        "icon": "create/wardrobe/svg/charcoal-blazer.svg",
         "rarity": "N"
       },
       {
         "id": "secondary-jacket",
         "name": "中学生外套",
-        "icon": "character/upstream/svg/secondary-jacket.svg",
+        "icon": "create/wardrobe/svg/secondary-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "student-jacket",
         "name": "小学生外套",
-        "icon": "character/upstream/svg/student-jacket.svg",
+        "icon": "create/wardrobe/svg/student-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "blue-worker-jacket",
         "name": "深蓝反光工人外套",
-        "icon": "character/upstream/svg/blue-worker-jacket.svg",
+        "icon": "create/wardrobe/svg/blue-worker-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "worker-jacket",
         "name": "橙色反光工人外套",
-        "icon": "character/upstream/svg/worker-jacket.svg",
+        "icon": "create/wardrobe/svg/worker-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "suit-jacket",
         "name": "藏蓝西装上衣",
-        "icon": "character/upstream/svg/suit-jacket.svg",
+        "icon": "create/wardrobe/svg/suit-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "aloha-jacket",
         "name": "藏蓝短袖外套",
-        "icon": "character/upstream/svg/aloha-jacket.svg",
+        "icon": "create/wardrobe/svg/aloha-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "aloha-long-jacket",
         "name": "藏蓝长袖外套",
-        "icon": "character/upstream/svg/aloha-long-jacket.svg",
+        "icon": "create/wardrobe/svg/aloha-long-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "aloha-open-jacket",
         "name": "藏蓝敞胸短袖外套",
-        "icon": "character/upstream/svg/aloha-open-jacket.svg",
+        "icon": "create/wardrobe/svg/aloha-open-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "aloha-open-long-jacket",
         "name": "藏蓝敞胸长袖外套",
-        "icon": "character/upstream/svg/aloha-open-long-jacket.svg",
+        "icon": "create/wardrobe/svg/aloha-open-long-jacket.svg",
         "rarity": "N"
       },
       {
         "id": "green-vest",
         "name": "绿色开襟外套",
-        "icon": "character/upstream/svg/green-vest.svg",
+        "icon": "create/wardrobe/svg/green-vest.svg",
         "sleeveless": true,
         "rarity": "N"
       }
@@ -1502,133 +1502,133 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "ninja-worker-boots",
         "name": "束带宽筒长靴",
-        "icon": "character/upstream/svg/ninja-worker-boots.svg",
+        "icon": "create/wardrobe/svg/ninja-worker-boots.svg",
         "rarity": "R"
       },
       {
         "id": "gray-plain-shoes",
         "name": "灰色普通鞋",
-        "icon": "character/upstream/svg/gray-plain-shoes.svg",
+        "icon": "create/wardrobe/svg/gray-plain-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "brown-worker-boots",
         "name": "棕色宽筒长靴",
-        "icon": "character/upstream/svg/brown-worker-boots.svg",
+        "icon": "create/wardrobe/svg/brown-worker-boots.svg",
         "rarity": "N"
       },
       {
         "id": "navy-slippers",
         "name": "深蓝色拖鞋",
-        "icon": "character/upstream/svg/navy-slippers.svg",
+        "icon": "create/wardrobe/svg/navy-slippers.svg",
         "rarity": "N"
       },
       {
         "id": "navy-sandals",
         "name": "深蓝色凉鞋",
-        "icon": "character/upstream/svg/navy-sandals.svg",
+        "icon": "create/wardrobe/svg/navy-sandals.svg",
         "rarity": "N"
       },
       {
         "id": "orange-shoes",
         "name": "橙色普通鞋",
-        "icon": "character/upstream/svg/orange-shoes.svg",
+        "icon": "create/wardrobe/svg/orange-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "colorblock-shoes",
         "name": "灰蓝拼色鞋",
-        "icon": "character/upstream/svg/colorblock-shoes.svg",
+        "icon": "create/wardrobe/svg/colorblock-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "brown-shoes",
         "name": "棕色普通鞋",
-        "icon": "character/upstream/svg/brown-shoes.svg",
+        "icon": "create/wardrobe/svg/brown-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "student-long-socks-shoes",
         "name": "黑鞋长白袜",
-        "icon": "character/upstream/svg/student-long-socks-shoes.svg",
+        "icon": "create/wardrobe/svg/student-long-socks-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "tricolor-long-socks-shoes",
         "name": "黑鞋三色横条长袜",
-        "icon": "character/upstream/svg/tricolor-long-socks-shoes.svg",
+        "icon": "create/wardrobe/svg/tricolor-long-socks-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "striped-long-socks-shoes",
         "name": "黑鞋黑白条纹长袜",
-        "icon": "character/upstream/svg/striped-long-socks-shoes.svg",
+        "icon": "create/wardrobe/svg/striped-long-socks-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "student-shoes",
         "name": "黑鞋短白袜",
-        "icon": "character/upstream/svg/student-shoes.svg",
+        "icon": "create/wardrobe/svg/student-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "black-worker-boots",
         "name": "黑色宽筒长靴",
-        "icon": "character/upstream/svg/black-worker-boots.svg",
+        "icon": "create/wardrobe/svg/black-worker-boots.svg",
         "rarity": "N"
       },
       {
         "id": "blue-worker-boots",
         "name": "蓝色宽筒长靴",
-        "icon": "character/upstream/svg/blue-worker-boots.svg",
+        "icon": "create/wardrobe/svg/blue-worker-boots.svg",
         "rarity": "N"
       },
       {
         "id": "gray-worker-boots",
         "name": "灰色宽筒长靴",
-        "icon": "character/upstream/svg/gray-worker-boots.svg",
+        "icon": "create/wardrobe/svg/gray-worker-boots.svg",
         "rarity": "N"
       },
       {
         "id": "worker-boots",
         "name": "黄色宽筒长靴",
-        "icon": "character/upstream/svg/worker-boots.svg",
+        "icon": "create/wardrobe/svg/worker-boots.svg",
         "rarity": "N"
       },
       {
         "id": "gray-sneakers",
         "name": "灰色系带休闲鞋",
-        "icon": "character/upstream/svg/gray-sneakers.svg",
+        "icon": "create/wardrobe/svg/gray-sneakers.svg",
         "rarity": "N"
       },
       {
         "id": "batfish-boots",
         "name": "黑色战靴",
-        "icon": "character/upstream/svg/batfish-boots.svg",
+        "icon": "create/wardrobe/svg/batfish-boots.svg",
         "rarity": "R"
       },
       {
         "id": "black-dress-shoes",
         "name": "黑皮鞋",
-        "icon": "character/upstream/svg/black-dress-shoes.svg",
+        "icon": "create/wardrobe/svg/black-dress-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "plain",
         "name": "普通鞋子",
-        "icon": "character/upstream/svg/decoration-shoes.svg",
+        "icon": "create/wardrobe/svg/decoration-shoes.svg",
         "rarity": "N"
       },
       {
         "id": "brown-boots",
         "name": "棕色长靴",
-        "icon": "character/upstream/svg/brown-boots.svg",
+        "icon": "create/wardrobe/svg/brown-boots.svg",
         "rarity": "N"
       },
       {
         "id": "dark-boots",
         "name": "深棕色长靴",
-        "icon": "character/upstream/svg/dark-boots.svg",
+        "icon": "create/wardrobe/svg/dark-boots.svg",
         "rarity": "N"
       }
     ]
@@ -1640,79 +1640,79 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "gourd",
         "name": "葫芦",
-        "icon": "character/upstream/svg/gourd.svg",
+        "icon": "create/wardrobe/svg/gourd.svg",
         "rarity": "R"
       },
       {
         "id": "paired-swords",
         "name": "佩剑",
-        "icon": "character/upstream/svg/paired-swords.svg",
+        "icon": "create/wardrobe/svg/paired-swords.svg",
         "rarity": "R"
       },
       {
         "id": "angel-wings",
         "name": "白色天使翅膀",
-        "icon": "character/upstream/svg/angel-wings.svg",
+        "icon": "create/wardrobe/svg/angel-wings.svg",
         "rarity": "SR"
       },
       {
         "id": "dual-swords",
         "name": "双刀",
-        "icon": "character/upstream/svg/dual-swords.svg",
+        "icon": "create/wardrobe/svg/dual-swords.svg",
         "rarity": "R"
       },
       {
         "id": "greatsword",
         "name": "大剑",
-        "icon": "character/upstream/svg/greatsword.svg",
+        "icon": "create/wardrobe/svg/greatsword.svg",
         "rarity": "SR"
       },
       {
         "id": "kappa-shell",
         "name": "河童龟壳",
-        "icon": "character/upstream/svg/kappa-shell.svg",
+        "icon": "create/wardrobe/svg/kappa-shell.svg",
         "rarity": "R"
       },
       {
         "id": "crimson-cape",
         "name": "绯红披风",
-        "icon": "character/upstream/svg/crimson-cape.svg",
+        "icon": "create/wardrobe/svg/crimson-cape.svg",
         "rarity": "R"
       },
       {
         "id": "charcoal-cape",
         "name": "漆黑披风",
-        "icon": "character/upstream/svg/charcoal-cape.svg",
+        "icon": "create/wardrobe/svg/charcoal-cape.svg",
         "rarity": "R"
       },
       {
         "id": "azure-cape",
         "name": "湛蓝披风",
-        "icon": "character/upstream/svg/azure-cape.svg",
+        "icon": "create/wardrobe/svg/azure-cape.svg",
         "rarity": "R"
       },
       {
         "id": "solid-gold-cape",
         "name": "纯色金披风",
-        "icon": "character/upstream/svg/solid-gold-cape.svg",
+        "icon": "create/wardrobe/svg/solid-gold-cape.svg",
         "rarity": "N"
       },
       {
         "id": "solid-red-cape",
         "name": "纯色红披风",
-        "icon": "character/upstream/svg/solid-red-cape.svg",
+        "icon": "create/wardrobe/svg/solid-red-cape.svg",
         "rarity": "N"
       },
       {
         "id": "solid-blue-cape",
         "name": "纯色蓝披风",
-        "icon": "character/upstream/svg/solid-blue-cape.svg",
+        "icon": "create/wardrobe/svg/solid-blue-cape.svg",
         "rarity": "N"
       },
       {
         "id": "solid-black-cape",
         "name": "纯色黑披风",
-        "icon": "character/upstream/svg/solid-black-cape.svg",
+        "icon": "create/wardrobe/svg/solid-black-cape.svg",
         "rarity": "N"
       }
     ]
@@ -1724,19 +1724,19 @@ const WARDROBE_CATEGORIES=[
       {
         "id": "space-gloves",
         "name": "橙色宇航手套",
-        "icon": "character/upstream/svg/space-gloves.svg",
+        "icon": "create/wardrobe/svg/space-gloves.svg",
         "rarity": "R"
       },
       {
         "id": "batfish-gloves",
         "name": "黑色手套",
-        "icon": "character/upstream/svg/batfish-gloves.svg",
+        "icon": "create/wardrobe/svg/batfish-gloves.svg",
         "rarity": "N"
       },
       {
         "id": "plain",
         "name": "普通手套",
-        "icon": "character/upstream/svg/decoration-gloves.svg",
+        "icon": "create/wardrobe/svg/decoration-gloves.svg",
         "rarity": "N"
       }
     ]

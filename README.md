@@ -69,3 +69,18 @@ node --test tests/test_factory_sync.cjs tests/test_firebase_world.cjs
 首页按查看设备的当地时间更新太阳、月亮、天空渐变和海水明暗。日出固定为 06:00，日落固定为 18:00；这是游戏化的时间表现，不使用定位，也不计算当地真实天文日出日落。每 30 秒校准，后台暂停定时器，回到页面时立即跟随当前时间。
 
 时间逻辑验证：`node --test tests/test_sky_clock.cjs`。
+
+
+## 角色创建与扫码进入游戏（v1.0.223）
+
+首次打开 `index.html` 会进入 `create/`。完成故事、命名、换装和工厂选择后，完成页会在浏览器本地生成二维码；也可点击「この端末でゲームを始める」。二维码使用同站点 `index.html#fishman=…`，包含版本、名字、10 个穿搭槽位、5 个体型参数和首选工厂。手机可独立导入，不依赖 iPad 的 localStorage，也不需要部署新的云数据库规则。
+
+角色资料通过 `onboarding-profile.js` 校验并保存到 `sea-game-creator-profile-v1`。名字同步到现有工厂地图的名字设置；链接导入完成后会移除地址栏中的角色片段。收到的穿搭会解锁并交给原角色 SVG 引擎恢复。
+
+首选工厂支持苹果、草莓、可可、咖啡、茶叶、羊毛、鸡蛋、猪肉、蜂蜜和牛奶；初期产物文字、图标和身份牌随选择切换。当前建筑场景与经营数值及后续升级仍沿用原游戏的三级流程，尚未新增十套独立建筑或经营平衡。
+
+`?skipCreate=1` 可用于跳过创建的旧流程测试。无效角色链接会回到创建页并显示重建提示。`create/vendor/qrcode.js` 使用 MIT 许可的 qrcode-generator 1.4.4，版权声明保留在文件头。
+
+本地验证：`python3 -m http.server 8767 --bind 127.0.0.1`，打开 `http://127.0.0.1:8767/`。角色 iframe 可用 `python3 character/build-embed.py` 重新打包；其源文件统一位于 `create/wardrobe/`。
+
+自动检查：`node tests/test_onboarding_profile.cjs`，以及现有 `test_factory_sync.cjs`、`test_firebase_world.cjs`、`test_sky_clock.cjs`。
