@@ -3,12 +3,9 @@
  const profile=window.SeaOnboarding?.profile,factory=window.SeaOnboarding?.factory;
  if(!profile||!factory)return;
  const language=GameI18n.language;
- const badge=document.getElementById('creatorIdentity');badge.hidden=false;
- const name=document.createElement('b');name.textContent=profile.name;
- const type=document.createElement('span');type.textContent=factory[language]||factory.ja;
- badge.append(name,type);
- window.addEventListener('factory-player-name-changed',()=>{const saved=SeaProfile.load();if(saved){name.textContent=saved.name;document.title=saved.name+' · '+type.textContent;}});
- document.title=profile.name+' · '+type.textContent;
+ const factoryName=factory[language]||factory.ja;
+ document.title=profile.name+' · '+factoryName;
+ window.addEventListener('factory-player-name-changed',()=>{const saved=SeaProfile.load();if(saved)document.title=saved.name+' · '+factoryName;});
  const product=factory.products[{ja:0,zh:1,en:2}[language]??0];
  const icon='create/assets/creation/products/'+profile.factory+'.svg';
  function updateIcons(node){

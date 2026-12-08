@@ -55,14 +55,14 @@
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  const source=`img/homepage/${factory.type}.svg?v=1.0.223`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.224`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){entry.card.classList.add('is-new','is-rising');later(()=>entry.card.classList.remove('is-rising'),3000);later(()=>entry.card.classList.remove('is-new'),7500)}
   updateCount();return entry;
  }
  function notifyFactory(factory){
   const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
-  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.223';star.alt='';
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.224';star.alt='';
   const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
   notice.append(star,label);stack.append(notice);
   while(stack.children.length>3)stack.firstElementChild.remove();
@@ -71,7 +71,7 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.223`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.224`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   notifyFactory(factory);

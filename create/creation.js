@@ -102,7 +102,6 @@
       const qrBox=document.createElement('div');qrBox.className='transfer-qr';qrBox.setAttribute('role','img');qrBox.setAttribute('aria-label','この魚人でゲームを始めるQRコード');point(qrBox,473,384,420,420);qrBox.innerHTML=qr.createSvgTag({cellSize:4,margin:4,scalable:true});controls.append(qrBox);
       const start=document.createElement('a');start.className='creation-hit transfer-start';start.href=gameURL.href;start.setAttribute('aria-label','この端末でゲームを始める');point(start,865,872,453,102);controls.append(start);
       const copyLink=button('ゲームのリンクをコピー',30,936,310,65,async()=>{try{await navigator.clipboard.writeText(gameURL.href);copyLink.textContent='コピーしました';}catch{const field=document.createElement('input');field.value=gameURL.href;field.setAttribute('aria-label','ゲームのリンク');point(field,30,936,600,65);controls.append(field);field.select();}});copyLink.textContent='リンクをコピー';
-      button('工場を選び直す',1050,940,260,65,()=>go('factory')).textContent='工場を選び直す';
     }
   }
   window.openCreation=()=>window.transitionScene(()=>{document.querySelector('.story').hidden=true;section.hidden=false;stage='name';render();});
