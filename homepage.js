@@ -55,14 +55,20 @@
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  const source=`img/homepage/${factory.type}.svg?v=1.0.225`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.226`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
-  if(animate){entry.card.classList.add('is-new','is-rising');later(()=>entry.card.classList.remove('is-rising'),3000);later(()=>entry.card.classList.remove('is-new'),7500)}
+  if(animate){
+   const version=entry.celebration=(entry.celebration||0)+1;
+   entry.card.classList.remove('is-new','is-rising');void entry.card.offsetWidth;
+   entry.card.classList.add('is-new','is-rising');
+   later(()=>{if(entry.celebration===version)entry.card.classList.remove('is-rising')},3000);
+   later(()=>{if(entry.celebration===version)entry.card.classList.remove('is-new')},7500);
+  }
   updateCount();return entry;
  }
  function notifyFactory(factory){
   const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
-  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.225';star.alt='';
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.226';star.alt='';
   const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
   notice.append(star,label);stack.append(notice);
   while(stack.children.length>3)stack.firstElementChild.remove();
@@ -71,24 +77,26 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.225`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.226`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   notifyFactory(factory);
   const viewport=$('worldViewport'),page=Math.floor([...factories.keys()].indexOf(factory.id)/positions.length);
   viewport.scrollTo({left:page*viewport.clientWidth,top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?800:3800;
-  later(()=>{busy=false;celebrateNext()},duration);
+  later(()=>{queued.delete(factory.id);busy=false;celebrateNext()},duration);
  }
  function receive(kind,factory){
-  if(kind==='factory_updated'){
-   const pending=queue.find(item=>item.id===factory.id);if(pending)Object.assign(pending,factory);
-   if(factories.has(factory.id))renderFactory(factory);
-   return;
-  }
-  if(factories.has(factory.id)||queued.has(factory.id))return;
+  const old=factories.get(factory.id)?.factory;
+  const pending=queue.find(item=>item.id===factory.id);
+  if(pending){Object.assign(pending,factory);return;}
+  // Ignore repeat snapshots, but celebrate a committed rebuild/upgrade of an
+  // existing player's document just like a newly created document.
+  if(old&&old.name===factory.name&&old.stage===factory.stage&&old.updatedAt===factory.updatedAt)return;
+  if(queued.has(factory.id)){if(old)renderFactory(factory);return;}
   queued.add(factory.id);queue.push(factory);celebrateNext();
  }
+
  async function connect(){
   status('连接中…','connecting');
   if(stream)stream();
@@ -98,6 +106,11 @@
     queue=[];queued.clear();busy=false;factories.clear();
     $('worldFactories').replaceChildren();fitScene(0);$('factoryNotification').replaceChildren();
     for(const factory of items)renderFactory(factory);updateCount();
+    for(const factory of items){
+     const age=Date.now()-factory.updatedAt;
+     if(Number.isFinite(factory.updatedAt)&&age>=0&&age<60000){queued.add(factory.id);queue.push(factory);}
+    }
+    celebrateNext();
    },
    event:receive,
    remove(id){const entry=factories.get(id);entry?.card.remove();factories.delete(id);updateCount();fitScene()},

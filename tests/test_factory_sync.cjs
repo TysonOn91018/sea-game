@@ -39,3 +39,14 @@ test('changing a name updates pending completed work without losing its stage',a
 test('naming an unbuilt factory sends rename-only work',async()=>{
  const a=create({online:false});a.storage.set('sea-game-world-name','小海');a.events['factory-player-name-changed']();assert.equal(a.job().renameOnly,true);
 });
+test('same-name same-stage rebuild publishes again, but the same completion is not replayed',async()=>{
+ const a=create();a.storage.set('sea-game-world-name','小海');a.context.state.phase='ready';
+ a.report();await settle();const first=a.requests[0].completionId;assert(first);
+ a.report();await settle();assert.equal(a.requests.length,1);
+ a.context.state.worldFactoryId=null;a.report();await settle();assert.equal(a.requests.length,2);assert.notEqual(a.requests[1].completionId,first);
+});
+test('stage upgrade has its own completion marker and a retry preserves it',async()=>{
+ const a=create({online:false});a.context.state.phase='ready';a.report();const first=a.job().completionId;
+ a.context.state.stage=2;a.report();const upgrade=a.job().completionId;assert.notEqual(first,upgrade);
+ a.context.navigator.onLine=true;a.events.online();await settle();assert.equal(a.requests[0].completionId,upgrade);assert.equal(a.job(),null);
+});

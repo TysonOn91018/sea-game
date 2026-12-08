@@ -36,3 +36,15 @@ test('rename-only never creates a factory and preserves an existing factory leve
  await a.cloud.publish({name:'小鱼',stage:3});await a.cloud.publish({name:'小海',stage:1,renameOnly:true});
  assert.equal(a.record().name,'小海');assert.equal(a.record().stage,3);assert.equal(a.record().createdAt,a.stamp);assert.equal(a.writes(),2);
 });
+test('new completion writes a fresh event for an existing same-name same-level factory',async()=>{
+ const a=setup();await a.cloud.publish({name:'小海',stage:1,completionId:'run-a:1'});assert.equal(a.writes(),1);
+ await a.cloud.publish({name:'小海',stage:1,completionId:'run-a:1'});assert.equal(a.writes(),1);
+ await a.cloud.publish({name:'小海',stage:1,completionId:'run-b:1'});assert.equal(a.writes(),2);assert.equal(a.record().createdAt,a.stamp);
+});
+test('normalized updates expose committed timestamps and ignore pending local writes',async()=>{
+ const a=setup(),events=[];await a.cloud.subscribe({initial(){},event:(...args)=>events.push(args),status(){},error:e=>{throw e}});
+ a.send(snapshot([doc('old')]));
+ const updated={id:'old',data:()=>({name:'小鱼',stage:1,updatedAt:{toMillis:()=>12345}})};
+ const local=snapshot([updated],[{type:'modified',doc:updated}]);local.metadata.hasPendingWrites=true;a.send(local);assert.equal(events.length,0);
+ a.send(snapshot([updated],[{type:'modified',doc:updated}]));assert.equal(events[0][1].updatedAt,12345);
+});
