@@ -2127,3 +2127,5 @@ html:lang(zh-CN) .mission-entry::after{content:'任务';font-family:Xiaolai,sans
 .player-name-actions button{padding:11px 18px;border:1px solid #3b3936;border-radius:14px;background:#f291bb;color:#342b30;font:inherit;font-weight:700;cursor:pointer}
 .player-name-actions #cancelPlayerName{background:#fff}
 .player-name-settings{position:absolute;top:54%;left:20%;width:60%;padding:9px 4px;border:1px solid #574b44;border-radius:12px;background:#fff9e9;color:#3b3936;font-size:4cqw;cursor:pointer}
+
+.creator-identity{position:absolute;z-index:24;left:3%;top:7%;max-width:40%;display:flex;flex-direction:column;padding:5px 9px;border:1px solid #173d50;border-radius:12px;background:#fff9daeb;color:#173d50;font-size:clamp(10px,2.7cqw,17px);pointer-events:none}.creator-identity b,.creator-identity span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.creator-identity[hidden]{display:none}

@@ -451,13 +451,20 @@
  }
  Object.assign(dictionary,language==='en'?{'快进：完成教学':'Skip to: tutorial complete','已达雇用上限':'Hiring limit reached'}:{'快进：完成教学':'早送り：チュートリアル完了','已达雇用上限':'雇用上限に達しました'});
  const sourcePattern=new RegExp(Object.keys(dictionary).sort((a,b)=>b.length-a.length).map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
- function translate(value){
+ function translateBase(value){
   const text=String(value);if(language==='zh'||!/[\u3400-\u9fff]/.test(text))return text;
   if(dictionary[text])return dictionary[text];
   if(language==='en')return text.replace(sourcePattern,match=>dictionary[match]);
   let result=text.replace(/(鱼人社员|(?:兼职|农民|国王|鲨鱼|小丑|变异|外星|海绵)?鱼人|鱼神)产量/g,'$1の生産量').replace(/招募 (\d+) 个(.+?)，([\d., A-Za-z]+) 苹果/g,'$2を$1人雇う（$3リンゴ）').replace(/招募 (\d+) 个(.+?)，([\d., A-Za-z]+) 金币/g,'$2を$1人雇う（$3コイン）').replace(/卖出 (\d+) 箱/g,'リンゴ箱を$1箱売る').replace(/每 (\d+) 名农民鱼人[，,]?使/g,'農家魚人$1人につき').replace(/每名(.+?)的秒产/g,'$1の1人あたりの毎秒生産量');
   // One pass prevents Japanese output from being re-translated by shorter source terms.
   return result.replace(sourcePattern,match=>dictionary[match]);
+ }
+ function translate(value){
+  const text=translateBase(value),factory=window.SeaOnboarding?.factory;
+  if(!factory||window.SeaOnboarding.profile.factory==='apple')return text;
+  const product=factory.products[{ja:0,zh:1,en:2}[language]??0];
+  return text.replace(/苹果农场|リンゴ農場|Apple Farm/gi,factory[language]||factory.ja)
+   .replace(/苹果(?!汁|电脑)|リンゴ(?!ジュース)|りんご(?!パソコン)|\bapples\b/gi,product);
  }
  const dialogueTranslations={
  'あの上の工場は、まだレベル1じゃ！':['上面的工厂现在还是1级！','That factory up there is still at Level 1!'],
