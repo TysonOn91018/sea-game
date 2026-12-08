@@ -168,12 +168,12 @@ function render(){
   frame.style.setProperty('--page',page);
   document.querySelector('.story').style.setProperty('--page',page);
   frame.dataset.page=page;
-  advance.setAttribute('aria-label',`${page+1}ページ目。次のページへ`);
+  document.querySelector('#story-swipe-hint').textContent=page>0&&page<7?`↓ 下にスワイプして次へ · ${page}/6`:'';
 }
 function setPage(value){if(Math.max(0,Math.min(7,value))===page)return;window.transitionScene(()=>setPageNow(value));}
 function setPageNow(value){const previousPage=page;page=Math.max(0,Math.min(7,value));render();if(page===1&&previousPage!==1)startSecondPageTypewriter();else if(previousPage===1&&page!==1)typewriterRun++;if(page===2&&previousPage!==2)startThirdPageSequence();else if(previousPage===2&&page!==2)thirdRun++;if(page===3&&previousPage!==3)startFourthPage();else if(previousPage===3&&page!==3){fourthRun++;frame.classList.remove('fourth-playing');}if(page>=4&&previousPage!==page)startLaterTypewriter();else if(previousPage>=4&&page!==previousPage)laterRun++;if(page===6&&previousPage!==6){sevenFactories.removeAttribute('src');const run=++sevenFactoryRun;requestAnimationFrame(()=>{if(page===6&&run===sevenFactoryRun)sevenFactories.src=`assets/story-seven-factories.svg?v=seven-grow-2&run=${run}`;});}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page===1)updateTypewriter();});
-advance.addEventListener('click',()=>setPage(page+1));
+window.attachStorySwipe(frame,direction=>setPage(page+direction));
 let storyTapPending=false;
 storyButton.addEventListener('click',()=>{
   if(storyTapPending)return;
@@ -198,8 +198,8 @@ startButton.addEventListener('click',()=>{
 document.querySelector('#coming-soon button').addEventListener('click',()=>document.querySelector('#coming-soon').close());
 document.addEventListener('keydown',event=>{
   if(document.querySelector('#coming-soon').open || !document.querySelector('#creation').hidden)return;
-  if(event.key==='ArrowLeft'){event.preventDefault();setPage(page-1);}
-  else if(['ArrowRight',' '].includes(event.key)){event.preventDefault();setPage(page+1);}
+  if(['ArrowLeft','ArrowUp'].includes(event.key)){event.preventDefault();setPage(page-1);}
+  else if(['ArrowRight','ArrowDown',' '].includes(event.key)){event.preventDefault();setPage(page+1);}
 });
 render();
 
