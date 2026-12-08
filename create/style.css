@@ -200,11 +200,16 @@
 /* Hidden overflow can still auto-scroll focused buttons; clip cannot. */
 #creation,.story{overflow:clip}
 
-/* Story navigation is a vertical swipe, rather than a full-page tap target. */
-.story-frame{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.story-frame.is-swiping{cursor:grabbing}
-.advance-hit{cursor:inherit}
-.story-swipe-hint{position:absolute;z-index:2;bottom:1.3%;left:50%;transform:translateX(-50%);margin:0;padding:.35em .8em;border-radius:999px;background:#173d50b3;color:#fff;font-size:clamp(10px,1.15cqw,17px);line-height:1.4;white-space:nowrap;pointer-events:none}
-.story-swipe-hint:empty{display:none}
 
-.story-swipe-preview{contain:layout paint;user-select:none}.story-frame.is-swiping button{pointer-events:none}
+/* Continuous reading: native scrolling, no slide replacement or scroll snapping. */
+.story.story-scroll{display:block;height:100dvh;width:100%;overflow-x:clip;overflow-y:auto;touch-action:pan-y;overscroll-behavior-y:contain;scroll-snap-type:none;background:#213e56;position:relative;scrollbar-width:thin;scrollbar-color:#8dd5ef #213e56}
+.story-chapter{position:relative;width:100%;overflow:clip;isolation:isolate}
+.story-scroll .story-reading-frame{position:relative;width:min(100%,1366px);aspect-ratio:1366/1024;margin:0 auto;touch-action:pan-y;cursor:auto;user-select:auto;-webkit-user-select:auto;transform:none;outline:none}
+.chapter-backdrop{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;filter:blur(32px);transform:scale(1.08)}
+.chapter-backdrop .story-art{top:calc(var(--page) * -100%)}
+.scroll-story-line{opacity:0;will-change:opacity,transform}
+.story-scroll .third-object,.story-scroll .imagination-layer,.story-scroll .six-card,.story-scroll .seven-factories,.story-scroll .fourth-full-title{animation:none!important;will-change:opacity,transform}
+.story-chapter:not(.is-reading) *{animation-play-state:paused!important}
+.story-read-hint{position:absolute;bottom:1.5%;left:50%;transform:translateX(-50%);margin:0;padding:.35em .85em;border-radius:999px;background:#173d50b3;color:white;font-size:clamp(11px,1.3cqw,18px);white-space:nowrap;pointer-events:none}
+@media(max-width:600px){.story-scroll .story-two-copy,.story-scroll .story-three-copy,.story-scroll .story-four-copy,.story-scroll .story-later-copy{font-size:2.5cqw}.story-scroll .story-three-top{white-space:normal;line-height:1.4}.story-scroll .story-three-top .line{min-height:0}}
+@media(prefers-reduced-motion:reduce){.scroll-story-line{opacity:1!important;transform:none!important}}
