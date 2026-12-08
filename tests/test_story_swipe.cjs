@@ -1,14 +1,19 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../create/story-swipe.js'),'utf8');
-function setup(){
- const handlers={},steps=[],timers=new Map();let time=0,id=0;
- const context={window:{},performance:{now:()=>time},setTimeout:fn=>{timers.set(++id,fn);return id},clearTimeout:id=>timers.delete(id)};
- vm.createContext(context);vm.runInContext(source,context);
- const frame={clientHeight:800,classList:{add(){},remove(){}},setPointerCapture(){},addEventListener:(type,fn)=>handlers[type]=fn};context.window.attachStorySwipe(frame,step=>steps.push(step));
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+function setup(initial=1){
+ const handlers={},steps=[],timers=new Map(),children=[],animations=[];let time=0,id=0,page=initial;
+ const style=()=>({setProperty(k,v){this[k]=v;}});
+ const element=()=>({style:style(),dataset:{},classList:{add(){},remove(){}},removeAttribute(){},setAttribute(){},querySelectorAll:()=>[],querySelector:()=>null,remove(){const i=children.indexOf(this);if(i>=0)children.splice(i,1);},animate(frames,options){animations.push({frames,options});return {finished:Promise.resolve(),cancel(){}};}});
+ const frame={...element(),clientHeight:800,clientWidth:1067,offsetTop:0,offsetLeft:0,getAnimations:()=>[],cloneNode:()=>element(),setPointerCapture(){},parentElement:{append:child=>children.push(child)},addEventListener:(type,fn)=>handlers[type]=fn};
+ const context={window:{},matchMedia:()=>({matches:false}),performance:{now:()=>time},setTimeout:fn=>{timers.set(++id,fn);return id},clearTimeout:id=>timers.delete(id)};
+ vm.createContext(context);vm.runInContext(source,context);context.window.attachStorySwipe(frame,step=>{steps.push(step);page+=step;},{getPage:()=>page,maxPage:7});
  const event=(x,y,extra={})=>({button:0,pointerId:1,isPrimary:true,clientX:x,clientY:y,target:{closest:()=>false},...extra});
- return {steps,handlers,down:(x,y,extra)=>handlers.pointerdown(event(x,y,extra)),up:(x,y)=>handlers.pointerup(event(x,y)),advance:ms=>time+=ms,wheel:(dy,extra={})=>handlers.wheel({deltaY:dy,deltaX:0,deltaMode:0,ctrlKey:false,preventDefault(){},...extra}),endWheel:()=>{for(const fn of timers.values())fn();timers.clear();}};
+ return {frame,children,steps,animations,handlers,down:(x,y,extra)=>handlers.pointerdown(event(x,y,extra)),move:(x,y)=>handlers.pointermove(event(x,y)),up:(x,y)=>handlers.pointerup(event(x,y)),advance:ms=>time+=ms,wheel:dy=>handlers.wheel({deltaY:dy,deltaX:0,deltaMode:0,ctrlKey:false,preventDefault(){}}),endWheel:()=>{for(const fn of timers.values())fn();timers.clear();}};
 }
-test('down advances, up returns, and each pointer gesture advances at most once',()=>{const a=setup();a.down(0,0);a.up(2,130);a.up(2,250);a.down(0,200);a.up(0,50);assert.deepEqual(a.steps,[1,-1]);});
-test('taps, short movement, horizontal drags, cancelled and multi-touch gestures do not turn pages',()=>{const a=setup();a.down(0,0);a.up(0,0);a.down(0,0);a.up(0,30);a.down(0,0);a.up(150,90);a.down(0,0);a.handlers.pointercancel();a.up(0,150);a.down(0,0);a.down(0,0,{isPrimary:false});a.up(0,150);assert.deepEqual(a.steps,[]);});
-test('buttons remain clickable, and an excessively slow drag is ignored',()=>{const a=setup();a.down(0,0,{target:{closest:()=>true}});a.up(0,200);a.down(0,0);a.advance(2000);a.up(0,200);assert.deepEqual(a.steps,[]);});
-test('wheel inertia advances only once, and a separate reverse gesture goes back',()=>{const a=setup();a.wheel(35);a.wheel(35);a.wheel(100);a.wheel(100);assert.deepEqual(a.steps,[1]);a.endWheel();a.wheel(-70);assert.deepEqual(a.steps,[1,-1]);});
+test('the two pages track the pointer before release; a full swipe then commits',async()=>{const a=setup();a.down(0,0);a.move(0,100);assert.equal(a.frame.style.transform,'translate3d(0,100px,0)');assert.equal(a.children[0].style.transform,'translate3d(0,-700px,0)');assert.deepEqual(a.steps,[]);a.advance(400);a.up(0,240);await settle();assert.deepEqual(a.steps,[1]);assert.equal(a.children.length,0);assert.equal(a.frame.style.transform,'');assert.equal(a.animations[0].frames[1].transform,'translate3d(0,800px,0)');});
+test('a short slow drag springs back; a short fast flick turns the page',async()=>{const a=setup();a.down(0,0);a.move(0,60);a.advance(400);a.up(0,60);await settle();assert.deepEqual(a.steps,[]);assert.equal(a.animations[0].frames[1].transform,'translate3d(0,0px,0)');a.down(0,0);a.advance(70);a.up(0,60);await settle();assert.deepEqual(a.steps,[1]);});
+test('upward swipes return, and boundary pulls resist without exposing a page',async()=>{const a=setup();a.down(0,200);a.advance(400);a.up(0,0);await settle();assert.deepEqual(a.steps,[-1]);a.down(0,200);a.move(0,0);assert.equal(a.children.length,0);assert.equal(a.frame.style.transform,'translate3d(0,-32px,0)');a.up(0,0);await settle();assert.deepEqual(a.steps,[-1]);});
+test('taps, horizontal drags and buttons do not advance',async()=>{const a=setup();a.down(0,0);a.up(0,0);await settle();a.down(0,0);a.move(200,70);a.up(200,70);await settle();a.down(0,0,{target:{closest:()=>true}});a.up(0,200);await settle();assert.deepEqual(a.steps,[]);});
+test('cancelled and multi-touch gestures return to the current page',async()=>{const a=setup();a.down(0,0);a.move(0,220);a.handlers.pointercancel();await settle();a.down(0,0);a.move(0,220);a.down(0,0,{isPrimary:false});await settle();assert.deepEqual(a.steps,[]);assert.equal(a.children.length,0);});
+test('wheel inertia advances only once; a new reverse gesture returns smoothly',async()=>{const a=setup();a.wheel(80);a.wheel(100);await settle();a.wheel(100);assert.deepEqual(a.steps,[1]);a.endWheel();a.wheel(-80);await settle();assert.deepEqual(a.steps,[1,-1]);});

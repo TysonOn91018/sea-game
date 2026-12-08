@@ -173,7 +173,7 @@ function render(){
 function setPage(value){if(Math.max(0,Math.min(7,value))===page)return;window.transitionScene(()=>setPageNow(value));}
 function setPageNow(value){const previousPage=page;page=Math.max(0,Math.min(7,value));render();if(page===1&&previousPage!==1)startSecondPageTypewriter();else if(previousPage===1&&page!==1)typewriterRun++;if(page===2&&previousPage!==2)startThirdPageSequence();else if(previousPage===2&&page!==2)thirdRun++;if(page===3&&previousPage!==3)startFourthPage();else if(previousPage===3&&page!==3){fourthRun++;frame.classList.remove('fourth-playing');}if(page>=4&&previousPage!==page)startLaterTypewriter();else if(previousPage>=4&&page!==previousPage)laterRun++;if(page===6&&previousPage!==6){sevenFactories.removeAttribute('src');const run=++sevenFactoryRun;requestAnimationFrame(()=>{if(page===6&&run===sevenFactoryRun)sevenFactories.src=`assets/story-seven-factories.svg?v=seven-grow-2&run=${run}`;});}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page===1)updateTypewriter();});
-window.attachStorySwipe(frame,direction=>setPage(page+direction));
+window.attachStorySwipe(frame,direction=>setPageNow(Math.max(0,Math.min(7,page+direction))),{getPage:()=>page,maxPage:7});
 let storyTapPending=false;
 storyButton.addEventListener('click',()=>{
   if(storyTapPending)return;

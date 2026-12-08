@@ -206,3 +206,5 @@
 .advance-hit{cursor:inherit}
 .story-swipe-hint{position:absolute;z-index:2;bottom:1.3%;left:50%;transform:translateX(-50%);margin:0;padding:.35em .8em;border-radius:999px;background:#173d50b3;color:#fff;font-size:clamp(10px,1.15cqw,17px);line-height:1.4;white-space:nowrap;pointer-events:none}
 .story-swipe-hint:empty{display:none}
+
+.story-swipe-preview{contain:layout paint;user-select:none}.story-frame.is-swiping button{pointer-events:none}
