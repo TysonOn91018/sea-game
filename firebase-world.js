@@ -3,6 +3,7 @@
  const config=window.SEA_FIREBASE_CONFIG||{};
  const configured=['apiKey','authDomain','projectId','appId'].every(key=>typeof config[key]==='string'&&config[key].trim());
  let connection;
+ const completed=new Set();
  async function connect(){
   if(!configured)throw Error('Firebase 尚未配置，请先填写 firebase-config.js。');
   if(!connection)connection=(async()=>{
@@ -19,11 +20,13 @@
  function normalize(document){
   const data=document.data();
   if(!data||![1,2,3].includes(data.stage)||typeof data.name!=='string')return null;
-  return {id:document.id,name:data.name.slice(0,24),stage:data.stage,type:types[data.stage-1]};
+  return {id:document.id,name:data.name.slice(0,24),stage:data.stage,type:types[data.stage-1],updatedAt:data.updatedAt?.toMillis?.()??null};
  }
  window.factoryCloud={
   configured,
   async publish(job){
+   const receiptKey=job.completionId?JSON.stringify([job.completionId,job.name,job.stage]):null;
+   if(receiptKey&&completed.has(receiptKey))return;
    const {db,user,store:s}=await connect();
    // One cloud document per anonymous player: retries and upgrades never add duplicates.
    const ref=s.doc(db,'factories',user.uid);
@@ -31,11 +34,12 @@
     const existing=await transaction.get(ref),old=existing.exists()?existing.data():null;
     if(job.renameOnly&&!old)return;
     const stage=Math.max(old?.stage||1,job.stage);
-    if(old&&old.stage===stage&&old.name===job.name)return;
+    if(!job.completionId&&old&&old.stage===stage&&old.name===job.name)return;
     const record={ownerId:user.uid,name:job.name,stage,updatedAt:s.serverTimestamp()};
     if(!old)record.createdAt=s.serverTimestamp();
     transaction.set(ref,record,{merge:true});
    });
+   if(receiptKey)completed.add(receiptKey);
   },
   async subscribe(handlers){
    const {db,store:s}=await connect();let initialized=false;
@@ -48,6 +52,7 @@
      for(const factory of factories)known.add(factory.id);
      handlers.initial(factories);initialized=true;
     }else{
+     if(snapshot.metadata.hasPendingWrites)return;
      for(const change of snapshot.docChanges()){
       const factory=normalize(change.doc);if(!factory)continue;
       if(change.type==='removed'){known.delete(factory.id);handlers.remove?.(factory.id);continue}
