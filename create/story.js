@@ -22,7 +22,7 @@
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<8;index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.353`;
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.354`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());
@@ -44,11 +44,13 @@
   if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
   else frame.querySelector('.start-hit')?.remove();
   const backdrop=document.createElement('div');backdrop.className='chapter-backdrop';backdrop.setAttribute('aria-hidden','true');backdrop.style.setProperty('--page',index);
-  const art=document.createElement('img');art.className='story-art';art.src=`assets/story-chapter-${index}.svg?v=1.0.353`;art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
   chapter.append(backdrop,frame);story.append(chapter);chapters.push(chapter);
  }
  // Inline the existing artwork so every factory can follow the reading progress.
  const factoryImage=chapters[6].querySelector('.seven-factories');
+ let factoriesLoaded=false;
+ function loadFactories(){
+ if(factoriesLoaded)return;factoriesLoaded=true;
  fetch(factoryImage.src).then(response=>{if(!response.ok)throw new Error('Factory artwork unavailable');return response.text();}).then(source=>{
   const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;
   if(svg.localName!=='svg')throw new Error('Invalid factory artwork');
@@ -58,16 +60,18 @@
   order.forEach((id,index)=>{const node=svg.querySelector(`.factory-${id}`);node.dataset.revealOrder=index;node.style.opacity=reduced.matches?1:0;});
   holder.append(document.importNode(svg,true));factoryImage.replaceWith(holder);schedule();
  }).catch(()=>{factoryImage.style.opacity=1;});
+ }
  const clamp=value=>Math.max(0,Math.min(1,value));
  function update(){
   scheduled=false;
   const height=story.clientHeight;
   const atEnd=story.scrollHeight-height-story.scrollTop<3;
-  for(const chapter of visible){
-   const frame=chapter.querySelector('.story-reading-frame'),rect=frame.getBoundingClientRect();
+  // Read geometry before writing styles, avoiding forced layout per line.
+  const measurements=[...visible].map(chapter=>{const frame=chapter.querySelector('.story-reading-frame');return {frame,rect:frame.getBoundingClientRect(),lines:[...frame.querySelectorAll('.scroll-story-line')].map(line=>({line,top:line.getBoundingClientRect().top}))};});
+  for(const {frame,rect,lines} of measurements){
    const progress=clamp((height*.95-rect.top)/(height*.4+rect.height*.55));
-   for(const line of frame.querySelectorAll('.scroll-story-line')){
-    const p=reduced.matches||atEnd?1:clamp((height-line.getBoundingClientRect().top-12)/90);
+   for(const {line,top} of lines){
+    const p=reduced.matches||atEnd?1:clamp((height-top-12)/90);
     line.style.opacity=p;line.style.transform=`translate3d(0,${(1-p)*14}px,0)`;
    }
    const objects=frame.querySelectorAll('.third-object,.imagination-layer,.fourth-full-title');
@@ -91,7 +95,7 @@
  }
  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries){entry.target.classList.toggle('is-reading',entry.isIntersecting);if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);}
+  for(const entry of entries){entry.target.classList.toggle('is-reading',entry.isIntersecting);if(entry.isIntersecting){visible.add(entry.target);if(entry.target===chapters[6])loadFactories();}else visible.delete(entry.target);}
   schedule();
  },{root:story,rootMargin:'160px 0px',threshold:0});
  chapters.forEach(chapter=>observer.observe(chapter));

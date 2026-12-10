@@ -7,9 +7,9 @@
   document.body.append(section);
   const art=section.querySelector('.creation-art'),backdrop=section.querySelector('.creation-backdrop'),controls=section.querySelector('.creation-controls');
   const renderer=document.createElement('iframe');
-  renderer.src='wardrobe/index.html?v=1.0.353';renderer.className='wardrobe-renderer';renderer.title='服装描画';renderer.setAttribute('aria-hidden','true');renderer.tabIndex=-1;document.body.append(renderer);
+  renderer.src='wardrobe/index.html?v=1.0.354';renderer.className='wardrobe-renderer';renderer.title='服装描画';renderer.setAttribute('aria-hidden','true');renderer.tabIndex=-1;document.body.append(renderer);
   const api=()=>renderer.contentWindow?.ipadWardrobe;
-  let catalog=null,category='helmet',refreshEditor=null;
+  let catalog=null,category='helmet',refreshEditor=null,previewFrame=0;
   window.addEventListener('message',event=>{if(event.source===renderer.contentWindow&&event.origin===location.origin&&event.data?.type==='ipad-wardrobe-ready'){catalog=api().catalog();if(stage==='editor')render();}});
   let stage='name',name='',sector='',factory=-1,sizes=[1,1,1,1,1];
   let nameReturnStage=null,nameBeforeEdit='';
@@ -22,8 +22,9 @@
   function copy(text,x,y,w,h,cls=''){const e=document.createElement('div');e.className='creation-copy '+cls;e.textContent=text;point(e,x,y,w,h);controls.append(e);return e;}
   function go(next){window.transitionScene(()=>{stage=next;render();});}
   function namedHeader(){button('名前を変更',496,46,374,84,()=>{nameReturnStage=stage;nameBeforeEdit=name;go('name');});copy(name,560,55,236,65,'name-header');}
-  function picture(file){art.src=base+file;backdrop.src=base+file;}
+  function picture(file){art.src=base+file;}
   function render(){
+    cancelAnimationFrame(previewFrame);previewFrame=0;
     controls.replaceChildren(); section.dataset.stage=stage;
     if(stage==='name'){
       picture('1.svg');
@@ -48,7 +49,7 @@
     }else if(stage==='editor'){
       picture('editor.svg?v=single-slider-1');namedHeader();
       const character=document.createElement('div');character.className='creation-character group-character';character.setAttribute('aria-label','魚人のプレビュー');point(character,515,240,340,530);controls.append(character);
-      const update=()=>{if(api()?.ready()){api().body(sizes);character.innerHTML=api().snapshot();}};
+      const update=()=>{if(previewFrame)return;previewFrame=requestAnimationFrame(()=>{previewFrame=0;if(character.isConnected&&api()?.ready()){api().body(sizes);character.innerHTML=api().snapshot();}});};
       const categories=[['suit','セット'],['skin','肌'],['helmet','帽子'],['neck','首'],['shirt','トップス'],['outerwear','アウター'],['pants','ボトムス'],['gloves','手袋'],['cape','背中'],['shoes','靴']];
       const tabs=document.createElement('div');tabs.className='group-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','服装カテゴリー');point(tabs,42,202,64,577);controls.append(tabs);
       const heading=copy('',113,149,294,45,'group-heading');
