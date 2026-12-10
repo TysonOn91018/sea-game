@@ -22,10 +22,19 @@
   for(const slot of slots){const id=value.outfit[slot];if(id===null||id===undefined)outfit[slot]=null;else if(typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(id))outfit[slot]=id;else throw Error('服装编号无效。');}
   return {version:1,name:value.name.trim(),factory:value.factory,sizes:[...value.sizes],outfit};
  }
+ // Keep QR slider values stable, with a wider visible range in both renderers.
+ function bodyControls(values=[]){
+  const ranges=[[55,180],[60,150],[55,200],[55,165],[70,140]];
+  return ranges.map(([min,max],i)=>{
+   const value=Number.isFinite(values[i])?Math.max(.8,Math.min(1.2,values[i])):1;
+   const delta=(value-1)/.2;
+   return Math.round(100+delta*(delta<0?100-min:max-100));
+  });
+ }
  function encode(value){const bytes=new TextEncoder().encode(JSON.stringify(validate(value)));let text='';for(const byte of bytes)text+=String.fromCharCode(byte);return btoa(text).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');}
  function decode(token){if(typeof token!=='string'||token.length>2500||!/^[A-Za-z0-9_-]+$/.test(token))throw Error('角色链接无效。');const text=atob(token.replaceAll('-','+').replaceAll('_','/'));return validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(text,c=>c.charCodeAt(0)))));}
  function load(){try{return validate(JSON.parse(localStorage.getItem(KEY)))}catch{return null;}}
  function save(value){const profile=validate(value);localStorage.setItem(KEY,JSON.stringify(profile));localStorage.setItem('sea-game-world-name',profile.name);return profile;}
- root.SeaProfile={KEY,slots,factories,validate,encode,decode,load,save};
+ root.SeaProfile={KEY,slots,factories,validate,bodyControls,encode,decode,load,save};
  if(typeof module!=='undefined')module.exports=root.SeaProfile;
 })(typeof window!=='undefined'?window:globalThis);

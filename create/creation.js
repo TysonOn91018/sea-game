@@ -7,7 +7,7 @@
   document.body.append(section);
   const art=section.querySelector('.creation-art'),backdrop=section.querySelector('.creation-backdrop'),controls=section.querySelector('.creation-controls');
   const renderer=document.createElement('iframe');
-  renderer.src='wardrobe/index.html';renderer.className='wardrobe-renderer';renderer.title='服装描画';renderer.setAttribute('aria-hidden','true');renderer.tabIndex=-1;document.body.append(renderer);
+  renderer.src='wardrobe/index.html?v=1.0.353';renderer.className='wardrobe-renderer';renderer.title='服装描画';renderer.setAttribute('aria-hidden','true');renderer.tabIndex=-1;document.body.append(renderer);
   const api=()=>renderer.contentWindow?.ipadWardrobe;
   let catalog=null,category='helmet',refreshEditor=null;
   window.addEventListener('message',event=>{if(event.source===renderer.contentWindow&&event.origin===location.origin&&event.data?.type==='ipad-wardrobe-ready'){catalog=api().catalog();if(stage==='editor')render();}});
