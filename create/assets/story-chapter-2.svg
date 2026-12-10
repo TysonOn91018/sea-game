@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="1024" viewBox="0 2048 1366 1024" fill="none"><style>
+.story-breath{transform-origin:702.5px 512.5px;animation:story-pulse 5.2s cubic-bezier(.39,.575,.565,1) infinite}
+@keyframes story-pulse{0%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+.story-star{animation:star-twinkle 3.6s ease-in-out infinite}
+.star-phase-0,.star-phase-4,.star-phase-8,.star-phase-12{animation-delay:-1.2s;animation-duration:4.5s}
+.star-phase-1,.star-phase-5,.star-phase-9{animation-delay:-2.3s;animation-duration:3.2s}
+.star-phase-2,.star-phase-6,.star-phase-10{animation-delay:-.6s;animation-duration:5.1s}
+.star-phase-3,.star-phase-7,.star-phase-11{animation-delay:-3s;animation-duration:4s}
+@keyframes star-twinkle{0%,100%{opacity:1}50%{opacity:.32}}
+.story-cloud{transform-box:fill-box;animation:cloud-glide 16s linear infinite alternate}
+.story-cloud.cloud-left{animation-name:cloud-glide-left;animation-duration:19s}
+@keyframes cloud-glide{from{transform:translateX(-110px)}to{transform:translateX(130px)}}
+@keyframes cloud-glide-left{from{transform:translateX(115px)}to{transform:translateX(-125px)}}
+@media (prefers-reduced-motion: reduce){.story-cloud,.story-breath,.story-star{animation:none}}
+
+.start-breath{transform-origin:702.25px 7680.25px;animation:story-pulse 5.2s cubic-bezier(.39,.575,.565,1) infinite}
+@media (prefers-reduced-motion:reduce){.start-breath{animation:none}}
+</style>
+<g clip-path="url(#clip15_1648_164422)">
+<rect width="1366" height="1024" transform="translate(0 2048)" fill="#FFF9DA" />
+<rect x="-18" y="2048" width="1440" height="1024" fill="url(#paint503_radial_1648_164422)" />
+<g filter="url(#filter357_f_1648_164422)">
+<path d="M806.713 2407.04C935.322 2366.44 945.905 2257.88 935.12 2208.68L994.653 2237.21L1040.73 2556.86C1017.45 2609.96 949.151 2690.66 862.177 2588.69C753.461 2461.22 727.154 2642.67 683.99 2465.19C666.404 2392.87 475.49 2856.91 438.737 2811.57C362.339 2798.35 516.24 2576.26 490.313 2563.83C468.161 2553.22 363.458 2610.97 292.106 2654.32C281.361 2663.01 270.357 2669.94 259.104 2674.81C268.754 2668.67 279.945 2661.7 292.106 2654.32C450.466 2526.19 552.742 2014.89 571.551 2053.52C591.637 2094.76 645.952 2457.79 806.713 2407.04Z" fill="#64C0FF" />
+</g>
+<mask id="mask52_1648_164422" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-18" y="2048" width="1440" height="1024">
+<rect x="-18" y="2048" width="1440" height="1024" fill="url(#paint504_radial_1648_164422)" />
+</mask>
+<g mask="url(#mask52_1648_164422)">
+<g filter="url(#filter358_f_1648_164422)">
+<path d="M1518 3170H-114V1897H1518V3170ZM702.566 2231.57C520.865 2231.57 373.566 2378.86 373.566 2560.57C373.566 2742.27 520.865 2889.57 702.566 2889.57C884.268 2889.57 1031.57 2742.27 1031.57 2560.57C1031.57 2378.86 884.268 2231.57 702.566 2231.57Z" fill="url(#paint505_linear_1648_164422)" />
+</g>
+</g>
+
+</g>
+<defs><filter id="filter357_f_1648_164422" x="220.042" y="2012.38" width="859.748" height="841.379" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="19.5311" result="effect1_foregroundBlur_1648_164422" />
+</filter>
+<filter id="filter358_f_1648_164422" x="-214" y="1797" width="1832" height="1473" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_1648_164422" />
+</filter>
+<radialGradient id="paint503_radial_1648_164422" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(702 2579.5) rotate(90) scale(492.5 505.021)">
+<stop stop-color="#B8FF4E" stop-opacity="0" />
+<stop offset="0.826923" stop-color="#64C0FF" />
+</radialGradient>
+<radialGradient id="paint504_radial_1648_164422" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(702 2579.5) rotate(90) scale(492.5 505.021)">
+<stop stop-color="#B8FF4E" stop-opacity="0" />
+<stop offset="0.826923" stop-color="#64C0FF" />
+</radialGradient>
+<linearGradient id="paint505_linear_1648_164422" x1="702" y1="3140" x2="702" y2="2051" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6E6ED5" />
+<stop offset="0.719857" stop-color="#3B096A" />
+<stop offset="1" stop-color="#3E1572" />
+</linearGradient>
+<clipPath id="clip15_1648_164422">
+<rect width="1366" height="1024" fill="white" transform="translate(0 2048)" />
+</clipPath>
+</defs></svg>

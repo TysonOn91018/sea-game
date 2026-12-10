@@ -22,7 +22,7 @@
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<8;index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.352`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());
@@ -44,7 +44,7 @@
   if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
   else frame.querySelector('.start-hit')?.remove();
   const backdrop=document.createElement('div');backdrop.className='chapter-backdrop';backdrop.setAttribute('aria-hidden','true');backdrop.style.setProperty('--page',index);
-  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.351';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
+  const art=document.createElement('img');art.className='story-art';art.src=`assets/story-chapter-${index}.svg?v=1.0.352`;art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
   chapter.append(backdrop,frame);story.append(chapter);chapters.push(chapter);
  }
  // Inline the existing artwork so every factory can follow the reading progress.
