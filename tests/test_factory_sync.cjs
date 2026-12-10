@@ -50,3 +50,11 @@ test('stage upgrade has its own completion marker and a retry preserves it',asyn
  a.context.state.stage=2;a.report();const upgrade=a.job().completionId;assert.notEqual(first,upgrade);
  a.context.navigator.onLine=true;a.events.online();await settle();assert.equal(a.requests[0].completionId,upgrade);assert.equal(a.job(),null);
 });
+
+test('native milk controller controls completion and level independently of apple state',async()=>{
+ const a=create();let progress={complete:false,stage:1};
+ a.context.window.getFactoryDisplayProgress=()=>progress;
+ a.context.state.phase='operation';a.report();assert.equal(a.requests.length,0);
+ progress={complete:true,stage:2};a.context.state.phase='construction';a.report();await settle();
+ assert.equal(a.requests.length,1);assert.equal(a.requests[0].stage,2);
+});

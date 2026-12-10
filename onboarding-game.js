@@ -6,6 +6,7 @@
  const factoryName=factory[language]||factory.ja;
  document.title=profile.name+' · '+factoryName;
  window.addEventListener('factory-player-name-changed',()=>{const saved=SeaProfile.load();if(saved)document.title=saved.name+' · '+factoryName;});
+ if(profile.factory==='milk'){switchFarmPreview('milk');loadMilkBuildScene();return;}
  const product=factory.products[{ja:0,zh:1,en:2}[language]??0];
  const icon='create/assets/creation/products/'+profile.factory+'.svg';
  function updateIcons(node){

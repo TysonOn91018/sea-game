@@ -1056,7 +1056,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 #frenzyGlowLayer{position:fixed;inset:0;z-index:9;overflow:hidden;pointer-events:none;mix-blend-mode:plus-lighter}
 #frenzyGlowLayer .frenzy-glow{mix-blend-mode:normal;color:#fff34c;-webkit-text-fill-color:#fff34c;-webkit-text-stroke:0;text-shadow:0 0 .25em #fff98a,0 0 .7em #ffe92d,0 0 1.25em #ffdf3299;filter:blur(3px);opacity:.7}
 .frenzy-number:not(.frenzy-glow){text-shadow:none}
-#testBuildComplete,#testFiveEmployees,#testFarmLevelTwo,#testFarmLevelThree,#testUnlockAllRecruits{font-size:11px}
+
 
 /* Shared currency and crate sales stay inside the existing HUD and action area. */
 .balance strong{padding-right:22cqw}
@@ -1091,7 +1091,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 
 /* Apple Factory Level 1: SVG scenery with live game controls above it. */
 .phone:not(.wardrobe-open){
- background:#4eb5ff url("img/svg/level-one-scene.svg?v=1.0.222") center / 100% 100% no-repeat;
+ background:#4eb5ff url("img/svg/level-one-scene.svg?v=1.0.351") center / 100% 100% no-repeat;
 }
 .phone>header{top:2.5%;left:4%;right:3%;height:9cqw;justify-content:space-between}
 .phone .nameplate{
@@ -1118,7 +1118,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
  border:0;background:none;box-shadow:none;
 }
 .balance .apple-mark{left:43%;z-index:5;pointer-events:none}
-.balance .apple-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #fff)}
+.balance .apple-mark img{display:block;width:100%;height:100%;object-fit:contain;filter:none}
 .phone .rate{
  top:7.1%;left:4.3%;min-width:18cqw;height:5.4cqw;padding:0 2cqw;
  border:1px solid #000;border-radius:10cqw;background:#fff;box-shadow:0 0 0 .8cqw #fff;
@@ -1199,7 +1199,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
  position:absolute;left:auto;
 }
 /* Place both shortcuts at their original anchors in the Lv.1 artwork. */
-.phone .actions>#openGacha{top:-1069%;right:-2.86cqw;width:9.7cqw}
+.phone .actions>#openGacha{top:-1069%;right:-2.86cqw;width:12.1891cqw}
 .phone .actions>.wardrobe-entry{top:-1258%;right:-5.6cqw;width:16.42cqw}
 .phone .actions>.wardrobe-entry button{width:100%}
 .phone #openGacha img{width:100%;height:auto;object-fit:contain}
@@ -1233,7 +1233,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
  box-shadow:0 0 0 1cqw white;color:#fff;
 }
 .level-pill::before{
- content:'';position:absolute;inset:0 auto 0 0;width:var(--level-progress,33.333%);
+ content:'';position:absolute;inset:0 auto 0 0;width:100%;
  border-radius:inherit;background:#ff92c1;z-index:-1;pointer-events:none;
 }
 .level-pill:disabled{opacity:1}
@@ -1284,13 +1284,13 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 /* Hiring Section artwork uses a 402 × 159 design grid. */
 .phone .building-shop{
  top:82.61%;border:0;border-radius:0;padding:0;overflow:visible;
- background:#edba69 url("img/svg/hiring/board.svg?v=1.0.222") center / 100% 100% no-repeat;
+ background:#edba69 url("img/svg/hiring/board.svg?v=1.0.351") center / 100% 100% no-repeat;
 }
 .phone .building-shop::before{display:none}
 .phone .building-shop .shop-head{position:absolute;inset:0 0 auto;height:18%;padding:0;z-index:6;pointer-events:none}
 .phone .building-shop .shop-head::before{
  content:'';position:absolute;left:35.82%;top:6.99%;width:28.36%;height:94.34%;
- background:url("img/svg/hiring/board-title.svg?v=1.0.222") center / 100% 100% no-repeat;
+ background:url("img/svg/hiring/board-title.svg?v=1.0.351") center / 100% 100% no-repeat;
 }
 .phone .building-shop h1{
  position:absolute;left:36.6%;top:11%;width:25.7%;height:82%;
@@ -1346,7 +1346,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 .recruit-price{
  position:absolute;inset:87.1% 0 3.45%;
  display:flex;align-items:center;justify-content:center;gap:.7cqw;padding:.1cqw .8cqw 0;
- background:url("img/svg/hiring/price.svg?v=1.0.222") center / 100% 100% no-repeat;
+ background:url("img/svg/hiring/price.svg?v=1.0.351") center / 100% 100% no-repeat;
  font:700 2.75cqw/1 Itim,sans-serif;color:#211a13;white-space:nowrap;pointer-events:none;
 }
 .recruit-price img{width:2.4cqw;height:2.4cqw}
@@ -1357,18 +1357,19 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 
 /* Scale the resident and its shadow together, keeping the floor contact in place. */
 .phone:not(.wardrobe-open) :is(.fish-character,.fish-character-shadow){
- left:3%;top:34.3%;width:48%;height:48%;
+ left:3%;top:34.3%;width:var(--resident-width);height:var(--resident-height);
 }
 
 /* Keep operating controls anchored above the recruitment board. */
-.phone .actions{left:6.84%;right:7.84%;top:74.31%;height:5.38%}
-.phone #produce{position:absolute;left:0;top:-19.1cqw;width:100%;height:100%}
+.phone{--action-row-top:74.31%;--action-row-height:5.38%;--production-offset:-19.1cqw}
+.phone .actions{left:6.84%;right:7.84%;top:var(--action-row-top);height:var(--action-row-height)}
+.phone #produce{position:absolute;left:0;top:var(--production-offset);width:100%;height:100%}
 .phone .sell-crate{left:.015%;width:100.86%;top:auto;bottom:0}
 .phone .construction-panel{top:68%;height:7.5%;z-index:24}
 
 /* The first farm upgrade reveals the juice factory. */
 .phone.farm-level-two:not(.wardrobe-open){
- background-image:url("img/svg/level-two-scene.svg?v=1.0.222");
+ background-image:url("img/svg/level-two-scene.svg?v=1.0.351");
 }
 .farm-level-two .factory-art .operating-factory-art,
 .farm-level-two .factory-art .golden-art,
@@ -1392,11 +1393,11 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 
 /* Keep the Level 3 factory visible through later enhancements. */
 .phone.farm-level-three:not(.wardrobe-open){
- background-image:url("img/svg/level-three-scene.svg?v=1.0.222");
+ background-image:url("img/svg/level-three-scene.svg?v=1.0.351");
 }
 /* Match the resident's resting pose to the fishman at the right of the 402 × 874 design. */
 .phone.farm-level-three:not(.wardrobe-open) :is(.fish-character,.fish-character-shadow){
- left:49.73%;top:38.50%;width:66.53%;height:40%;
+ left:49.73%;top:38.50%;width:var(--resident-width);height:var(--resident-height);
 }
 .phone.farm-level-three:not(.wardrobe-open) .fish-character-shadow:before{top:54.1%}
 .computer-factory-art{
@@ -1469,7 +1470,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
  inset:50% auto auto 50%;width:96.52cqw;height:26.12cqw;
  transform:translate(-50%,-50%);
  border:0;border-radius:0;
- background:url('img/svg/build-guide-button.svg?v=1.0.222') center / 100% 100% no-repeat;
+ background:url('img/svg/build-guide-button.svg?v=1.0.351') center / 100% 100% no-repeat;
 }
 .phone.build-tutorial .build-factory > img{opacity:0;position:absolute;left:9%}
 .phone.build-tutorial .build-factory > span{
@@ -1480,19 +1481,19 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 html:lang(ja) .phone.build-tutorial .build-factory > span{
  position:absolute;inset:0;color:transparent;-webkit-text-stroke:0;
  background:var(--build-label-art) center / 100% 100% no-repeat;
- --build-label-art:url('img/svg/build-label-progress.svg?v=1.0.222');
+ --build-label-art:url('img/svg/build-label-progress.svg?v=1.0.351');
 }
 html:lang(ja) .phone.build-tutorial .build-factory.build-not-started > span{
- --build-label-art:url('img/svg/build-label-start.svg?v=1.0.222');
+ --build-label-art:url('img/svg/build-label-start.svg?v=1.0.351');
 }
 html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  color:transparent;
- --build-label-art:url('img/svg/build-label-complete.svg?v=1.0.222');
+ --build-label-art:url('img/svg/build-label-complete.svg?v=1.0.351');
 }
-.build-guide-remaining{
+.build-guide-remaining,.milk-build-counter{
  position:absolute;z-index:2;left:44.03%;top:78.72%;
  width:12.44cqw;height:6.97cqw;display:grid;place-items:center;
- background:url('img/svg/build-guide-count.svg?v=1.0.222') center / contain no-repeat;
+ background:url('img/svg/build-guide-count.svg?v=1.0.351') center / contain no-repeat;
  color:#000;font-size:3.5cqw;font-weight:900;
 }
 .build-guide-tap{
@@ -1500,7 +1501,7 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  width:25.5cqw;height:auto;
 }
 .phone.build-tutorial.build-completed .build-factory::before{
- background-image:url('img/svg/build-guide-button-complete.svg?v=1.0.222');
+ background-image:url('img/svg/build-guide-button-complete.svg?v=1.0.351');
 }
 .phone.build-tutorial.build-completed .build-factory > span{color:#a7470d}
 .build-completed .build-guide-tap{display:none}
@@ -1537,9 +1538,7 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
 .phone:is([data-grow-step]:not([data-grow-step=""]),[data-sell-step]:not([data-sell-step=""])) :is(.purchase-speech,#openGacha,.wardrobe-entry,.nameplate){
  visibility:hidden;pointer-events:none;
 }
-.phone:is([data-grow-step]:not([data-grow-step=""]),[data-sell-step]:not([data-sell-step=""])) #produce{
- left:-.12cqw;top:-58.36%;width:85.57cqw;height:11.94cqw;
-}
+/* Grow and Sell reuse the operating button anchors above. */
 .phone[data-grow-step]:not([data-grow-step=""]) .balance{
  z-index:99;left:7.21%;top:2.29%;width:22.39cqw;height:5.66cqw;
 }
@@ -1562,15 +1561,15 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  border:1px solid #111;border-radius:2.36cqw;background:#fff;
  color:#000;font-size:3.05cqw;font-weight:900;line-height:1.4;
 }
-.grow-guide-tap{position:absolute;left:75%;top:68.6%;width:22.5cqw;height:auto}
+.grow-guide-tap{position:absolute;left:75%;top:calc(var(--action-row-top) + var(--production-offset) - 5.5cqw);width:22.5cqw;height:auto}
 [data-grow-step="start"] .grow-guide-tap{display:none}
 .phone:is([data-grow-step]:not([data-grow-step=""]),[data-sell-step]:not([data-sell-step=""]))>header{z-index:96}
-[data-grow-step="click"] .grow-guide{--grow-bubble-x:11.049%;--grow-bubble-y:78.512%;--grow-bubble-width:65.823%}
+[data-grow-step="click"] .grow-guide{--grow-bubble-x:11.049%;--grow-bubble-width:65.823%}
 [data-grow-step="balance"] .grow-guide{--grow-bubble-x:17.268%;--grow-bubble-width:57.863%}
 [data-grow-step="sellGoal"] .grow-guide{--grow-bubble-x:16.770%;--grow-bubble-width:59.356%}
 [data-grow-step="growComplete"] .grow-guide{--grow-bubble-x:11.546%;--grow-bubble-width:67.813%}
 [data-grow-step="balance"] .grow-guide-tap,[data-grow-step="growComplete"] .grow-guide-tap{
- left:77%;top:70.15%;width:19cqw;
+ left:77%;top:calc(var(--action-row-top) + var(--production-offset) - 2.1cqw);width:19cqw;
 }
 @media(prefers-reduced-motion:no-preference){
  [data-grow-step]:not([data-grow-step=""],[data-grow-step="growComplete"]) #produce{
@@ -1589,10 +1588,7 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
 
 /* Keep both controls in the same positions throughout Grow and Sell. */
 .phone[data-sell-step]:not([data-sell-step=""]) #produce:disabled{opacity:1}
-.phone:is([data-grow-step]:not([data-grow-step=""]),[data-sell-step]:not([data-sell-step=""])) .sell-crate{
- left:0;top:6.165cqw;bottom:auto;width:89.55cqw;aspect-ratio:360/73;
- animation:none;
-}
+ .phone:is([data-grow-step]:not([data-grow-step=""]),[data-sell-step]:not([data-sell-step=""])) .sell-crate{animation:none}
 .phone:is([data-grow-step]:not([data-grow-step=""]),[data-sell-step]:not([data-sell-step=""])) .sell-crate:disabled{
  filter:brightness(.7);
 }
@@ -1615,10 +1611,10 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
 .phone[data-sell-step]:not([data-sell-step=""]) .coin-balance img{left:-3.5cqw}
 [data-sell-step]:not([data-sell-step=""]) .grow-guide-tap,.sell-guide-tap{display:none}
 [data-sell-step="sell"] .sell-guide-tap{
- display:block;position:absolute;left:80.85%;top:78.95%;width:16.42cqw;height:auto;
+ display:block;position:absolute;left:80.85%;top:calc(var(--action-row-top) - 2.5cqw);width:16.42cqw;height:auto;
 }
 :is([data-sell-step="sellIntro"],[data-sell-step="sell"],[data-sell-step="saleReward"]) .grow-guide{
- --grow-bubble-y:86.75%;
+ --grow-bubble-y:calc(var(--action-row-top) + var(--action-row-height) + 2.7cqw);
 }
 [data-sell-step="sellIntro"] .grow-guide{
  --grow-bubble-x:13.536%;--grow-bubble-width:51.893%;
@@ -1627,7 +1623,7 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  --grow-bubble-x:15.527%;--grow-bubble-width:68.808%;
 }
 [data-sell-step="saleReward"] .grow-guide{
- --grow-bubble-x:49.357%;--grow-bubble-y:87.207%;--grow-bubble-width:42.938%;
+ --grow-bubble-x:49.357%;--grow-bubble-y:calc(var(--action-row-top) + var(--action-row-height) + 3.7cqw);--grow-bubble-width:42.938%;
 }
 [data-sell-step="saleCoins"] .grow-guide{
  --grow-bubble-x:11.795%;--grow-bubble-y:7.459%;--grow-bubble-width:61.594%;
@@ -1667,7 +1663,7 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  display:block;position:absolute;left:8.5%;top:89.3%;width:12.5cqw;height:auto;
 }
 .phone:is([data-hire-step="hireFirst"],[data-hire-step="employee"],[data-hire-step="rateFlying"],[data-hire-step="rate"],[data-hire-step="hireSkills"],[data-hire-step="hireHelp"]) .building-shop{
- background-image:linear-gradient(rgb(70 70 70 / 48%),rgb(70 70 70 / 48%)),url("img/svg/hiring/board.svg?v=1.0.222");
+ background-image:linear-gradient(rgb(70 70 70 / 48%),rgb(70 70 70 / 48%)),url("img/svg/hiring/board.svg?v=1.0.351");
 }
 .phone:is([data-hire-step="hireFirst"],[data-hire-step="employee"],[data-hire-step="rateFlying"],[data-hire-step="rate"],[data-hire-step="hireSkills"],[data-hire-step="hireHelp"]) :is(.shop-head,.recruit-card:not([data-building="0"])){
  filter:brightness(.69) contrast(.725);
@@ -1758,7 +1754,7 @@ body:has(.phone[data-mission-step="11"]) .mission-upgrade-hint{display:block;fon
 /* Apple Rate.svg supplies the frame and apple, with the live production value overlaid. */
 .phone .rate{
  width:19.403cqw;height:6.965cqw;padding:0;border:0;border-radius:0;
- background:url('img/svg/apple-rate.svg?v=1.0.222') center / 100% 100% no-repeat;
+ background:url('img/svg/apple-rate.svg?v=1.0.351') center / 100% 100% no-repeat;
  box-shadow:none;gap:0;
 }
 .phone .rate .rate-unit{display:none}
@@ -1797,7 +1793,7 @@ body:has(.phone[data-mission-step="11"]) .mission-upgrade-hint{
 }
 body:has(.phone[data-mission-step="11"]) .mission-upgrade-hint::before{
  content:'';position:absolute;left:-44px;top:-12px;width:70px;height:70px;
- background:url('img/svg/build-guide-fish.svg?v=1.0.222') center / contain no-repeat;
+ background:url('img/svg/build-guide-fish.svg?v=1.0.351') center / contain no-repeat;
 }
 
 /* Mission 9–11 returns to a guided overlay after normal play. */
@@ -1818,7 +1814,7 @@ body:has(.phone[data-mission-step="11"]) #factoryUpgradeDialog::backdrop{backgro
  position:fixed;left:50%;top:var(--upgrade-panel-top,27vh);transform:translateX(-50%);
  margin:0;width:calc(var(--upgrade-game-width,402px) * 265 / 402);
  height:auto;aspect-ratio:265/188;max-height:none;padding:0;border:0;border-radius:0;
- overflow:visible;box-shadow:none;background:url('img/svg/next-level-panel.svg?v=1.0.222') center / 100% 100% no-repeat;
+ overflow:visible;box-shadow:none;background:url('img/svg/next-level-panel.svg?v=1.0.351') center / 100% 100% no-repeat;
 }
 #factoryUpgradeDialog :is(h2,#factoryStageCount,.farm-dialog-level,.upgrade-caption,#factoryNextEffect,#factoryNextHint,#openNewFactory){display:none}
 #factoryUpgradeDialog #factoryNext{position:absolute;inset:0}
@@ -1832,9 +1828,6 @@ body:has(.phone[data-mission-step="11"]) #factoryUpgradeDialog::backdrop{backgro
 #factoryUpgradeDialog #confirmFactoryUpgrade{
  position:absolute;left:11.17%;top:62.02%;width:73.21%;height:25.8%;
  padding:0;border:0;border-radius:30px;box-shadow:none;background:none;color:transparent;font-size:0;
-}
-#factoryUpgradeDialog.can-upgrade #confirmFactoryUpgrade{
- background:url('img/svg/level-up-ready.svg?v=1.0.222') center / 100% 100% no-repeat;
 }
 #factoryUpgradeDialog.can-upgrade #confirmFactoryUpgrade::after{content:none}
 #factoryUpgradeDialog #closeFactoryUpgrade{
@@ -1904,9 +1897,9 @@ body:has(.phone[data-mission-step="11"]) #factoryUpgradeDialog .mission-upgrade-
 }
 .mission-row-reward img{width:5.6cqw;height:5.6cqw;object-fit:contain}
 .mission-list-row:not(.task-ready) .mission-row-reward{filter:grayscale(1);opacity:1}
-.task-ready .mission-row-track i{background:#b8ed57}
+.mission-list-row:is(.task-ready,.task-claimed) .mission-row-track i{background:#B9E927}
 .task-claimed{background:#c8c8c8}
-.task-claimed .mission-row-track i{background:#848484}
+
 .task-claimed .mission-row-reward{background:#737373;color:#eee}
 .task-claimed .mission-row-fish{filter:grayscale(1);opacity:.75}
 
@@ -1935,8 +1928,8 @@ html:lang(en) .action-caption{font-size:1.9cqw}
 html:lang(en) .grow-guide-dialogue{font-size:2.8cqw}
 html:lang(en) .build-guide-dialogue{font-size:2.7cqw}
 
-html:lang(en) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-en.svg?v=1.0.222')}
-html:lang(zh-CN) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-zh.svg?v=1.0.222')}
+html:lang(en) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-en.svg?v=1.0.351')}
+html:lang(zh-CN) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-zh.svg?v=1.0.351')}
 html:lang(en) .recruit-english{display:none}
 html:lang(en) .recruit-card:not(.locked) .recruit-name{inset:82% 1% 0;display:flex;align-items:center;justify-content:center;font-size:1.9cqw}
 html:lang(en) .mission-entry::after,html:lang(zh-CN) .mission-entry::after{content:'Missions';position:absolute;left:1%;right:1%;bottom:1%;height:18%;display:grid;place-items:center;background:#fff8db;border-radius:2cqw;color:#111;font:900 1.8cqw 'Futehodo Maru Gothic',sans-serif}
@@ -1953,177 +1946,725 @@ html:lang(zh-CN) .mission-entry::after{content:'任务';font-family:Xiaolai,sans
 .settings-sfx :is(svg,img),.settings-music :is(svg,img){display:block;width:100%;height:100%;overflow:visible;filter:none}
 .settings-music{left:51.74%;top:30.43%;width:23.38%;height:9.95%}
 
-/* Closet gacha: bounded artwork and transform-only reveal, no per-frame DOM work. */
-.gacha-dialog{box-sizing:border-box;width:min(92vw,402px);max-height:94dvh;overflow:auto;margin:auto;padding:20px 22px;background:#fff3f7;border:2px solid #191919;border-radius:26px;color:#191919;box-shadow:0 6px 0 #191919;text-align:center;font-family:inherit}
-.gacha-dialog::backdrop{background:rgb(34 23 32 / 60%)}
-.gacha-dialog [hidden]{display:none!important}
-.gacha-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.gacha-header h2{font-size:22px;margin:0}.gacha-header span{background:#fff4ac;border:1px solid #222;border-radius:20px;padding:6px 12px;font-weight:bold}
-#gachaPrice,#gachaHint{font-size:12px;line-height:1.6;margin:12px 0;color:#56424d}
-.gacha-scene{min-height:300px;display:grid;place-items:center;background:radial-gradient(ellipse,#fff8bb 0%,transparent 70%)}
-.gacha-machine{width:auto;height:min(42dvh,350px);max-width:100%;object-fit:contain}
-.gacha-primary{display:block;margin:12px auto 0;min-height:48px;padding:10px 24px;border:2px solid #f99ab5;outline:3px solid white;border-radius:40px;background:#fff69a;color:#d72f68;font-size:22px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 #d29188}
-.gacha-primary:disabled{background:#ddd6d9;color:#756b70;border-color:#c5b8bd;cursor:default;box-shadow:none}
-.gacha-secondary{min-height:40px;padding:8px 16px;border:1px solid #222;border-radius:12px;background:#fffdf1;font:inherit;cursor:pointer;margin:10px 4px 0}
-.gacha-capsule{border:0;background:none;padding:20px;cursor:pointer;animation:gacha-arrive .4s ease-out}
-.gacha-capsule img{width:min(60vw,230px);height:230px;object-fit:contain}
-.gacha-result{width:100%;padding-top:16px;animation:gacha-arrive .3s ease-out}.gacha-result>b{background:#f97da8;color:#fff;border:1px solid #222;border-radius:18px;padding:5px 14px}
-.gacha-prize{display:grid;place-items:center;margin:18px auto 12px;width:190px;height:190px;border-radius:50%;background:#fffbdc;border:2px solid #efc8d8;box-shadow:0 8px 0 #f6d9e5}
-.gacha-prize img{width:145px;height:145px;object-fit:contain}.gacha-result h3{font-size:17px;margin:18px 0 8px}
-.wardrobe-item.gacha-collected{position:relative}.wardrobe-item.gacha-collected::after{content:'★';position:absolute;right:2px;top:0;color:#bf6e00;font-size:12px;text-shadow:0 0 2px #fff}
-@keyframes gacha-arrive{from{transform:translateY(-18px) scale(.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){.gacha-capsule,.gacha-result{animation:none}}
-@media(max-height:650px){.gacha-scene{min-height:190px}.gacha-machine{height:210px}.gacha-prize{width:120px;height:120px}.gacha-prize img{width:95px;height:95px}.gacha-capsule img{height:160px}.gacha-dialog{padding:14px 18px}}
-#gachaDialog .gacha-header{position:static;inset:auto;transform:none;width:auto;height:auto;min-height:34px;margin:0;padding:0;z-index:auto}
+.settings-reset{left:23.38%;top:52.06%;width:52.74%;height:7.44%}
+.settings-reset :is(svg,img){display:block;width:100%;height:100%}
 
-/* Closet.svg dressing room: live character above a three-column category drawer. */
-.phone.wardrobe-open,.phone.wardrobe-open.golden-frenzy{background:#fff0f6 url('img/closet/room.svg?v=1.0.222') center/100% 100% no-repeat}
-.phone.wardrobe-open .mission-entry,.phone.wardrobe-open .fish-character-shadow,.phone.wardrobe-open .wardrobe-outdoor{display:none!important}
-.phone.wardrobe-open .balance{display:flex!important;visibility:visible!important;top:2.8%;left:38%;right:14%;z-index:30}
-.phone.wardrobe-open .fish-character{left:5%;width:90%;height:95%;top:-17%;z-index:1!important}
-.phone.wardrobe-open .wardrobe-back{left:4.3%;right:auto;top:8%;bottom:auto;width:15.8cqw;height:15.8cqw;gap:.5cqw;border:1px solid #30221e;outline:.8cqw solid white;border-radius:1.7cqw;background:#fffce7;box-shadow:inset 0 0 0 .7cqw #f6dccb;color:#c96b5c}
-.phone.wardrobe-open .wardrobe-back svg{width:6cqw;height:6cqw}
-.phone.wardrobe-open .wardrobe-back span{font-size:2.6cqw;color:#71483d}
-.phone.wardrobe-open .wardrobe-gacha{left:4%;top:37.3%;bottom:auto;width:17cqw;height:25cqw}
-.phone.wardrobe-open .wardrobe-gacha .action-caption{bottom:-2.7cqw;border:0;border-radius:4cqw;background:#fff8f2;font-size:2.7cqw;padding:.5cqw 3cqw}
-.wardrobe-inventory{top:53.3%;border:0;border-radius:0;background:#fbf7ed;overflow:hidden;box-shadow:none}
-.wardrobe-toolbar,.wardrobe-legend{display:none}
-.closet-category-tabs{display:flex;align-items:center;gap:1cqw;flex:0 0 17.7cqw;min-height:0;overflow-x:auto;overflow-y:hidden;padding:1cqw;background:#382f2a;scrollbar-width:none;overscroll-behavior-x:contain}
-.closet-category-tabs::-webkit-scrollbar{display:none}
-.closet-category-tabs button{flex:0 0 14cqw;width:14cqw;height:15.2cqw;padding:2.5cqw;border:0;border-radius:2.7cqw;background:none;display:grid;place-items:center;cursor:pointer}
-.closet-category-tabs img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(.95);pointer-events:none}
-.closet-category-tabs button[aria-pressed=true]{background:#f8f3eb}
-.closet-category-tabs button[aria-pressed=true] img{filter:brightness(0)}
-.closet-category-tabs button:focus-visible{outline:2px solid #f48bb7;outline-offset:-2px}
-.wardrobe-scroll{padding:4cqw 8cqw 4cqw 3.8cqw;scrollbar-width:thin;scrollbar-color:#ef8db6 #e8ddcd;scrollbar-gutter:stable;flex:1}
-.wardrobe-scroll::-webkit-scrollbar{width:2cqw}.wardrobe-scroll::-webkit-scrollbar-track{background:#e8ddcd;border-radius:2cqw}.wardrobe-scroll::-webkit-scrollbar-thumb{background:#ef8db6;border-radius:2cqw}
-.wardrobe-group{display:block;margin:0;border:0;border-radius:0;background:none}
-.wardrobe-group h3{display:none}.wardrobe-group-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;padding:0}
-.wardrobe-item{aspect-ratio:1;min-width:0;padding:2cqw;background:#eee7d9;border:1px solid transparent;border-radius:2.8cqw;box-shadow:none}
-.wardrobe-item img{width:100%;height:100%;max-height:none;object-fit:contain}
-.wardrobe-item.wearing{background:#ffe5ef;border-color:#f78fb8}
-.wardrobe-item.selected{background:#ffe5ef;border:1px solid #f78fb8;outline:0}
-.wardrobe-group[data-clothing-category=suit] .wardrobe-item{aspect-ratio:110/196;padding:2.5cqw}
-.wardrobe-item.gacha-collected::after{right:1cqw;top:1cqw;font-size:2.8cqw}
-.closet-quick-actions{position:absolute;right:3%;top:35.5%;display:flex;flex-direction:column;gap:2cqw;pointer-events:auto}
-.closet-quick-actions button{display:grid;place-items:center;width:10.5cqw;height:10.5cqw;border:1px solid #7d716c;outline:.8cqw solid #fff;border-radius:50%;box-shadow:inset 0 0 0 .8cqw #fff7,0 .3cqw #0003;background:#fff3a6;color:#282426;padding:2.2cqw}
-.closet-quick-actions button:nth-child(2){background:#f184af}.closet-quick-actions button:nth-child(3){background:#c7edf2}
-.closet-quick-actions button svg{display:block;width:100%;height:100%}
-.closet-quick-actions button:disabled{opacity:.55}
-.phone.wardrobe-open .fish-character{left:-3%;width:106%;top:-18%}
-.closet-category-tabs button{position:relative}
-.closet-category-tabs img{position:absolute;inset:2.5cqw;width:calc(100% - 5cqw);height:calc(100% - 5cqw);min-height:0;min-width:0}
-.wardrobe-item img{position:absolute;inset:8%;width:84%;height:84%;min-height:0;min-width:0}
+.phone.skip-tutorial #constructionPanel .build-guide-dialogue{display:none}
+.phone.skip-tutorial:not(.milk-preview-active) .build-guide-shade{display:none}
 
-/* Gacha.svg full-scene overlay; shell artwork comes from the eight supplied variants. */
-#gachaDialog{position:fixed;inset:0;width:var(--gacha-width,min(100vw,46dvh));height:var(--gacha-height,100dvh);max-width:100vw;max-height:100dvh;margin:auto;padding:0;border:0;border-radius:0;overflow:hidden;background:transparent;box-shadow:none;container-type:inline-size;color:white}
-#gachaDialog::backdrop{background:rgb(39 31 35 / 44%);backdrop-filter:blur(4px)}
-#gachaDialog .gacha-header{display:contents}
-#gachaTitle,#gachaPrice{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#gachaDialog .gacha-wallet{position:absolute;left:38%;top:2.65%;width:20%;height:5.6cqw;display:flex;align-items:center;justify-content:flex-end;background:#ffe49e;border:1px solid #342e27;border-radius:10cqw;outline:.9cqw solid white;color:#fff;font-size:2.8cqw;font-weight:bold;padding:0 1.5cqw 0 5cqw;-webkit-text-stroke:.45cqw #000;paint-order:stroke fill;z-index:5}
-#gachaDialog .gacha-wallet img{position:absolute;left:-2cqw;top:50%;transform:translateY(-50%);width:7.5cqw;height:7.5cqw}
-#gachaDialog #gachaBalance{padding:0;margin:0;background:none;border:0;border-radius:0;white-space:nowrap;line-height:1}
-#gachaDialog .gacha-scene{position:absolute;inset:0;display:block;min-height:0;background:none}
-#gachaDialog .gacha-machine{position:absolute;left:21.65%;top:24.3%;width:56.7%;height:41.88%;max-width:none;object-fit:contain;filter:drop-shadow(0 0 9cqw #fff7ba99)}
-#gachaDialog .gacha-primary{position:absolute;left:23%;top:68.5%;width:54%;height:6%;min-height:0;padding:0 2cqw;margin:0;border:.5cqw solid #ff91af;outline:1cqw solid white;border-radius:20cqw;background:#fff39a;box-shadow:inset 0 1cqw 0 #fff7;color:#ff5980;font:900 6.5cqw/1 inherit;-webkit-text-stroke:1.1cqw white;paint-order:stroke fill;white-space:nowrap;display:grid;place-items:center;z-index:4}
-#gachaDialog .gacha-primary:disabled{background:#d4cebd;color:#8f8685;-webkit-text-stroke:0;border-color:#b0a9a2;opacity:1}
-#gachaDialog #gachaClose{position:absolute;right:4%;top:2%;width:8cqw;height:8cqw;min-height:0;padding:0;margin:0;border:1px solid #fff9;background:#fff2;color:white;font-size:0;z-index:7;border-radius:50%;line-height:1}
-#gachaDialog #gachaClose::before{content:'×';font-size:6cqw}
-#gachaDialog #gachaHint{position:absolute;left:12%;right:12%;top:76%;margin:0;color:white;font-size:3cqw;line-height:1.6;text-shadow:0 1px 3px #0009}
-#gachaDialog[data-stage=machine] #gachaHint{display:none}
-#gachaDialog .gacha-capsule{position:absolute;left:17%;top:28%;width:66%;height:32%;border:0;margin:0;padding:0;background:none;filter:drop-shadow(0 0 10cqw #fff8c9aa);animation:gacha-capsule-drop .45s cubic-bezier(.2,.8,.3,1)}
-#gachaDialog .gacha-capsule img{display:block;width:100%;height:100%;object-fit:contain}
-#gachaDialog .gacha-result{position:absolute;inset:0;width:auto;padding:0;animation:none}
-.gacha-reveal-art{position:absolute;top:16%;left:0;width:100%;height:54%;filter:drop-shadow(0 0 7cqw #fff7b8);pointer-events:none}
-.gacha-reveal-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}
-#gachaDialog .gacha-prize{position:absolute;left:29%;top:35%;width:42%;height:20%;margin:0;border:0;border-radius:0;background:none;box-shadow:none;z-index:2}
-#gachaDialog .gacha-prize img{width:100%;height:100%;object-fit:contain}
-#gachaDialog #gachaWear{top:75%;left:26%;width:48%;height:7.5%}
-#gachaDialog #gachaNew{position:absolute;top:12%;left:0;width:100%;padding:0;border:0;background:none;color:#fff8b6;font-size:4cqw;text-shadow:0 .4cqw #805b45}
-#gachaDialog #gachaItemName{position:absolute;top:69.5%;left:5%;width:90%;margin:0;color:#fff;font-size:3.4cqw;line-height:1.3;text-shadow:0 1px 3px #0008}
-#gachaDialog #gachaAgain{position:absolute;top:89%;left:32%;width:36%;min-height:0;margin:0;padding:1.5cqw;border:1px solid #fff9;background:#fff2;color:white;border-radius:4cqw;font-size:3cqw}
-#gachaDialog[data-stage=result] #gachaHint{top:84%;font-size:2.8cqw}
-#gachaDialog[data-stage=opening] :is(#gachaWear,#gachaAgain,#gachaHint,#gachaNew,#gachaItemName){visibility:hidden}
-#gachaDialog[data-stage=opening] .gacha-shell-top{animation:gacha-lid-open .85s cubic-bezier(.2,.7,.2,1) both}
-#gachaDialog[data-stage=opening] .gacha-shell-bottom{animation:gacha-bowl-open .85s cubic-bezier(.2,.7,.2,1) both}
-#gachaDialog[data-stage=opening] .gacha-prize{animation:gacha-prize-reveal .85s ease-out both}
-@keyframes gacha-capsule-drop{0%{transform:translateY(-7cqw) rotate(-12deg);opacity:0}70%{transform:translateY(1cqw) rotate(4deg);opacity:1}100%{transform:translateY(0) rotate(0);opacity:1}}
-@keyframes gacha-lid-open{0%,12%{transform:translateY(16%) rotate(0)}65%{transform:translateY(-2%) rotate(-3deg)}100%{transform:translateY(0) rotate(0)}}
-@keyframes gacha-bowl-open{0%,12%{transform:translateY(-16%)}75%{transform:translateY(1%)}100%{transform:translateY(0)}}
-@keyframes gacha-prize-reveal{0%,25%{transform:translateY(8cqw) scale(.45);opacity:0}75%{transform:translateY(-1cqw) scale(1.04);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){#gachaDialog .gacha-capsule,#gachaDialog .gacha-shell-top,#gachaDialog .gacha-shell-bottom,#gachaDialog .gacha-prize{animation:none}}
-#gachaDialog{width:min(100vw,46dvh,500px);height:auto;aspect-ratio:402/874}
-#gachaDialog .gacha-primary{font-family:inherit;font-weight:900;font-size:6.5cqw;line-height:1}
-#gachaDialog #gachaClose{left:4%;right:auto;top:8.2%}
-.gacha-reveal-art img{will-change:auto}
-#gachaDialog[data-stage=opening] .gacha-reveal-art img{will-change:transform}
+/* Chinese body copy and headings use the supplied typefaces only in Chinese. */
+html:lang(zh-CN) body,html:lang(zh-CN) body :is(button,input,select,textarea,p,span,b,strong,small,i,div,section,article){font-family:Itim,KNMaiyuan,sans-serif}
+html:lang(zh-CN) :is(.opening-dialogue span,.build-guide-dialogue,.build-guide-dialogue span,.grow-guide-dialogue,.grow-guide-dialogue span,.speech-text,.speech-copy,.speech-copy span,.mission-upgrade-hint){font-family:Itim,KNMaiyuan,sans-serif;font-weight:400}
+html:lang(zh-CN) body :is(h1,h2,h3,h1 b,.modal-head,.build-factory span,.recruit-name,.mission-row-copy b,.new-farm-actions button,.construction-complete-dialog button){font-family:'Lemi Yuanqi Tuantuan',KNMaiyuan,sans-serif;font-weight:400}
+html:lang(zh-CN) svg text{font-family:KNMaiyuan,sans-serif}
+html:lang(zh-CN) :is(.produce-visual,.sell-crate-visual,.sell-crate-cta) svg text{font-family:'Lemi Yuanqi Tuantuan',KNMaiyuan,sans-serif}
+html:lang(zh-CN) .recruit-english{font-family:Itim,sans-serif}
+.settings-language :is(svg,img){display:block;width:100%;height:100%;filter:none}
+html:lang(zh-CN) .mission-entry::after{font-family:KNMaiyuan,sans-serif}
 
-/* One bounded draw sequence: press, turn the original handle, shake, then dispense. */
-#gachaDialog .gacha-machine-rig{position:absolute;left:21.65%;top:24.3%;width:56.7%;height:41.88%;transform-origin:50% 95%}
-#gachaDialog .gacha-machine-rig .gacha-machine{inset:0;width:100%;height:100%;max-width:none}
-.gacha-knob{position:absolute;left:53.51%;top:76.78%;width:20.18%;height:12.57%;object-fit:contain;transform-origin:center}
-.gacha-ejected{position:absolute;left:29%;top:80%;width:18%;height:12%;object-fit:contain;pointer-events:none}
-#gachaDialog[data-stage=spinning] .gacha-machine-rig{animation:gacha-machine-shake 1.1s ease-in-out both;will-change:transform}
-#gachaDialog[data-stage=spinning] .gacha-knob{animation:gacha-handle-turn 1.1s cubic-bezier(.3,.1,.3,1) both;will-change:transform}
-#gachaDialog[data-stage=spinning] #gachaDraw{animation:gacha-draw-press .22s ease-out both;background:#fff39a;color:#ff5980;-webkit-text-stroke:1.1cqw white;border-color:#ff91af}
-#gachaDialog[data-stage=spinning] .gacha-ejected{animation:gacha-dispense 1.1s ease-in both}
-#gachaDialog[data-stage=spinning] #gachaHint{display:none}
-#gachaDialog #gachaDraw:not(:disabled):active{transform:translateY(.8cqw) scale(.96)}
-@keyframes gacha-draw-press{0%{transform:translateY(0) scale(1)}45%{transform:translateY(1cqw) scale(.94)}100%{transform:translateY(0) scale(1)}}
-@keyframes gacha-handle-turn{0%,10%{transform:rotate(0)}65%,100%{transform:rotate(360deg)}}
-@keyframes gacha-machine-shake{0%,12%,95%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-.8cqw) rotate(-2deg)}37%{transform:translateX(.8cqw) rotate(2deg)}49%{transform:translateX(-.6cqw) rotate(-1.5deg)}61%{transform:translateX(.6cqw) rotate(1.5deg)}73%{transform:translateX(-.3cqw) rotate(-.8deg)}85%{transform:translateX(.3cqw) rotate(.8deg)}}
-@keyframes gacha-dispense{0%,68%{transform:translateY(0) scale(.8);opacity:0}73%{transform:translateY(1cqw) scale(1);opacity:1}100%{transform:translateY(16cqw) rotate(35deg) scale(1.35);opacity:1}}
-@media(prefers-reduced-motion:reduce){#gachaDialog .gacha-machine-rig,#gachaDialog .gacha-knob,#gachaDialog #gachaDraw,#gachaDialog .gacha-ejected{animation:none!important}}
+html:lang(zh-CN) .phone :is(.sell-crate-progress,.sell-crate-reward b,.recruit-ability,.recruit-condition){font-family:Itim,KNMaiyuan,sans-serif}
+html:lang(zh-CN) .phone.build-tutorial .build-factory>span{font-family:'Lemi Yuanqi Tuantuan',KNMaiyuan,sans-serif;font-weight:400}
+html:lang(zh-CN) #factoryUpgradeDialog :is(.mission-upgrade-hint,.upgrade-price,#factoryNextPrice){font-family:Itim,KNMaiyuan,sans-serif}
+.cn-upgrade-heading{display:none}
+html:lang(zh-CN) #factoryUpgradeDialog .cn-upgrade-heading{position:absolute;display:block;left:12%;top:22%;width:71%;text-align:center;color:#111;font:400 calc(var(--upgrade-game-width,402px) * .038) 'Lemi Yuanqi Tuantuan',KNMaiyuan,sans-serif}
 
-/* Original individual capsules tumble behind the glass and stay inside its bowl. */
-.gacha-inner-capsule{transform-box:fill-box;transform-origin:center}
-#gachaDialog[data-stage=spinning] .gacha-inner-capsule{animation:gacha-capsules-tumble 1.1s ease-in-out both;will-change:transform}
-/* Skip outer drop shadows during motion; retain each capsule's own highlights. */
-#gachaDialog[data-stage=spinning] .gacha-inner-capsule>g{filter:none}
-@keyframes gacha-capsules-tumble{
- 0%,9%{transform:translate(0,0) rotate(0)}
- 30%{transform:translate(var(--capsule-x1),var(--capsule-y1)) rotate(var(--capsule-turn))}
- 51%{transform:translate(var(--capsule-x2),var(--capsule-y2)) rotate(var(--capsule-reverse))}
- 72%{transform:translate(var(--capsule-x3),var(--capsule-y3)) rotate(var(--capsule-settle))}
- 88%{transform:translate(var(--capsule-x4),var(--capsule-y4)) rotate(0)}
- 100%{transform:translate(0,0) rotate(0)}
+.milk-farm-preview{position:absolute;inset:0;z-index:115;background:#4eb5ff}
+.milk-farm-preview>img{display:block;width:100%;height:100%;object-fit:fill}
+.phone.milk-preview-active>:not(.settings,.game-version,#milkFarmPreview,.closet-tutorial-overlay){visibility:hidden!important;pointer-events:none!important}
+.phone.milk-preview-active>.settings{z-index:120;visibility:visible!important;pointer-events:auto!important}
+.phone.milk-preview-active>.game-version{z-index:121!important}
+body:has(.milk-preview-active) :is(#fx,#frenzyGlowLayer){visibility:hidden}
+
+.milk-build-scene,.milk-build-controls{position:absolute;inset:0}
+.milk-build-scene>svg,.milk-build-scene>img{display:block;width:100%;height:100%}
+.milk-build-controls{pointer-events:none}
+.milk-build-guide{top:65.4%;font-family:var(--game-font)}
+.milk-build-button{position:absolute;left:6.846%;top:72.319%;width:86.07%;height:7.388%;padding:0;border:0;background:url('img/svg/build-guide-button.svg?v=1.0.351') center/112% 140% no-repeat;box-shadow:none;pointer-events:auto}
+.milk-build-button>span{color:#004a86;font:900 6.1cqw 'Futehodo Maru Gothic',var(--game-font);-webkit-text-stroke:1.2cqw white;paint-order:stroke fill}
+.milk-build-button:disabled{opacity:1;cursor:default}
+.milk-build-button.milk-build-ready{background-image:url('img/svg/build-guide-button-complete.svg?v=1.0.351')}
+.milk-build-button.milk-build-ready>span{color:#a7470d}
+.milk-build-counter{position:absolute;top:79.2%;left:43%;width:14%;padding:.7cqw;border:1px solid #111;border-radius:5cqw;background:white;color:#111;text-align:center;font-size:3cqw}
+.milk-build-finger{position:absolute;left:75%;top:72.5%;width:23%;height:auto;transform-origin:30% 25%}
+@media(prefers-reduced-motion:no-preference){.milk-build-finger{animation:build-guide-tap 1.2s ease-in-out infinite}.milk-build-button:not(:disabled){animation:build-guide-flash .7s ease-in-out infinite alternate}}
+html:lang(zh-CN) .milk-build-button>span{font-family:'Lemi Yuanqi Tuantuan',KNMaiyuan,sans-serif;font-weight:400}
+
+/* Milk reuses Apple dialogue content while keeping its game progress isolated. */
+.milk-tutorial-ui{position:absolute;inset:0;z-index:3;pointer-events:none}
+.milk-tutorial-ui button{pointer-events:auto;font-family:var(--game-font);cursor:pointer}
+.milk-tutorial-ui [hidden]{display:none!important}
+.milk-live-hud{position:absolute;left:3%;top:2.5%;width:84%;height:6%;display:flex;align-items:center;gap:1.5%;z-index:2}
+.milk-live-hud>button,.milk-live-hud>span{height:65%;border:.25cqw solid #111;border-radius:6cqw;display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:3.2cqw;color:#111;box-shadow:0 0 0 1cqw white}
+.milk-live-hud img{height:130%;width:auto;max-width:8cqw;object-fit:contain}
+.milk-level{width:39%;background:#ff91c4;font-weight:900}
+.milk-level span{display:grid;place-items:center;width:4cqw;height:4cqw;background:white;border:.2cqw solid #111;border-radius:50%;font-size:3cqw}
+.milk-coins{width:28%;background:#ffdf87}.milk-stock{width:30%;background:#ffdf87}
+.milk-live-rate{position:absolute;left:4%;top:10.5%;display:flex;align-items:center;justify-content:center;gap:1cqw;width:20%;height:3%;border:.2cqw solid #111;border-radius:5cqw;background:#fff;box-shadow:0 0 0 .8cqw white;font-size:3cqw;z-index:2}
+.milk-live-rate img{height:80%;width:auto}
+.milk-mission-entry{position:absolute;left:4%;top:15%;width:12%;height:8%;border:0;background:none;padding:0;box-shadow:none;z-index:2}
+.milk-mission-entry img{width:100%;height:100%;object-fit:contain}
+.milk-mission-entry i{position:absolute;right:0;top:0;width:2.5cqw;height:2.5cqw;border:.25cqw solid white;border-radius:50%;background:#ff3030;animation:milk-mission-pulse 1s ease-in-out infinite alternate}
+.milk-live-produce{position:absolute;left:7%;top:66.3%;width:86%;height:5.5%;background:#fff6a4;border:.25cqw solid #111;border-radius:8cqw;display:flex;align-items:center;justify-content:center;gap:3cqw;font-size:4.2cqw;font-weight:900;color:#111;box-shadow:inset 0 0 0 .7cqw white;z-index:2}
+.milk-live-produce img{height:85%;width:auto}
+.milk-live-sell{position:absolute;left:7%;top:73%;width:86%;height:7%;background:#b7eaff;border:.25cqw solid #111;border-radius:9cqw;display:flex;align-items:center;justify-content:space-evenly;padding:1cqw;gap:1cqw;color:#111;box-shadow:inset 0 0 0 .7cqw white;z-index:2}
+.milk-live-sell>img{height:90%;width:auto}.milk-sale-copy{width:49%;font-size:2.6cqw;font-weight:900;line-height:1.4}
+.milk-live-sell strong{width:29%;border:.2cqw solid #f39110;border-radius:6cqw;background:#fff388;color:#ed6300;font-size:5cqw;-webkit-text-stroke:.7cqw white;paint-order:stroke fill}
+.milk-live-sell:disabled{filter:grayscale(1);opacity:.55}
+.milk-farm-preview .milk-live-hiring{visibility:visible!important;opacity:1;pointer-events:auto;z-index:2}
+.milk-tutorial-shade{position:absolute;inset:0;background:#0006;z-index:3}
+.milk-dialogue-touch{position:absolute;inset:0;z-index:4;background:none;border:0;box-shadow:none;padding:0}
+.phone .milk-tutorial-dialogue{display:flex;position:absolute;left:18%;top:72%;width:78%;min-height:6%;height:auto;padding:2cqw 3cqw 2cqw 8cqw;border:.25cqw solid #111;border-radius:2cqw;background:#fff;z-index:8;pointer-events:none;font-size:3cqw;font-family:var(--game-font)}
+.milk-tutorial-dialogue>img{position:absolute;width:24cqw;height:auto;left:-18cqw;bottom:-2cqw}
+.milk-tutorial-dialogue span{line-height:1.55}
+.milk-mission-board{position:absolute;left:8%;top:31%;width:84%;height:40%;z-index:6;pointer-events:auto}
+.milk-mission-art{position:absolute;inset:0;width:100%;height:100%}
+.milk-panel-close{position:absolute;right:-3%;top:-3%;width:11cqw;height:11cqw;border:.3cqw solid #111;border-radius:50%;background:#ffd13a;box-shadow:0 0 0 .8cqw white;font-size:8cqw;line-height:1;z-index:2}
+.milk-mission-tasks{position:absolute;left:10%;right:10%;top:39%;display:grid;gap:3cqw}
+.milk-mission-task{display:grid;grid-template-columns:1fr auto;gap:1cqw;padding:2cqw;background:#fffdee;border:.25cqw solid #111;border-radius:2cqw;color:#111;font-size:2.8cqw}
+.milk-mission-task b{grid-column:1/-1}.milk-mission-task:disabled{color:#777}.milk-mission-task.ready{background:#fff49a}
+.milk-task-track{position:relative;display:block;overflow:hidden;border:.2cqw solid #111;border-radius:1cqw;background:#999;min-height:3cqw;font-size:2.4cqw;text-align:center;color:#111}
+.milk-task-track i{position:absolute;inset:0 auto 0 0;background:#d0ff82}.milk-task-track>span{position:relative;z-index:1}
+.milk-upgrade-panel{position:absolute;left:18%;top:30%;width:64%;height:25%;background:#fffdee;border:.4cqw solid #111;border-radius:5cqw;box-shadow:0 0 0 1.5cqw white;z-index:6;text-align:center;padding:3cqw;pointer-events:auto}
+.milk-upgrade-panel p{font-size:4cqw;margin:1cqw 0 3cqw}.milk-upgrade-panel>strong{display:flex;align-items:center;justify-content:center;gap:4cqw;font-size:7cqw;color:#ffdc32;-webkit-text-stroke:.3cqw #111;paint-order:stroke fill}
+.milk-upgrade-panel>strong img{width:10cqw;height:10cqw}.milk-level-ready{margin-top:4cqw;border:.2cqw solid #111;border-radius:8cqw;width:90%;font-size:5cqw;font-weight:900;background:#caff8c;color:#111}.milk-level-ready:disabled{background:#bbb}
+.milk-hired-worker{position:absolute;width:10%;height:auto;left:18%;top:53%;z-index:2;pointer-events:none}
+@keyframes milk-mission-pulse{to{transform:scale(1.3);opacity:.5}}
+.phone .milk-tutorial-dialogue span{position:static;display:block;width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:inherit;line-height:1.55;color:#111;white-space:normal}
+.phone .milk-tutorial-dialogue{font-size:3.4cqw}
+.phone.milk-preview-active .milk-live-hiring:not([hidden]){display:block!important}
+.milk-farm-preview[data-milk-tutorial="mission11"] .milk-tutorial-dialogue{top:58%}
+
+/* Positions and artwork come directly from Milk Factory Level 1.svg (402 x 874). */
+.milk-live-hud{left:0;top:0;width:100%;height:7.437%;display:block;pointer-events:none}
+.milk-live-hud .milk-header-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;pointer-events:none}
+.milk-live-hud>.milk-level{position:absolute;left:3%;top:9%;width:34%;height:75%;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.milk-live-hud>.milk-coins,.milk-live-hud>.milk-stock{position:absolute;top:39.2692%;height:27.6154%;margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;font:900 3cqw 'Futehodo Maru Gothic',var(--game-font);color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill;text-align:center;line-height:1;display:flex;align-items:center;justify-content:center}
+.milk-live-hud>.milk-coins{left:44.7761%;width:13.2338%}.milk-live-hud>.milk-stock{left:69.6517%;width:15.9701%}
+.milk-live-produce{left:5.9701%;top:65.103%;width:87.0647%;height:6.1785%;display:block;gap:0;padding:0;border:0;border-radius:0;background:url('img/svg/milk-produce-frame.svg?v=1.0.351') center/100% 100% no-repeat;box-shadow:none}
+.milk-produce-title{position:absolute;left:43.5%;top:12%;width:34%;text-align:center;font:900 3.65cqw 'Futehodo Maru Gothic',var(--game-font);line-height:1.2;color:#111;-webkit-text-stroke:.7cqw white;paint-order:stroke fill}
+.milk-produce-caption{position:absolute;left:36%;top:58%;width:48%;font-size:2.1cqw;font-weight:900;line-height:1.1;color:#111}
+.milk-live-sell{left:5.9701%;top:70.7094%;width:91.0448%;height:9.4966%;display:block;gap:0;padding:0;border:0;border-radius:0;background:url('img/svg/milk-sell-frame.svg?v=1.0.351') center/100% 100% no-repeat;box-shadow:none;text-align:center}
+.milk-live-sell:disabled{filter:none;opacity:1}
+.milk-sale-title{position:absolute;left:22%;top:36%;width:15%;font-size:2.25cqw;font-weight:900;line-height:1;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
+.milk-sale-progress{position:absolute;left:19.7%;top:57%;width:17%;font-size:2.6cqw;line-height:1;white-space:nowrap;font-weight:900;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
+.milk-reward-title{position:absolute;left:47%;top:36%;width:17%;font-size:2.3cqw;line-height:1;font-weight:900;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
+.milk-sale-reward{position:absolute;left:52%;top:57%;width:11%;font-size:3cqw;font-weight:900;line-height:1;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
+.milk-live-sell strong{position:absolute;left:68%;top:40%;width:23%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:900 5cqw 'Futehodo Maru Gothic',var(--game-font);line-height:1;color:#d45200;-webkit-text-stroke:1cqw white;paint-order:stroke fill}
+html:lang(ja) .milk-live-produce{background-image:url('img/svg/milk-produce-ja.svg?v=1.0.351')}
+html:lang(ja) .milk-live-sell{background-image:url('img/svg/milk-sell-ja.svg?v=1.0.351')}
+html:lang(ja) :is(.milk-produce-title,.milk-produce-caption,.milk-sale-title,.milk-reward-title,.milk-live-sell strong){visibility:hidden}
+.milk-live-sell:disabled::after{content:'';position:absolute;left:65.5%;top:26.5%;width:27%;height:59%;border-radius:7cqw;background:#bbb;mix-blend-mode:color;pointer-events:none}
+.milk-feed-hay{position:absolute;left:0;top:0;width:14%;height:auto;z-index:9;pointer-events:none;will-change:transform,opacity}
+html:lang(en) .milk-produce-title{left:39%;width:45%;font-size:3cqw}
+html:lang(en) .milk-produce-caption{font-size:1.7cqw}
+html:lang(zh-CN) :is(.milk-produce-title,.milk-sale-title,.milk-reward-title){font-family:'Lemi Yuanqi Tuantuan',KNMaiyuan,sans-serif}
+.milk-farm-preview>.milk-feed-hay{width:14%;height:auto;object-fit:contain}
+
+/* Share Apple's Mission row components and the 342 x 340 board coordinates. */
+.milk-mission-board{inset:29.85% 5.2% auto 9.2%;width:auto;height:auto;aspect-ratio:342/340}
+.milk-mission-board>.milk-panel-close{right:0;top:0;width:11%;height:11%;opacity:0}
+.milk-mission-tasks{inset:0;display:block}
+.milk-mission-task{position:absolute;left:9.21%;top:44.56%;width:77.73%;height:18%;display:block;padding:0;margin:0;gap:0;border:1px solid #222;border-radius:1.8cqw;background:#fffced;font-size:inherit;color:#111}
+.milk-mission-task:nth-child(2){top:65.5%}
+.milk-mission-task .mission-row-copy b{left:0;right:0;top:20.5%;height:22%;font-size:2.35cqw;line-height:1;white-space:nowrap}
+.milk-mission-task .mission-row-reward{font-size:3.1cqw}
+.milk-mission-task .mission-row-reward img{width:6cqw;height:6cqw}
+.milk-mission-task.task-claimed{background:#c8c8c8}
+.milk-mission-close-finger{z-index:3}
+.phone .milk-farm-preview:is([data-milk-tutorial="mission4"],[data-milk-tutorial="mission5"],[data-milk-tutorial="mission6"],[data-milk-tutorial="mission7"],[data-milk-tutorial="mission8"]) .milk-tutorial-dialogue{padding:1.5cqw 2cqw 1.5cqw 11.5cqw;min-height:14.34cqw;height:auto;border:1px solid #111;border-radius:2.36cqw;font-size:3.05cqw;text-align:center}
+.phone .milk-farm-preview:is([data-milk-tutorial="mission4"],[data-milk-tutorial="mission5"],[data-milk-tutorial="mission6"],[data-milk-tutorial="mission7"],[data-milk-tutorial="mission8"]) .milk-tutorial-dialogue>img{left:-12.5cqw;top:-3.1cqw;bottom:auto;width:24.38cqw;height:24.38cqw}
+.phone .milk-farm-preview[data-milk-tutorial="mission4"] .milk-tutorial-dialogue{left:12.79015%;top:22.10435%;width:86.03308%}
+.phone .milk-farm-preview[data-milk-tutorial="mission5"] .milk-tutorial-dialogue{left:13.28764%;top:57.00137%;width:82.79925%}
+.phone .milk-farm-preview[data-milk-tutorial="mission6"] .milk-tutorial-dialogue{left:9.05878%;top:56.42929%;width:78.57040%}
+.phone .milk-farm-preview[data-milk-tutorial="mission7"] .milk-tutorial-dialogue{left:19.75530%;top:56.42929%;width:76.08284%}
+.phone .milk-farm-preview[data-milk-tutorial="mission8"] .milk-tutorial-dialogue{left:37.91468%;top:56.20046%;width:59.66493%}
+/* Use the established animated fishman atlas, never the old placeholder icon. */
+.milk-farm-preview .milk-hired-worker{position:absolute;left:0;top:51%;width:24%;height:auto;aspect-ratio:256/376;z-index:2;pointer-events:none}
+.milk-hired-worker>canvas{display:block;width:100%;height:100%;pointer-events:none}
+
+/* Match Apple's tutorial presentation; keep Milk's SVG action coordinates. */
+.milk-guide-stock,.milk-guide-coins{position:absolute;top:1.5%;height:4.58%;z-index:5;pointer-events:none}
+.milk-guide-stock{left:4%;width:27.86%}.milk-guide-coins{left:32.5%;width:22.39%}
+.milk-guide-stock img,.milk-guide-coins img{position:absolute;inset:0;width:100%;height:100%}
+.milk-guide-stock b,.milk-guide-coins b{position:absolute;left:40%;right:5%;top:32%;height:45%;display:grid;place-items:center;font:900 3cqw 'Futehodo Maru Gothic',var(--game-font);color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
+.phone .milk-farm-preview[data-milk-tutorial="balance"] .milk-tutorial-dialogue{left:17.268%;width:57.863%}
+.phone .milk-farm-preview[data-milk-tutorial="sellGoal"] .milk-tutorial-dialogue{left:16.770%;width:59.356%}
+.milk-farm-preview:is([data-milk-tutorial="growComplete"],[data-milk-tutorial="start"]) .milk-live-produce{animation:none}
+.milk-farm-preview:is([data-milk-tutorial="hireFirst"],[data-milk-tutorial="employee"],[data-milk-tutorial="rateFlying"],[data-milk-tutorial="rate"],[data-milk-tutorial="hireSkills"],[data-milk-tutorial="hireHelp"]) .milk-live-hiring{background-image:linear-gradient(rgb(70 70 70 / 48%),rgb(70 70 70 / 48%)),url('img/svg/hiring/board.svg?v=1.0.351')}
+.milk-farm-preview:is([data-milk-tutorial="hireFirst"],[data-milk-tutorial="employee"],[data-milk-tutorial="rateFlying"],[data-milk-tutorial="rate"],[data-milk-tutorial="hireSkills"],[data-milk-tutorial="hireHelp"]) :is(.milk-live-hiring .shop-head,.milk-live-hiring .recruit-card:not([data-building="0"])){filter:brightness(.69) contrast(.725)}
+
+/* Dairy uses Apple's complete six-row Mission Board geometry. */
+.milk-mission-entry{left:3.48%;top:11.15%;width:15.42cqw;height:18.16cqw}
+.milk-live-rate{top:6.92%;height:6.22cqw}
+.milk-mission-entry i{right:1cqw;top:0;width:2.8cqw;height:2.8cqw;border:1px solid #fff;background:#ff4d72}
+.milk-full-mission-board{inset:16.7% 6.95% auto 8.95%;aspect-ratio:338/572}
+.milk-full-mission-board>.milk-panel-close{width:11%;height:6.5%}
+.milk-full-mission-board .milk-mission-tasks{left:9.02%;top:26.14%;right:auto;bottom:auto;width:78.65%;height:65.24%;display:grid;grid-template-rows:repeat(6,1fr);gap:.25cqw}
+.milk-full-mission-board .milk-mission-task:nth-child(n){position:relative;inset:auto;width:100%;height:100%;min-height:0;border:1px solid #333;border-radius:1.78cqw}
+.milk-full-mission-board .mission-row-copy b{left:-2%;right:-2%;top:13%;height:31%;font-size:2.25cqw;line-height:1.15;white-space:normal}
+.milk-full-mission-board .mission-row-reward{font-size:2.6cqw}
+.milk-full-mission-board .mission-row-reward img{width:5.6cqw;height:5.6cqw}
+.milk-full-mission-board .milk-outfit-reward{gap:.4cqw;padding:.5cqw;font-size:1.75cqw;line-height:1.15;white-space:normal}
+.milk-outfit-reward svg{flex:0 0 4cqw;width:4cqw;height:4cqw}
+@media(prefers-reduced-motion:no-preference){.milk-mission-ready{animation:mission-ready-flash 1s ease-in-out infinite}}
+html:lang(en) .milk-full-mission-board .mission-row-copy b{font-size:1.85cqw}
+html:lang(en) .milk-full-mission-board .milk-outfit-reward{font-size:1.5cqw}
+
+/* The tutorial dialogue follows the same production anchor as regular play. */
+.phone[data-grow-step]:not([data-grow-step=""]) .grow-guide{--grow-bubble-y:calc(var(--action-row-top) + var(--action-row-height) + var(--production-offset) + 3.5cqw)}
+
+/* Center live numbers in the actual SVG field, excluding the overlapping icons. */
+.milk-live-hud>:is(.milk-coins,.milk-stock)>b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:inherit;line-height:1}
+.milk-guide-stock b{left:37.5%;right:auto;width:57.3214%;top:33.8125%;height:44.875%}
+.milk-guide-coins b{left:35.5556%;right:auto;width:59.1111%;top:26.9872%;height:46.0256%}
+
+/* Settings SVGs share the 402 × 874 design coordinate system. */
+.settings-sfx{left:24.6269%;top:28.1465%;width:23.1343%;height:9.9542%}
+.settings-music{left:51.7413%;top:28.1465%;width:23.1343%;height:9.9542%}
+.settings-language-prev{left:15.2%;top:42.7%;width:7%;height:4%}
+.settings-language-next{left:77.8%;top:42.7%;width:7%;height:4%}
+.settings-language{left:25%;top:41.8%;width:50%;height:6.2%;pointer-events:none}
+.settings-story{left:24.8756%;top:50%;width:49.7512%;height:6.1785%;cursor:default}
+.settings-reset{left:24.8756%;top:58.238%;width:49.7512%;height:6.1785%}
+.settings-confirm-dialog{position:fixed;inset:0;width:min(83.5821vw,calc(100dvh * 336 / 874));height:auto;aspect-ratio:336/236;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+.settings-confirm-dialog::backdrop{background:rgba(70,70,70,.5);backdrop-filter:none}
+.settings-confirm-dialog>img{display:block;width:100%;height:100%}
+.reset-cancel{left:16.4074%;top:77.2064%;width:30.8277%;height:12.1636%;border-radius:8px}
+.reset-confirm{left:49.7887%;top:77.2064%;width:33.8039%;height:12.1636%;border-radius:8px}
+.settings-confirm-dialog[data-language=ja]{width:min(85.8209vw,calc(100dvh * 345 / 874));aspect-ratio:345/220}
+.settings-confirm-dialog[data-language=ja] .reset-cancel{left:17.2837%;top:75.8841%;width:30.0235%;height:13.0483%}
+.settings-confirm-dialog[data-language=ja] .reset-confirm{left:49.7942%;top:75.8841%;width:32.922%;height:13.0483%}
+
+.phone.skip-tutorial #constructionScene>g{filter:none}
+
+/* Dairy outfit mission labels retain live copy and progress over supplied SVG states. */
+.milk-full-mission-board .milk-outfit-task:nth-child(n){background:none;border:0;border-radius:0;box-shadow:none}
+.milk-outfit-task-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.milk-outfit-task>.mission-row-fish{display:none}
+.milk-full-mission-board .milk-outfit-task>.mission-row-copy{left:19.73%;top:0;width:41.26%;height:100%}
+.milk-full-mission-board .milk-outfit-task .mission-row-copy b{left:0;right:0;top:18%;height:29%;font-size:2.05cqw;line-height:1.05}
+.milk-full-mission-board .milk-outfit-task .mission-row-track{left:0;top:48.78%;width:100%;height:24.69%;min-height:0;border-radius:.9cqw}
+.milk-full-mission-board .milk-outfit-task>.mission-row-reward{left:64.36%;top:20.51%;width:32.33%;height:54.15%;padding:0;border:0;background:none;box-shadow:none;opacity:1}
+.milk-outfit-task>.mission-row-reward>*{visibility:hidden}
+.milk-outfit-task>.mission-row-reward:focus-visible{outline:2px solid #004a86;outline-offset:2px}
+.milk-mission-task.task-claimed>.mission-row-fish{filter:grayscale(1)}
+
+/* Prize.svg artwork with live money amounts; outfit rewards stay separate. */
+.milk-mission-task .mission-row-reward.milk-money-prize{padding:0;border:0;background:none;box-shadow:none;overflow:visible;opacity:1}
+.milk-mission-task .milk-money-prize .milk-money-prize-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.milk-money-prize>span{position:absolute;left:43%;right:4%;top:0;height:100%;display:flex;align-items:center;justify-content:center;z-index:1;font-size:2.5cqw;color:#ffe244;-webkit-text-stroke:.12cqw #111;paint-order:stroke fill;white-space:nowrap}
+.milk-mission-task:not(.task-ready) .milk-money-prize-art{filter:grayscale(1)}
+.milk-mission-task:not(.task-ready) .milk-money-prize>span{color:#fff}
+.milk-mission-task.task-claimed .milk-money-prize-art{filter:grayscale(1) brightness(.8)}
+.milk-mission-task.task-claimed .milk-money-prize>span{font-size:1.9cqw;-webkit-text-stroke:0}
+
+.milk-money-prize>span{font-size:3.2cqw}
+.milk-mission-task[data-mission=unlock] .milk-money-prize>span{font-size:2.5cqw}
+.milk-mission-task.task-claimed .milk-money-prize>span{font-size:1.9cqw}
+
+/* Figma: Futehodo Black 13.82, #FFE244, outside black stroke 0.77. */
+.phone .milk-mission-task .milk-money-prize>span{font-family:'Futehodo Maru Gothic',sans-serif;font-weight:900;font-size:3.423cqw;letter-spacing:0;color:#ffe244;-webkit-text-stroke:.3814cqw #000;paint-order:stroke fill;text-shadow:none;line-height:normal}
+.phone .milk-mission-task[data-mission=unlock] .milk-money-prize>span{font-size:3.423cqw;left:35%;right:1%;letter-spacing:-.08cqw}
+.phone .milk-mission-task.task-claimed .milk-money-prize>span{font-size:1.9cqw;color:#fff;-webkit-text-stroke:0;letter-spacing:0}
+.phone .milk-full-mission-board .milk-mission-task .mission-row-copy b{white-space:nowrap;font-size:1.9cqw;line-height:1.1;letter-spacing:0;left:0;right:0;top:13%;height:31%}
+html:lang(en) .phone .milk-full-mission-board .milk-mission-task .mission-row-copy b{font-size:1.85cqw}
+
+.phone .milk-mission-task[data-mission=unlock] .milk-money-prize>span{font-size:2cqw;left:43%;right:7%;letter-spacing:0;-webkit-text-stroke:.223cqw #000}
+
+/* The Dairy upgrade panel shares Apple's original 265 × 188 SVG layout. */
+.milk-upgrade-panel{left:17.0398%;top:25.6293%;width:65.9204%;height:auto;aspect-ratio:265/188;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible;background:url('img/svg/next-level-panel.svg?v=1.0.351') center/100% 100% no-repeat}
+.milk-upgrade-panel>p{display:none}
+.milk-upgrade-panel>strong{position:absolute;left:40.8%;top:36.5%;width:35%;height:15.7%;display:flex;align-items:center;justify-content:center;gap:0;font-family:'Futehodo Maru Gothic',sans-serif;font-size:5.2cqw;font-weight:900;line-height:1;color:#ffe244;-webkit-text-stroke:.5cqw #111;paint-order:stroke fill}
+.milk-upgrade-panel>strong img{display:none}
+.milk-upgrade-panel .milk-level-ready{position:absolute;left:11.17%;top:62.02%;width:73.21%;height:25.8%;margin:0;padding:0;border:0;box-shadow:none;border-radius:30px;background:none;color:transparent;font-size:0;opacity:1}
+.milk-upgrade-panel>.milk-panel-close{left:83.47%;right:auto;top:2.77%;width:14.57%;height:20.53%;opacity:0}
+#factoryUpgradeDialog #factoryNextPrice{-webkit-text-stroke:calc(var(--upgrade-game-width,402px) * .005) #111}
+
+/* Dairy Lv.2/3 are full SVG scene previews until their animations are added. */
+.milk-level-scene{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.milk-level-scene[hidden]{display:none}
+.milk-advanced-preview>:is(.milk-build-scene,.milk-build-controls,.milk-tutorial-ui){display:none!important}
+
+.mobile-demo-toggle{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:150;padding:9px 13px;border:1.5px solid #29323e;border-radius:20px;background:#fff9d2;color:#263656;font:700 13px/1.2 system-ui,sans-serif;box-shadow:0 2px 5px #0003}
+@media(min-width:1000px) and (orientation:landscape){.mobile-demo-toggle{display:none}}
+.mobile-demo-dialog{width:min(92vw,420px);max-height:85dvh;margin:auto;padding:42px 18px 18px;border:2px solid #29323e;border-radius:18px;background:#839fdf;color:#263656;overflow:auto;box-shadow:0 5px 20px #0004}
+.mobile-demo-dialog::backdrop{background:#0006;backdrop-filter:none}
+.mobile-demo-close{position:absolute;top:8px;right:10px;width:32px;height:32px;border:1px solid #29323e;border-radius:50%;background:#fff9d2;font-size:24px;line-height:1}
+.mobile-demo-dialog .debug-events{display:flex;position:static;left:auto;top:auto;width:100%;max-width:none;gap:12px;flex-direction:column}
+.mobile-demo-dialog .demo-column{width:100%;max-width:none}
+.mobile-demo-dialog .demo-column:first-child button{width:100%;min-height:44px;font-size:14px;padding:12px}
+.mobile-demo-dialog .demo-column+.demo-column{display:none}
+
+/* Render vector labels inline so iOS does not magnify a filtered image texture. */
+.settings-art>svg{display:block;width:100%;height:100%}
+
+/* Construction focus is based on build progress, independently of tutorial mode. */
+.milk-construction-active .milk-live-hud{filter:brightness(.58)}
+.milk-construction-active #milkBuildScene [data-milk-side-ui]{filter:none!important}
+
+/* Give every DEMO shortcut the same text geometry in every language. */
+.debug-events .demo-column:first-child button{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--game-font);font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0}
+
+/* Inline vectors avoid low-resolution mobile background-image textures. */
+#factoryUpgradeDialog,.milk-upgrade-panel{background:none!important}
+.upgrade-panel-art{position:absolute;inset:0;pointer-events:none}
+.upgrade-panel-art>svg,.upgrade-panel-art>img,.upgrade-button-art>svg,.upgrade-button-art>img{display:block;width:100%;height:100%}
+.upgrade-button-art{display:block;position:absolute;inset:0;pointer-events:none}
+
+.milk-mission-art>svg,.milk-mission-art>img,.milk-money-prize-art>svg,.milk-money-prize-art>img,.milk-outfit-task-art>svg,.milk-outfit-task-art>img{display:block;width:100%;height:100%}
+
+/* Farm action artwork stays vector at mobile display resolutions. */
+.milk-live-produce,.milk-live-sell{background:none!important}
+.farm-button-art{position:absolute;inset:0;display:block;pointer-events:none}
+.farm-button-art>svg,.farm-button-art>img{display:block;width:100%;height:100%}
+
+/* Never reveal recruitment before the farm's first sale. */
+.milk-farm-preview .milk-live-hiring[hidden]{display:none!important}
+
+/* The build button must stay above full-screen tutorial touch layers. */
+.milk-construction-active .milk-build-controls{z-index:10}
+.milk-construction-active .milk-build-button{touch-action:manipulation}
+
+/* A file URL cannot fetch the editable SVG scenes. Explain instead of failing silently. */
+.local-file-notice{position:fixed;z-index:1000;left:50%;top:20px;transform:translateX(-50%);width:min(90vw,420px);padding:18px;border:2px solid #29323e;border-radius:16px;background:#fff9d2;color:#263656;font:16px/1.6 system-ui,sans-serif;box-shadow:0 4px 16px #0004;text-align:center}
+.local-file-notice[hidden]{display:none}
+.local-file-notice p{margin:0 0 12px}
+.local-file-notice a{display:block;padding:10px;border-radius:10px;background:#004a86;color:#fff;text-decoration:none;font-weight:700}
+
+/* Apple side activities become available after its tutorial ends. */
+.phone.apple-tutorial-active:not(.milk-preview-active) :is(#openShop,#openGacha){visibility:hidden!important;pointer-events:none!important}
+
+/* Claimed rewards retain their icon and value, with one shared dark-grey state. */
+.mission-list-row.task-claimed .mission-row-reward{filter:grayscale(1) brightness(.6);color:#eee}
+.milk-mission-task.task-claimed .milk-money-prize-art{filter:none}
+.phone .milk-mission-task.task-claimed .milk-money-prize>span{font-size:3.423cqw;color:#fff;-webkit-text-stroke:.3814cqw #000;letter-spacing:0}
+.phone .milk-mission-task.task-claimed[data-mission=unlock] .milk-money-prize>span{font-size:2cqw;-webkit-text-stroke:.223cqw #000}
+
+/* Match Apple's construction countdown without changing the ten-step sequence. */
+.milk-build-counter{z-index:2;left:44.03%;top:78.72%;width:12.44cqw;height:6.97cqw;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:url('img/svg/build-guide-count.svg?v=1.0.351') center/contain no-repeat;font-family:var(--game-font);font-size:3.5cqw;font-weight:900}
+.milk-construction-active .milk-header-art{clip-path:inset(0 63% 0 0)}
+.milk-construction-active .milk-live-hud :is(.milk-coins,.milk-stock){display:none}
+
+/* Disabled production stays opaque; tutorial shading controls its brightness. */
+.milk-live-produce:disabled{opacity:1}
+.phone .milk-tutorial-dialogue{align-items:center;justify-content:center;text-align:center}
+.phone .milk-tutorial-dialogue>span{text-align:center}
+
+/* Isolated Lv.2 scene preview, using the supplied vector coordinates. */
+.milk-product-preview{position:absolute;inset:0;z-index:1;pointer-events:none}
+.dairy-scene,.dairy-scene>svg,.dairy-scene>img{position:absolute;inset:0;width:100%;height:100%}
+.milk-product-active #milkLevelScene{visibility:hidden}
+.dairy-produce{position:absolute;left:6.71642%;top:65.44622%;width:85.46642%;height:5.49199%;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;color:#111}
+.dairy-produce>svg{position:absolute;inset:0;width:100%;height:100%}
+.dairy-produce>img{position:absolute;left:22%;top:7%;width:6%;height:85%;object-fit:contain}
+.dairy-produce>span{position:absolute;left:31%;top:13%;width:55%;text-align:center;font:900 3.4cqw/1.2 var(--game-font);-webkit-text-stroke:.7cqw white;paint-order:stroke fill}
+.dairy-produce>small{position:absolute;left:38.187%;top:60.41667%;width:34.344%;text-align:center;font:900 2cqw/1.2 var(--game-font);font-size:1.99005cqw;line-height:1.2;white-space:nowrap}
+.dairy-input-flight{position:absolute;left:0;top:0;width:6.22%;height:auto;z-index:5;pointer-events:none}
+.dairy-pot-splash{position:absolute;left:47%;top:29.5%;width:12%;height:3%;border:2px solid #fff5ca;border-radius:50%;animation:dairy-splash .5s ease-out forwards}
+@keyframes dairy-splash{to{transform:scale(1.7);opacity:0}}
+
+/* Dairy Lv.2 uses live controls; decorative source UI is removed from its scene. */
+.milk-product-active .milk-tutorial-ui{display:block!important}
+.milk-product-active .milk-tutorial-ui>:not(.milk-live-hiring):not(.milk-live-rate):not(.milk-mission-entry):not(.milk-mission-board):not(.milk-upgrade-panel):not(.milk-wardrobe-entry):not(.milk-hired-worker){display:none!important}
+.dairy-hud{position:absolute;left:0;top:0;width:100%;height:7.437%;pointer-events:none}
+.dairy-header-art{position:absolute;inset:0;width:100%;height:100%}
+.dairy-level-title{position:absolute;left:18%;top:39.27%;width:12%;height:27.62%;display:flex;align-items:center;justify-content:center;background:#ff91c4;text-align:center;color:white;font:900 3cqw/1 'Futehodo Maru Gothic',sans-serif;-webkit-text-stroke:.5cqw #111;paint-order:stroke fill}
+.dairy-coins,.dairy-stock{position:absolute;top:39.27%;height:27.62%;display:flex;align-items:center;justify-content:center;color:#111;font:900 3cqw/1 'Futehodo Maru Gothic',sans-serif;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
+.dairy-coins{left:44.78%;width:13.23%}.dairy-stock{left:69.65%;width:15.97%}
+.dairy-produce>.dairy-produce-title{left:38.129%;top:16.66667%;width:34.926%;font-size:3.48259cqw;line-height:1.2;white-space:nowrap}
+.dairy-sell{position:absolute;left:6.71642%;top:72.31865%;width:86.32910%;height:7.38793%;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;color:#111}
+.dairy-sale-art,.dairy-sale-art>svg,.dairy-sale-art>img{position:absolute;inset:0;width:100%;height:100%}
+.dairy-sale-stack{position:absolute;left:4.8985%;top:26.2426%;width:11.52595%;height:49.55823%}
+.dairy-sale-stack>.dairy-packet-art{position:absolute;left:0;width:100%;height:40%;object-fit:contain}
+.dairy-sale-stack>.dairy-packet-art:nth-child(1){bottom:0}.dairy-sale-stack>.dairy-packet-art:nth-child(2){bottom:25%}.dairy-sale-stack>.dairy-packet-art:nth-child(3){bottom:50%}
+.dairy-sale-title{position:absolute;left:23.91635%;top:29.24247%;width:13.83114%;font:900 2.25cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;font-size:1.99005cqw;white-space:nowrap;text-align:center}
+.dairy-sale-count{position:absolute;left:18.72967%;top:52.55496%;width:17.28901%;text-align:center;font:900 2.5cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;white-space:nowrap;font-size:2.48756cqw}
+.dairy-sale-unit{position:absolute;left:37.74748%;top:54.10365%;width:6.62742%;height:12.38956%;object-fit:contain}
+.dairy-sale-reward-title{position:absolute;left:49.56158%;top:29.3230%;width:13.25484%;font:900 2.25cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;font-size:1.99005cqw;white-space:nowrap;text-align:center}
+.dairy-sale-reward{position:absolute;left:49.84973%;top:54.10365%;width:15.56003%;display:flex;align-items:center;justify-content:flex-start;gap:.74627cqw;font:900 2.5cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;font-size:1.99005cqw}
+.dairy-sale-reward>img{width:2.48756cqw;height:2.48756cqw}
+.dairy-sale-cta{position:absolute;left:68.67161%;top:13.11744%;width:28.27321%;height:74.44655%}
+.dairy-sale-cta>svg,.dairy-sale-cta>img{width:100%;height:100%;display:block}
+.dairy-sell:disabled{opacity:1}.dairy-sell:disabled .dairy-sale-cta{filter:grayscale(1)}
+.dairy-produce>.farm-button-art{inset:0;width:100%;height:100%;font-size:0;-webkit-text-stroke:0}
+
+.dairy-produce>.dairy-material-icon{left:21.247%;top:10.41667%;width:15.135%;height:75%}
+
+/* Lv.3 shares the source control coordinates with Lv.2. */
+.dairy-startup-prompt{position:absolute;left:17%;top:56.8%;width:71%;min-height:6%;box-sizing:border-box;margin:0;padding:2cqw 2cqw 2cqw 8cqw;border:1px solid #111;border-radius:2cqw;background:white;color:#111;display:flex;align-items:center;justify-content:center;text-align:center;font:900 2.7cqw/1.4 var(--game-font)}
+.dairy-startup-prompt>img{position:absolute;left:-13cqw;bottom:-1cqw;width:22cqw;height:22cqw}
+.milk-hired-worker>iframe{display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
+
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>.dairy-packet-art:nth-child(1){bottom:0}
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>.dairy-packet-art:nth-child(2){bottom:40%}
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>.dairy-packet-art:nth-child(3){display:none}
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>.dairy-packet-art{height:60%}
+
+/* Live advanced-farm navigation uses the original SVG icon artwork. */
+.dairy-level-entry{position:absolute;left:3%;top:9%;width:34%;height:75%;padding:0;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:auto}
+.dairy-level-title{pointer-events:none}
+.dairy-outdoor,.dairy-wardrobe{position:absolute;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;color:#111}
+.dairy-outdoor{left:81.3433%;top:6.6362%;width:16.4179%;height:8.5812%}
+.dairy-wardrobe{left:84.0796%;top:16.8192%;width:12.1891%;height:7.2082%}
+.dairy-outdoor>img{display:block;width:100%;height:78.6667%;object-fit:contain}
+.dairy-wardrobe>img{display:block;width:100%;height:71.4286%;object-fit:contain}
+.dairy-outdoor>span,.dairy-wardrobe>span{display:block;background:#ffffffcc;border-radius:2cqw;text-align:center;white-space:nowrap;font:900 2.3cqw/1.4 var(--game-font)}
+.dairy-sale-title,.dairy-sale-reward-title{font-family:'Futehodo Maru Gothic','Zen Maru Gothic',Xiaolai,sans-serif;font-size:1.99cqw;font-weight:900;-webkit-text-stroke:.55cqw white}
+.dairy-sale-count{font-size:min(2.8cqw,calc(19.5cqw / var(--sell-label-length,1)));font-weight:900;-webkit-text-stroke:.55cqw white}
+.dairy-sale-reward{font-weight:900;-webkit-text-stroke:.55cqw white}
+.milk-upgrade-panel.milk-level-max>p{display:grid;place-items:center;position:absolute;left:10%;top:10%;width:75%;height:49%;margin:0;background:#fffdee;font:900 4cqw/1.4 var(--game-font)}
+.milk-upgrade-panel.milk-level-max>strong{display:none}
+.milk-upgrade-panel.milk-level-max .milk-level-ready::after{content:'MAX LEVEL';position:absolute;inset:0;display:grid;place-items:center;border-radius:8cqw;background:#ddd;color:#777;font:900 4cqw/1 var(--game-font)}
+
+.dairy-outdoor>img,.dairy-wardrobe>img{height:100%;width:100%;object-fit:contain}
+.dairy-outdoor>span,.dairy-wardrobe>span{display:none}
+.milk-special-layer{position:absolute;inset:0;pointer-events:none;z-index:20}
+.milk-frenzy-timer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:51%;box-sizing:border-box;padding:1.5cqw 2cqw;border-radius:2.5cqw;background:#fff3a5;border:1px solid #805800;color:#3d2700;box-shadow:0 .45cqw #805800;pointer-events:none;font:900 2.3cqw/1.3 var(--game-font)}
+.milk-frenzy-heading{display:flex;align-items:center;justify-content:space-between;gap:1cqw;white-space:nowrap}
+.milk-frenzy-timer small{display:block;margin:.6cqw 0;font:900 2.3cqw/1.2 var(--game-font)}
+.milk-frenzy-timer progress{display:block;width:100%;height:1.5cqw;appearance:none;border:0;border-radius:1cqw;overflow:hidden;background:#ead9ab;color:#bd7c00}
+.milk-frenzy-timer progress::-webkit-progress-bar{background:#ead9ab}
+.milk-frenzy-timer progress::-webkit-progress-value{background:#bd7c00}
+.milk-frenzy-timer progress::-moz-progress-bar{background:#bd7c00}
+
+.milk-golden-frenzy :is(.dairy-produce,.milk-live-produce){filter:drop-shadow(0 0 8px #ffd633)}
+
+/* One interactive resident and wardrobe are shared by every farm. */
+.phone{--resident-width:48%;--resident-height:48%}
+.phone.farm-level-three:not(.milk-preview-active),.phone.milk-preview-active[data-active-farm-level="3"]{--resident-width:66.53%;--resident-height:40%}
+.phone.milk-preview-active.milk-resident-active:not(.wardrobe-open) :is(#residentCharacter,#residentShadow){left:-10%;top:38%;width:var(--resident-width);height:var(--resident-height);visibility:visible!important;opacity:1;scale:1;z-index:3!important}
+.phone.milk-preview-active.milk-resident-active:not(.wardrobe-open) #residentCharacter{pointer-events:auto!important}
+.phone.milk-preview-active.milk-resident-active[data-active-farm-level="3"]:not(.wardrobe-open) :is(#residentCharacter,#residentShadow){left:-18%;top:42.5%}
+.phone.milk-resident-active [data-milk-step="11"]{display:none!important}
+.milk-product-preview{z-index:auto}
+.dairy-scene{z-index:1}
+.dairy-hud,.dairy-produce,.dairy-sell,.dairy-outdoor,.dairy-wardrobe,.dairy-startup-prompt{z-index:4}
+.milk-tutorial-ui{z-index:6}
+#factoryStartupPrompt.factory-startup-dialogue{position:absolute;left:17%;top:56.8%;width:71%;min-height:6%;box-sizing:border-box;margin:0;padding:2cqw 2cqw 2cqw 8cqw;border:1px solid #111;border-radius:2cqw;background:white;color:#111;display:flex;align-items:center;justify-content:center;text-align:center;font:900 2.7cqw/1.4 var(--game-font);z-index:30}
+#factoryStartupPrompt.factory-startup-dialogue>img{position:absolute;left:-13cqw;bottom:-1cqw;width:22cqw;height:22cqw}
+#factoryStartupPrompt .speech-text{position:static;display:block;width:auto;max-width:none;transform:none;font:inherit}
+
+.phone.milk-preview-active.wardrobe-open>#residentCharacter{visibility:visible!important;pointer-events:auto!important;opacity:1}
+.phone.milk-preview-active.wardrobe-open>#residentShadow{visibility:visible!important}
+/* Let the common resident sit between the dairy scene and its live controls. */
+.phone.milk-preview-active.milk-resident-active #milkFarmPreview{z-index:auto;background:transparent}
+.phone.milk-preview-active:not(.wardrobe-open)>.actions *{visibility:hidden!important;pointer-events:none!important}
+
+/* Dairy shares event visuals with Apple while keeping its own rewards and clocks. */
+body:has(.phone.milk-preview-active) #fx{visibility:visible}
+.phone.milk-preview-active.golden-frenzy:not(.wardrobe-open)>:is(#goldRain,.button-aura,.gold-edge-glow,.gold-waterfall){display:block!important;visibility:visible!important;pointer-events:none!important}
+.phone.milk-preview-active>#goldRain,.phone.milk-preview-active>.gold-edge-glow{z-index:5}
+.phone.milk-preview-active>:is(.button-aura,.gold-waterfall){z-index:2}
+
+/* A complete gold scene makes the active frenzy state clear at every dairy level. */
+.milk-golden-frenzy :is(.milk-build-scene,.dairy-scene){filter:sepia(1) saturate(2.3) brightness(1.12)}
+.phone.milk-preview-active.golden-frenzy>.gold-edge-glow{opacity:.6}
+
+/* Farm navigation unlocks only after the dairy tutorial is finished. */
+.milk-farm-preview:not(.milk-navigation-unlocked) [data-milk-side-ui]{visibility:hidden!important;pointer-events:none!important}
+.milk-farm-preview:not(.milk-navigation-unlocked) :is(.milk-wardrobe-entry,.dairy-outdoor,.dairy-wardrobe){display:none!important}
+
+.dairy-packet-art>svg,.dairy-packet-art>img,.dairy-sale-unit>svg,.dairy-sale-unit>img{display:block;width:100%;height:100%}
+
+.dairy-header-art>svg,.dairy-header-art>img{display:block;width:100%;height:100%}
+
+/* Shared farm level artwork stays vector at every viewport size. */
+.phone .farm-level-badge{padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;opacity:1}
+.phone .farm-level-badge::before{display:none}
+.farm-level-badge>:is(img,b,.level-plus){display:none!important}
+.farm-level-badge>.level-badge-art{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.level-badge-art>:is(svg,img){display:block;width:100%;height:100%;max-width:none}
+.farm-level-badge>.level-badge-value{position:absolute;left:48%;top:40%;width:24%;height:32%;display:flex;align-items:center;justify-content:center;font:900 3cqw/1 var(--game-font);color:white;-webkit-text-stroke:.5cqw #111;paint-order:stroke fill;pointer-events:none}
+.phone .level-pill.farm-level-badge{position:relative;overflow:visible}
+.level-pill.farm-level-badge>.level-badge-art{inset:0;width:100%;height:100%}
+.level-pill.farm-level-badge>.level-badge-value{left:48%;top:40%;height:32%}
+.dairy-level-title{display:none}
+.farm-level-badge.level-up-ready .level-badge-plus{animation:badge-ready-flash .65s ease-in-out infinite alternate}
+@keyframes badge-ready-flash{from{opacity:1}to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.farm-level-badge.level-up-ready .level-badge-plus{animation:none}}
+
+/* One 134 x 49 badge coordinate system for Apple and dairy headers. */
+.phone>header{top:0;left:0;right:0;pointer-events:none}
+.phone #farmUpgradeControls.nameplate{position:absolute;left:3cqw;top:1.45cqw;width:34cqw;height:12.43284cqw;pointer-events:auto}
+.phone .milk-live-hud>.milk-level,.phone .dairy-level-entry{left:3cqw;top:1.45cqw;width:34cqw;height:12.43284cqw}
+.farm-level-badge>:is(.level-badge-art,.level-badge-value){border:0;border-radius:0;background:none;box-shadow:none;margin:0;padding:0}
+.phone :is(#openGacha,#openShop)>.action-caption{display:none}
+
+/* Header counters share white lettering with a black outline in every farm. */
+.phone :is(.balance #balance,.balance .coin-balance,.balance #coinBalance,.milk-live-hud>.milk-coins,.milk-live-hud>.milk-stock,.milk-live-hud>.milk-coins>b,.milk-live-hud>.milk-stock>b,.milk-guide-coins>b,.milk-guide-stock>b,.dairy-coins,.dairy-stock,.level-badge-value){font-family:var(--game-font);font-size:3.2cqw;font-weight:900;line-height:1;color:#fff;-webkit-text-fill-color:#fff;-webkit-text-stroke:.5cqw #111;paint-order:stroke fill}
+.farm-level-badge>.level-badge-art{-webkit-text-stroke:0;paint-order:normal}
+
+/* Dairy sale counters use the same font and length fitting as Apple sales. */
+.phone :is(.dairy-sale-count,.dairy-sale-reward,.dairy-sale-reward b,.milk-sale-progress,.milk-sale-reward){font-family:'Futehodo Maru Gothic','Zen Maru Gothic',Xiaolai,sans-serif;font-weight:900;line-height:1;color:#171717;-webkit-text-fill-color:#171717;-webkit-text-stroke:.55cqw #fff;paint-order:stroke fill;white-space:nowrap}
+.phone :is(.dairy-sale-count,.milk-sale-progress){font-size:min(2.8cqw,calc(19.5cqw / var(--sell-label-length,1)))}
+.phone :is(.dairy-sale-reward b,.milk-sale-reward){font-size:min(2.8cqw,calc(13.5cqw / var(--sell-label-length,1)))}
+
+/* Caption coordinates measured against the colored pill in Cow Level 1.svg. */
+.phone .sell-crate{--sale-x:0%;--sale-y:11.56%;--sale-w:96.4%;--sale-h:87.25%}
+.phone .milk-live-sell{--sale-x:.82%;--sale-y:16.95%;--sale-w:94.82%;--sale-h:77.8%}
+.phone .dairy-sell{--sale-x:0%;--sale-y:0%;--sale-w:100%;--sale-h:100%}
+.phone :is(.sale-product-caption,.sale-reward-caption,.milk-sale-title,.milk-reward-title,.dairy-sale-title,.dairy-sale-reward-title){position:absolute;display:flex;align-items:center;justify-content:center;margin:0;padding:0;top:calc(var(--sale-y) + var(--sale-h)*.25);height:calc(var(--sale-h)*.2);font:900 1.99cqw/1 'Futehodo Maru Gothic','Zen Maru Gothic',Xiaolai,sans-serif;color:#171717;-webkit-text-fill-color:#171717;-webkit-text-stroke:.55cqw white;paint-order:stroke fill;white-space:nowrap;visibility:visible;text-align:center}
+.phone :is(.sale-product-caption,.milk-sale-title,.dairy-sale-title){left:calc(var(--sale-x) + var(--sale-w)*.149);width:calc(var(--sale-w)*.31)}
+.phone :is(.sale-reward-caption,.milk-reward-title,.dairy-sale-reward-title){left:calc(var(--sale-x) + var(--sale-w)*.459);width:calc(var(--sale-w)*.21)}
+.phone #sellCrate .sell-crate-progress,.phone :is(.milk-sale-progress,.dairy-sale-count){left:calc(var(--sale-x) + var(--sale-w)*.177);top:calc(var(--sale-y) + var(--sale-h)*.49);width:calc(var(--sale-w)*.22);height:calc(var(--sale-h)*.2);margin:0;display:flex;align-items:center;justify-content:center;font-size:min(2.8cqw,calc(19.5cqw / var(--sell-label-length,1)))}
+.phone #sellCrate .sell-crate-reward{left:calc(var(--sale-x) + var(--sale-w)*.545);top:calc(var(--sale-y) + var(--sale-h)*.49);width:calc(var(--sale-w)*.15);height:calc(var(--sale-h)*.2)}
+.phone .milk-sale-reward,.phone .dairy-sale-reward>b{position:absolute;left:calc(var(--sale-x) + var(--sale-w)*.545);top:calc(var(--sale-y) + var(--sale-h)*.49);width:calc(var(--sale-w)*.15);height:calc(var(--sale-h)*.2);display:flex;align-items:center;justify-content:flex-start;margin:0}
+.phone .dairy-sale-reward{display:contents}
+.phone .dairy-sale-reward>img{position:absolute;left:calc(var(--sale-x) + var(--sale-w)*.5);top:calc(var(--sale-y) + var(--sale-h)*.49);width:calc(var(--sale-w)*.035);height:calc(var(--sale-h)*.2);object-fit:contain}
+.phone .dairy-sale-unit{left:calc(var(--sale-x) + var(--sale-w)*.395);top:calc(var(--sale-y) + var(--sale-h)*.44);width:calc(var(--sale-w)*.04);height:calc(var(--sale-h)*.3)}
+
+html:lang(ja) .phone :is(.milk-sale-title,.milk-reward-title){visibility:visible}
+
+/* Post-mission references: Mission, 1, 5, 2, 3, 4 (402 × 874). */
+.phone[data-mission-step="17"] .grow-guide-shade{z-index:95;background:rgb(70 70 70 / 50%)}
+.phone[data-mission-step="17"] :is(.balance,.mission-entry,.rate,.actions){z-index:94}
+.phone[data-mission-step="17"]>header{z-index:99}
+.phone[data-mission-step="9"] .balance{background:none;box-shadow:none;border:0}
+.phone[data-mission-step="9"] .balance :is(#balance,.apple-mark){filter:brightness(.69) contrast(.725)}
+.phone:is([data-mission-step="12"],[data-mission-step="13"]) :is(header,.balance,.mission-entry,.rate){z-index:98}
+.phone[data-mission-step="9"]:not([data-mission-step=""]) .grow-guide-dialogue{left:44.8%;top:7.8%;width:42.6%}
+.phone[data-mission-step="17"]:not([data-mission-step=""]) .grow-guide-dialogue{left:20%;top:8.3%;width:75%}
+.phone[data-mission-step="10"]:not([data-mission-step=""]) .grow-guide-dialogue{left:21%;top:8%;width:65%}
+.phone[data-mission-step="12"]:not([data-mission-step=""]) .grow-guide-dialogue{left:43.5%;top:10%;width:39%}
+.phone[data-mission-step="13"]:not([data-mission-step=""]) .grow-guide-dialogue{left:40%;top:10%;width:58%}
+.phone .milk-farm-preview:is([data-milk-tutorial="mission9"],[data-milk-tutorial="mission17"],[data-milk-tutorial="mission10"],[data-milk-tutorial="mission12"],[data-milk-tutorial="mission13"]) .milk-tutorial-dialogue{
+ min-height:14.34cqw;padding:1.5cqw 2cqw 1.5cqw 2cqw;font-size:3cqw;
 }
-@media(prefers-reduced-motion:reduce){#gachaDialog .gacha-inner-capsule{animation:none!important}}
+.phone .milk-farm-preview:is([data-milk-tutorial="mission9"],[data-milk-tutorial="mission17"],[data-milk-tutorial="mission10"],[data-milk-tutorial="mission12"],[data-milk-tutorial="mission13"]) .milk-tutorial-dialogue>img{left:-22cqw;top:-6cqw;bottom:auto;width:24.38cqw;height:24.38cqw}
+.phone .milk-farm-preview[data-milk-tutorial="mission9"] .milk-tutorial-dialogue{left:44.8%;top:7.8%;width:42.6%}
+.phone .milk-farm-preview[data-milk-tutorial="mission17"] .milk-tutorial-dialogue{left:20%;top:8.3%;width:75%}
+.phone .milk-farm-preview[data-milk-tutorial="mission10"] .milk-tutorial-dialogue{left:21%;top:8%;width:65%}
+.phone .milk-farm-preview[data-milk-tutorial="mission12"] .milk-tutorial-dialogue{left:43.5%;top:10%;width:39%}
+.phone .milk-farm-preview[data-milk-tutorial="mission13"] .milk-tutorial-dialogue{left:40%;top:10%;width:58%}
+/* The dairy HUD is one SVG: shade its non-target regions without rasterizing it. */
+.milk-farm-preview:is([data-milk-tutorial="mission17"],[data-milk-tutorial="mission10"]) .milk-live-hud .milk-header-art{filter:brightness(.69) contrast(.725)}
+.milk-farm-preview:is([data-milk-tutorial="mission17"],[data-milk-tutorial="mission10"]) .milk-live-hud>:is(.milk-coins,.milk-stock){filter:brightness(.69) contrast(.725)}
+ .milk-farm-preview[data-milk-tutorial="mission9"] .milk-live-hud :is(.milk-header-art,.milk-level,.milk-stock){filter:brightness(.69) contrast(.725)}
+.milk-farm-preview[data-milk-tutorial="mission9"] .milk-live-hud::after{
+ content:'';position:absolute;inset:0;background:url('img/svg/milk-hud-art.svg?v=1.0.351') center/100% 100% no-repeat;
+ clip-path:inset(0 40% 14% 37%);pointer-events:none;
+}
+.milk-farm-preview[data-milk-tutorial="mission9"] .milk-coins{z-index:1}
 
-/* Shared N/R/SR levels for individual garments and complete outfits. */
-.wardrobe-rarity-filters{display:flex;align-items:center;gap:1.5cqw;padding:2cqw 3.8cqw 0;flex-shrink:0;background:#fbf7ed}
-.wardrobe-rarity-filters button{flex:1;min-width:0;padding:1.1cqw .5cqw;min-height:7cqw;border:1px solid #d1c5b5;border-radius:3cqw;background:#fffaf1;color:#65574d;font:inherit;font-size:2.8cqw;white-space:nowrap}
-.wardrobe-rarity-filters button[aria-pressed=true]{background:#382f2a;border-color:#382f2a;color:#fff}
-.rarity-badge{position:absolute;right:1cqw;bottom:1cqw;min-width:5cqw;padding:.4cqw 1.1cqw;border-radius:2cqw;font:bold 2.6cqw/1.2 system-ui,sans-serif;text-align:center;border:1px solid;pointer-events:none}
-.rarity-N{color:#5d665c;background:#edf1e9;border-color:#c2cdbd}.rarity-R{color:#1c638d;background:#dff1ff;border-color:#8fc2e6}.rarity-SR{color:#845200;background:#fff0ab;border-color:#d5ad3b}
-.wardrobe-item.gacha-collected::after{left:1cqw;right:auto}
-.wardrobe-empty{margin:8cqw 0;text-align:center;font-size:3.3cqw;color:#77685d}
-#gachaDialog #gachaNew[data-rarity=N]{color:#edf1e9}
-#gachaDialog #gachaNew[data-rarity=R]{color:#c8eaff}
-#gachaDialog #gachaNew[data-rarity=SR]{color:#fff09a;text-shadow:0 0 2cqw #e0ac43,0 .4cqw #805b45}
 
-/* Locked items stay visible for discovery, but cannot be equipped. */
-.wardrobe-unlock-status{flex-shrink:0;margin:1.7cqw 4cqw 0;color:#7a6e61;font-size:2.7cqw;line-height:1.4}
-.wardrobe-item.wardrobe-locked:disabled{opacity:1;cursor:not-allowed;background:#e5e2dd;border-color:transparent;outline:0}
-.wardrobe-item.wardrobe-locked img{filter:grayscale(1);opacity:.35}
-.wardrobe-item.wardrobe-locked .rarity-badge{color:#96938d;background:#dedbd5;border-color:#c5c1bb}
-.wardrobe-item.wardrobe-locked::before{content:'🔒';position:absolute;top:1.2cqw;left:1.2cqw;font-size:2.8cqw;filter:grayscale(1);opacity:.65;pointer-events:none}
+.phone:is([data-mission-step="9"],[data-mission-step="10"],[data-mission-step="17"]):not([data-mission-step=""]) :is(.mission-entry,.rate){z-index:94}
+.phone:is([data-mission-step="10"],[data-mission-step="17"]):not([data-mission-step=""])>header{z-index:99}
 
-.wardrobe-unlock-row{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:1.5cqw 3.8cqw 0;flex-shrink:0}
-.wardrobe-unlock-row .wardrobe-unlock-status{margin:0;font-size:2.4cqw}
-#wardrobeUnlockedOnly{flex-shrink:0;min-height:6.8cqw;padding:1cqw 2cqw;border:1px solid #c7b9a7;border-radius:3cqw;background:#fffaf1;color:#66594f;font:inherit;font-size:2.5cqw;white-space:nowrap}
-#wardrobeUnlockedOnly[aria-pressed=true]{background:#382f2a;border-color:#382f2a;color:white}
-#wardrobeUnlockedOnly[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+.phone[data-mission-step="9"]:not([data-mission-step=""])>header{z-index:94}
+
+.phone .milk-farm-preview[data-milk-tutorial="mission11"] .milk-tutorial-dialogue{left:22%;top:47.6%;width:68%;min-height:14.34cqw;padding:1.5cqw 2cqw 1.5cqw 5cqw;font-size:3cqw}
+.phone .milk-farm-preview[data-milk-tutorial="mission11"] .milk-tutorial-dialogue>img{left:-17cqw;top:-5cqw;bottom:auto;width:24.38cqw;height:24.38cqw}
+
+/* Mission-5: keep the source SVG plus bright, shade the rest of the badge. */
+.phone[data-mission-step="10"] #factoryEntry .level-badge-art svg>:not(.level-badge-plus):not(defs):not(mask),
+.milk-farm-preview[data-milk-tutorial="mission10"] .milk-level .level-badge-art svg>:not(.level-badge-plus):not(defs):not(mask),
+.phone[data-mission-step="10"] #factoryEntry .level-badge-value,
+.milk-farm-preview[data-milk-tutorial="mission10"] .milk-level .level-badge-value{filter:brightness(.69) contrast(.725)}
+
+/* The upgrade button owns exactly one vector state; the panel has no baked button. */
+#factoryUpgradeDialog #confirmFactoryUpgrade,.milk-upgrade-panel .milk-level-ready{background:none!important}
+
+/* Mission-7 receipt: retain the board long enough to see its claimed state. */
+#missionTask.task-claimed #claimMission{filter:grayscale(1) brightness(.6);background:#737373;color:#eee}
+.phone:not([data-mission-step=""]):is([data-mission-step="8"],[data-mission-step="18"]) .mission-panel,
+.phone .milk-farm-preview:is([data-milk-tutorial="mission8"],[data-milk-tutorial="mission18"]) .milk-mission-board{left:9.2%;right:5.2%;top:29.85%}
+.phone:not([data-mission-step=""]):is([data-mission-step="8"],[data-mission-step="18"]) #missionTask,
+.phone .milk-farm-preview:is([data-milk-tutorial="mission8"],[data-milk-tutorial="mission18"]) .milk-mission-task{top:44.56%;height:18%}
+.phone:not([data-mission-step=""]):is([data-mission-step="8"],[data-mission-step="18"]) #missionProgress::-webkit-progress-value{background:#B9E927}
+.phone:not([data-mission-step=""]):is([data-mission-step="8"],[data-mission-step="18"]) #missionCount{color:#111}
+.phone:not([data-mission-step=""]):is([data-mission-step="8"],[data-mission-step="18"]) .grow-guide-dialogue,
+.phone .milk-farm-preview:is([data-milk-tutorial="mission8"],[data-milk-tutorial="mission18"]) .milk-tutorial-dialogue{left:37.91468%;top:56.20046%;width:59.66493%}
+.phone[data-mission-step="18"] #guideTouchSurface{display:none}
+/* End.svg through End-3.svg: bright factory and source-sized dialogue. */
+.phone:not([data-mission-step=""]):is([data-mission-step="19"],[data-mission-step="20"],[data-mission-step="21"],[data-mission-step="22"]) .grow-guide-dialogue,
+.phone .milk-farm-preview:is([data-milk-tutorial="mission19"],[data-milk-tutorial="mission20"],[data-milk-tutorial="mission21"],[data-milk-tutorial="mission22"]) .milk-tutorial-dialogue{left:23.23791%;top:27.36751%;width:58.11169%;min-height:14.33968cqw}
+.phone[data-mission-step="19"]:not([data-mission-step=""]) .grow-guide-dialogue,
+.phone .milk-farm-preview[data-milk-tutorial="mission19"] .milk-tutorial-dialogue{left:13.784%;top:27.48192%;width:82.73856%}
+.phone:not([data-mission-step=""]):is([data-mission-step="19"],[data-mission-step="20"],[data-mission-step="21"],[data-mission-step="22"]) .grow-guide-dialogue>img,
+.phone .milk-farm-preview:is([data-milk-tutorial="mission19"],[data-milk-tutorial="mission20"],[data-milk-tutorial="mission21"],[data-milk-tutorial="mission22"]) .milk-tutorial-dialogue>img{left:-12cqw;top:-6.1cqw;width:24.38cqw;height:24.38cqw}
+.phone[data-mission-step="19"]:not([data-mission-step=""]) .grow-guide-dialogue>img,
+.phone .milk-farm-preview[data-milk-tutorial="mission19"] .milk-tutorial-dialogue>img{left:-13.7cqw}
+.phone[data-mission-step="22"]:not([data-mission-step=""]) .grow-guide-dialogue::after,
+.phone .milk-farm-preview[data-milk-tutorial="mission22"] .milk-tutorial-dialogue::after{content:'';position:absolute;right:-5cqw;top:-3.7cqw;width:8.71cqw;height:7.96cqw;background:url('img/svg/tutorial-end-emphasis.svg') center/contain no-repeat;pointer-events:none}
+
+.phone .milk-farm-preview:is([data-milk-tutorial="mission8"],[data-milk-tutorial="mission18"]) .milk-mission-task .mission-row-track span{color:#111}
+
+/* A completed mission stays green after claiming its reward. */
+#missionProgress[value="5"]::-webkit-progress-value{background:#B9E927}
+#missionProgress[value="5"]::-moz-progress-bar{background:#B9E927}
+
+/* A shared guide template renders both farms; product SVGs stay in their scenes. */
+[data-common-guide] .grow-guide-dialogue img{object-fit:contain}
+[data-common-guide="mission22"] .grow-guide-dialogue::after{content:'';position:absolute;right:-5cqw;top:-3.7cqw;width:8.71cqw;height:7.96cqw;background:url('img/svg/tutorial-end-emphasis.svg') center/contain no-repeat}
+.milk-farm-preview #milkBuildControls{z-index:10}
+.milk-farm-preview .milk-tutorial-ui>[data-common-guide]{display:block}
+.milk-farm-preview .milk-tutorial-ui>[data-common-guide][hidden]{display:none!important}
+.milk-farm-preview .milk-tutorial-ui>[data-common-guide] .grow-guide-dialogue{visibility:visible}
+
+/* One emphasis vocabulary for every farm. Artwork itself defines the lit silhouette. */
+.phone [data-tutorial-emphasis="lit"]{filter:none;opacity:1!important}
+[data-tutorial-emphasis="dim"]{filter:brightness(.69) contrast(.725)!important;opacity:1!important}
+[data-shared-tutorial="active"] [data-tutorial-role="produce"]{opacity:1!important}
+.milk-farm-preview[data-shared-tutorial="active"] .milk-live-hud{z-index:5;filter:none!important}
+.milk-farm-preview[data-shared-tutorial="active"] [data-tutorial-role]{z-index:5}
+.milk-farm-preview[data-shared-tutorial="active"] .milk-dialogue-touch{z-index:7}
+.milk-farm-preview[data-shared-tutorial="active"] .milk-tutorial-shade{background:rgb(70 70 70 / 50%)}
+.milk-farm-preview[data-shared-tutorial="active"] [data-tutorial-role="firstHire"][data-tutorial-emphasis="lit"]{filter:none!important}
+
+[data-tutorial-emphasis="plus"]{filter:none!important;opacity:1!important}
+[data-tutorial-emphasis="plus"] .level-badge-value,
+[data-tutorial-emphasis="plus"] .level-badge-art svg>:not(.level-badge-plus):not(defs):not(mask){filter:brightness(.69) contrast(.725)!important}
+/* Card emphasis is handled once on the board, never compounded by legacy milk rules. */
+.milk-farm-preview[data-shared-tutorial="active"] .milk-live-hiring :is(.shop-head,.recruit-card){filter:none!important}
+
+[data-common-upgrade-hint]::before{content:'';position:absolute;left:calc(var(--guide-game-width) * -.125)!important;top:calc(var(--guide-game-width) * -.031)!important;width:calc(var(--guide-game-width) * .2438)!important;height:calc(var(--guide-game-width) * .2438)!important;background:url('img/svg/build-guide-fish.svg') center/contain no-repeat}
+.milk-upgrade-panel>[data-common-upgrade-hint][hidden]{display:none!important}
+.milk-product-active .milk-tutorial-ui>[data-common-guide]{display:block!important}
+.milk-product-active .milk-tutorial-ui>[data-common-guide][hidden]{display:none!important}
+
+[data-tutorial-role="hire"][data-tutorial-recruit-focus="first"]::after{content:'';position:absolute;inset:0;background:rgb(70 70 70 / 48%);z-index:1;pointer-events:none}
+[data-tutorial-role="hire"][data-tutorial-recruit-focus="first"] [data-tutorial-role="firstHire"]{position:relative;z-index:2}
+@media(prefers-reduced-motion:no-preference){
+ [data-shared-tutorial="active"] [data-tutorial-role="produce"][data-tutorial-emphasis="lit"]:not(:disabled){animation:grow-guide-glow .9s ease-in-out infinite alternate}
+}
+
+/* Workers enter above the tutorial shade, in the same stacking context as guide UI. */
+.milk-tutorial-ui>.milk-hired-worker{z-index:5;filter:none;opacity:1}
+
+/* First dairy production/sale guide: keep the original animated output line lit. */
+.milk-production-focus>g>:nth-child(-n+2),
+.milk-production-focus [data-milk-step]:not([data-milk-step="7"],[data-milk-step="8"],[data-milk-step="9"]),
+.milk-production-focus rect[y="464"]{filter:brightness(.69) contrast(.725)}
+.phone.milk-preview-active:has(.milk-production-focus-active):not(.wardrobe-open) :is(#residentCharacter,#residentShadow){filter:brightness(.69) contrast(.725)}
+
+/* Recruits share the resident's scale and a foreground lane behind controls. */
+.fish-worker>.worker-sprite,.milk-hired-worker>.worker-sprite{position:absolute;left:13.543478%;width:72.913044%;height:auto;bottom:37.5%;margin-bottom:-9.956522%;transform:none}
+.milk-tutorial-ui>.milk-hired-worker{left:0;aspect-ratio:auto;z-index:5}
+.milk-tutorial-ui>:is(.milk-live-produce,.milk-live-sell){z-index:6}
+
+/* Speech and operating controls remain in front of entering recruits. */
+.dairy-startup-prompt,.dairy-produce,.dairy-sell{z-index:8}
+
+/* Desktop DEMO controls remain reachable on shorter windows. */
+@media(min-width:901px){.debug-events{max-height:calc(100dvh - 8cqw);overflow-y:auto;overscroll-behavior:contain}}
+
+.phone.milk-preview-active.milk-resident-active:not(.wardrobe-open)>#purchaseSpeech{visibility:visible!important;z-index:20;left:9%;top:44%;pointer-events:none!important}
+
+.phone:not(.wardrobe-open)>#purchaseSpeech[data-recruit-intro]:not([hidden]){display:flex!important}
+
+/* Pink ability tags follow the supplied 402 × 159 Hiring Section SVG. */
+.recruit-card .recruit-ability{box-sizing:border-box;top:40.275%;height:11.7%;min-height:0;padding:0 .4cqw;background:#ff88b6;border:.14cqw solid #000;border-radius:4cqw;font-size:1.92cqw;line-height:1.05;white-space:nowrap}
+.recruit-card[data-building="0"] .recruit-ability{left:59.326%;width:67.871%;height:11.4%}
+.recruit-card[data-building="1"] .recruit-ability{left:50.556%;width:80.371%}
+.recruit-card[data-building="2"] .recruit-ability{left:63.759%;width:61.621%}
+.recruit-card[data-building="4"] .recruit-ability{left:52.353%;top:37.575%;width:69.434%;height:15.6%;min-height:0;padding:0 .8cqw;white-space:normal}
+
+/* Function introductions sit behind arrivals; startup guidance stays in front. */
+.phone:not(.wardrobe-open)>#purchaseSpeech[data-recruit-intro]{z-index:5!important}
+
+/* Apple lv3 conveyor is layer 24; keep introductions above it, below arrivals. */
+.phone:not(.milk-preview-active,.wardrobe-open)>#purchaseSpeech[data-recruit-intro]{z-index:26!important}
+
+/* Center introduction copy inside the bubble body, excluding its arrow. */
+.phone #purchaseSpeech[data-recruit-intro]{padding:1.6cqw 2cqw;align-items:center;justify-content:center}
+.phone #purchaseSpeech[data-recruit-intro][data-speech-side="right"]{padding-left:4.55cqw}
+.phone #purchaseSpeech[data-recruit-intro][data-speech-side="left"]{padding-right:4.55cqw}
+.phone #purchaseSpeech[data-recruit-intro] .speech-outline{left:0;right:auto;width:100%;height:100%}
+.phone #purchaseSpeech[data-recruit-intro] .speech-copy{align-items:center;justify-items:stretch}
+.phone #purchaseSpeech[data-recruit-intro] .speech-text{align-self:center;text-align:center}
+
+/* Raise the entire modal container above dairy controls, not only its child. */
+.milk-farm-preview:is([data-milk-panel="mission"],[data-milk-panel="upgrade"]) .milk-tutorial-ui{z-index:110}
+
+/* Dairy owns its mission entry; never show the Apple entry underneath. */
+.phone.milk-preview-active #missionEntry{display:none!important}
+
+[data-shared-tutorial="active"] [data-tutorial-role="worker"][data-tutorial-emphasis="lit"]{filter:none!important;opacity:1!important}
+
+/* Keep the arriving worker behind the production control, including its shadow. */
+.milk-farm-preview[data-shared-tutorial="active"] .milk-tutorial-ui>[data-tutorial-role="produce"],
+.milk-farm-preview .milk-tutorial-ui>:is(.milk-live-produce,.milk-live-sell){z-index:6!important}
+[data-shared-tutorial="active"] :is([data-tutorial-role="coins"],[data-tutorial-role="stock"])[data-tutorial-emphasis="lit"]{filter:none!important;opacity:1!important}
+[data-shared-tutorial="active"][data-shared-focus="mission"] [data-tutorial-role="mission"]{animation:mission-entry-pulse 1s ease-in-out infinite}
+@keyframes mission-entry-pulse{0%,100%{filter:drop-shadow(0 0 0 #fff)}50%{filter:drop-shadow(0 0 1cqw #fff6a0) brightness(1.15)}}
+@media(prefers-reduced-motion:reduce){[data-shared-focus="mission"] [data-tutorial-role="mission"]{animation:none;filter:drop-shadow(0 0 .6cqw #fff6a0)}}
+
+/* Keep the level numeral legible while only the plus artwork is spotlighted. */
+[data-tutorial-emphasis="plus"] .level-badge-value{filter:none!important;opacity:1!important}
+
+/* The frame and close control stay still; only DEMO contents scroll. */
+.mobile-demo-dialog{overflow:hidden}
+#mobileDemoContent{max-height:calc(85dvh - 64px);overflow-y:auto;overscroll-behavior:contain;padding:0 2px 5px}
+.mobile-demo-close{z-index:2}
+
+/* Tutorial counters follow Apple's money → product order in every farm. */
+.phone{--tutorial-money-left:3.71%;--tutorial-stock-left:26.51%;--tutorial-counter-top:2.29%}
+.milk-guide-coins,.milk-guide-stock{top:var(--tutorial-counter-top);height:5.66cqw}
+.milk-guide-coins{left:var(--tutorial-money-left);width:22.39%}
+.milk-guide-stock{left:var(--tutorial-stock-left);width:27.86%}
+
+/* Embedded SVG documents can paint despite inherited visibility:hidden. */
+.phone.milk-preview-active>.stage,.phone.milk-preview-active>#constructionPanel,.phone.milk-preview-active>#growGuide,.phone.milk-preview-active>.actions{display:none!important}
+/* Dim colors without making the artwork see-through. */
+#milkBuildScene .milk-build-guiding [data-milk-step]{opacity:1!important}
+#milkBuildScene .milk-build-guiding [data-milk-step]:not(.milk-lit-part){filter:brightness(.67)}
+#milkBuildScene .milk-build-guiding [data-milk-step].milk-lit-part{filter:none}
+#milkBuildScene .milk-build-guiding [data-milk-background]{opacity:1!important;filter:brightness(.67)}
+/* Advanced dairy controls already provide the wardrobe entry. */
+.milk-product-active .milk-tutorial-ui>.milk-wardrobe-entry{display:none!important}
+
+#milkBuildScene svg [data-common-scene-background]{opacity:1!important}
+
+/* Counters use real frames and isolated icons, not a whole SVG squeezed into a short row. */
+.milk-guide-coins,.milk-guide-stock{height:5.66cqw;background:#ffde90;border:1px solid #000;border-radius:10cqw;box-shadow:0 0 0 .5cqw #fff}
+.milk-guide-coins img,.milk-guide-stock img{inset:auto;left:-3.5cqw;top:50%;transform:translateY(-50%);width:8cqw;height:8cqw;object-fit:contain}
+.milk-guide-stock img{width:10cqw;height:10cqw}
+.phone .milk-guide-coins b,.phone .milk-guide-stock b{left:0;right:0;top:0;width:100%;height:100%;padding:0 2cqw 0 3cqw;display:flex;align-items:center;justify-content:flex-end}
+/* Match Apple's actual frame coordinates, leaving room for the protruding icons. */
+.phone{--tutorial-money-left:7.21%;--tutorial-stock-left:29.99%}
+.milk-guide-coins{width:17.56%}
+.milk-guide-stock{width:22.39%}
+
+/* Shared side controls: use the Apple phone anchors in all dairy levels. */
+#milkBuildScene [data-milk-side-ui]{display:none!important}
+.milk-outdoor-entry,.milk-wardrobe-entry,.dairy-outdoor,.dairy-wardrobe{position:absolute!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;pointer-events:auto;z-index:5}
+.milk-outdoor-entry,.dairy-outdoor{left:81.3433%!important;top:6.6362%!important;width:16.42cqw!important;height:19.5cqw!important}
+.milk-wardrobe-entry,.dairy-wardrobe{left:82.85%!important;top:16.799%!important;width:12.1891cqw!important;height:14.8177cqw!important}
+.milk-outdoor-entry>svg,.milk-wardrobe-entry>svg,.dairy-outdoor>img,.dairy-wardrobe>img{display:block;width:100%;height:100%;object-fit:contain}
+.milk-farm-preview:not(.milk-navigation-unlocked) .milk-outdoor-entry,.milk-product-active .milk-tutorial-ui>.milk-outdoor-entry{display:none!important}
+
+.milk-outdoor-entry>img,.milk-wardrobe-entry>img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Shared emphasis must win over retired farm-specific dim rules. */
+.phone [data-tutorial-emphasis="lit"]{filter:none!important}
+
+/* Before the first sale, a lone product counter occupies Apple's left slot. */
+.milk-guide-coins[hidden]+.milk-guide-stock{left:var(--tutorial-money-left)}
+
+/* Level information is introduced after construction, never during building. */
+.phone.construction-phase #factoryEntry{visibility:hidden;pointer-events:none}
+
+
 
 /* Public factory name, independent of gameplay progression. */
 .player-name-dialog{position:fixed;inset:0;width:min(360px,calc(100vw - 32px));max-height:90dvh;overflow:auto;margin:auto;padding:26px;border:2px solid #3b3936;border-radius:24px;background:#fff9e9;color:#3b3936;box-shadow:0 5px 0 #3b3936;font-family:system-ui,sans-serif}
+
 .player-name-dialog::backdrop{background:#3b344a70}
+
 .player-name-dialog h2{font-size:21px;margin:0 0 12px;line-height:1.5}
+
 .player-name-dialog p{font-size:14px;line-height:1.7;margin:0 0 20px}
+
 .player-name-dialog label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+
 .player-name-dialog input{width:100%;padding:12px;border:2px solid #b6a9a2;border-radius:12px;background:white;color:#3b3936;font:inherit;font-size:17px}
+
 .player-name-dialog #playerNameMessage{margin:8px 0;min-height:20px;color:#ae395f;font-size:13px}
+
 .player-name-actions{display:flex;justify-content:flex-end;gap:10px}
+
 .player-name-actions button{padding:11px 18px;border:1px solid #3b3936;border-radius:14px;background:#f291bb;color:#342b30;font:inherit;font-weight:700;cursor:pointer}
+
 .player-name-actions #cancelPlayerName{background:#fff}
+
 .player-name-settings{position:absolute;top:54%;left:20%;width:60%;padding:9px 4px;border:1px solid #574b44;border-radius:12px;background:#fff9e9;color:#3b3936;font-size:4cqw;cursor:pointer}
