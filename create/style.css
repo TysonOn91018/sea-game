@@ -227,3 +227,11 @@
 .chapter-backdrop .story-art{top:0;object-fit:cover}
 .story-scroll .story-reading-frame{height:min(74.9634vw,1024px)}
 .story-chapter{overflow:hidden}
+
+/* Avoid duplicate blurred SVG surfaces and unnecessary offscreen layers. */
+.chapter-backdrop{filter:none;transform:none;background:linear-gradient(#bcebf6,#8acdf0)}
+.story-chapter:first-child .chapter-backdrop{background:linear-gradient(#fff9da,#ffd3e7)}
+.creation-backdrop{display:none}
+#creation{background:linear-gradient(135deg,#fce7f1,#e3f6fa 55%,#fff1d9)}
+.story-chapter:not(.is-reading) .story-reading-frame{visibility:hidden}
+.story-scroll .scroll-story-line,.story-scroll .third-object,.story-scroll .imagination-layer,.story-scroll .six-card,.story-scroll .seven-factories,.story-scroll .fourth-full-title,.story-scroll .seven-factories .factory{will-change:auto}

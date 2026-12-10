@@ -103,3 +103,6 @@
 @keyframes farm-bubble{0%,25%{opacity:0;transform:translate(0,0) scale(.6)}40%{opacity:.7}85%{opacity:0;transform:translate(12px,-125px) scale(1.35)}100%{opacity:0;transform:translate(12px,-125px) scale(1.35)}}
 .world-factory:not(.is-in-view) .factory-float,.world-factory:not(.is-in-view) .factory-body::after,.sea-paused .factory-float,.sea-paused .factory-body::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.factory-float,.factory-body::after{animation:none!important}.factory-body::after{display:none}}
+
+.world-factory{contain:layout style}
+.world-factory.is-in-view .factory-float{will-change:transform}

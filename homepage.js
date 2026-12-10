@@ -2,7 +2,7 @@
  'use strict';
  window.SeaSkyClock.mount();
  const $=id=>document.getElementById(id), factories=new Map(),queued=new Set(),timers=new Set();
- let stream=null,busy=false,queue=[],connectionGeneration=0;
+ let stream=null,busy=false,queue=[],connectionGeneration=0,batchPlacement=false;
  const designWidth=1440,designHeight=1024;
  let scenePageWidth=designWidth;
  function fitScene(count=factories.size){
@@ -25,7 +25,7 @@
  const positions=[[.15,.24],[.44,.35],[.27,.55],[.59,.59],[.72,.28],[.84,.66],[.90,.48]];
  // Ambient sea motion uses a fixed number of CSS animations, without a render loop.
  const bubbleLayer=$('seaBubbles');
- for(let i=0;i<16;i++){
+ for(let i=0;i<10;i++){
   const bubble=document.createElement('i');
   bubble.className='sea-bubble';
   bubble.style.cssText=`--x:${(i*37+7)%100}%;--size:${8+(i*11)%31}px;--duration:${22+(i*7)%23}s;--delay:-${(i*13)%43}s;--drift:${i%2?1:-1}`;
@@ -40,7 +40,7 @@
  function updateCount(){const count=factories.size;$('factoryCount').textContent=`${count} 座工厂`;$('worldEmpty').hidden=count>0}
  function place(card,index){
   const page=Math.floor(index/positions.length),[x,y]=positions[index%positions.length];
-  fitScene(index+1);
+  if(!batchPlacement)fitScene(index+1);
   card.style.left=`${(x+page)*scenePageWidth}px`;card.style.top=`${y*100}%`;
  }
  function renderFactory(factory,animate=false){
@@ -59,7 +59,7 @@
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  const source=`img/homepage/${factory.type}.svg?v=1.0.353`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.354`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){
    const version=entry.celebration=(entry.celebration||0)+1;
@@ -72,7 +72,7 @@
  }
  function notifyFactory(factory){
   const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
-  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.353';star.alt='';
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.354';star.alt='';
   const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
   notice.append(star,label);stack.append(notice);
   while(stack.children.length>3)stack.firstElementChild.remove();
@@ -81,7 +81,7 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.353`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.354`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   notifyFactory(factory);
@@ -109,7 +109,7 @@
     connectionGeneration++;for(const timer of timers)clearTimeout(timer);timers.clear();
     queue=[];queued.clear();busy=false;factoryVisibility.disconnect();factories.clear();
     $('worldFactories').replaceChildren();fitScene(0);$('factoryNotification').replaceChildren();
-    for(const factory of items)renderFactory(factory);updateCount();
+    batchPlacement=true;for(const factory of items)renderFactory(factory);batchPlacement=false;fitScene();updateCount();
     for(const factory of items){
      const age=Date.now()-factory.updatedAt;
      if(Number.isFinite(factory.updatedAt)&&age>=0&&age<60000){queued.add(factory.id);queue.push(factory);}
