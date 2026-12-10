@@ -97,9 +97,9 @@
 @media(prefers-reduced-motion:reduce){.scroll-hint-hand{animation:none!important}}
 
 /* Artwork and name share one floating wrapper; arrival motion stays on the card. */
-.factory-float{position:absolute;inset:0;transform-origin:50% 35%;animation:farm-idle 5.6s ease-in-out infinite;animation-delay:var(--farm-delay,0s)}
+.factory-float{position:absolute;inset:0;transform-origin:50% 35%;animation:farm-idle 4.6s ease-in-out infinite;animation-delay:var(--farm-delay,0s)}
 .factory-body::after{content:'';position:absolute;left:73%;top:158px;width:9px;height:9px;border:1.5px solid #ffffffb8;border-radius:50%;background:#ffffff18;pointer-events:none;opacity:0;animation:farm-bubble 5.6s ease-in-out infinite;animation-delay:var(--farm-delay,0s)}
-@keyframes farm-idle{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-4px) rotate(.35deg)}}
+@keyframes farm-idle{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
 @keyframes farm-bubble{0%,25%{opacity:0;transform:translate(0,0) scale(.6)}40%{opacity:.7}85%{opacity:0;transform:translate(12px,-125px) scale(1.35)}100%{opacity:0;transform:translate(12px,-125px) scale(1.35)}}
 .world-factory:not(.is-in-view) .factory-float,.world-factory:not(.is-in-view) .factory-body::after,.sea-paused .factory-float,.sea-paused .factory-body::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.factory-float,.factory-body::after{animation:none!important}.factory-body::after{display:none}}
