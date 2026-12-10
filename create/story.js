@@ -44,7 +44,7 @@
   if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
   else frame.querySelector('.start-hit')?.remove();
   const backdrop=document.createElement('div');backdrop.className='chapter-backdrop';backdrop.setAttribute('aria-hidden','true');backdrop.style.setProperty('--page',index);
-  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.235';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
+  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.236';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
   chapter.append(backdrop,frame);story.append(chapter);chapters.push(chapter);
  }
  // Inline the existing artwork so every factory can follow the reading progress.
