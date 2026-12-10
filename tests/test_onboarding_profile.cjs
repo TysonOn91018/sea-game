@@ -11,3 +11,7 @@ for(const token of ['', 'a'.repeat(2501),'not!base64',Buffer.from('{bad json').t
 const memory=new Map();global.localStorage={setItem:(k,v)=>memory.set(k,v),getItem:k=>memory.get(k)||null};
 assert.equal(profile.load(),null);profile.save(good);assert.equal(profile.load().factory,'milk');assert.equal(memory.get('sea-game-world-name'),'小海');
 console.log('PASS: all 10 factories, Unicode QR round trips, null skin, validation, persistent name/profile.');
+assert.deepEqual(profile.bodyControls([1,1,1,1,1]),[100,100,100,100,100]);
+assert.deepEqual(profile.bodyControls([.8,.8,.8,.8,.8]),[55,60,55,55,70]);
+assert.deepEqual(profile.bodyControls([1.2,1.2,1.2,1.2,1.2]),[180,150,200,165,140]);
+assert.deepEqual(profile.bodyControls([0,5,NaN,1,1]),[55,150,100,100,100]);

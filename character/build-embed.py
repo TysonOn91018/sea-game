@@ -14,7 +14,7 @@ fetch_call = "fetch('./svg/参考.svg')\n  .then(response => response.text())"
 assert fetch_call in script, 'reference art is no longer loaded the expected way'
 script = script.replace(fetch_call, 'Promise.resolve(' + json.dumps(reference, ensure_ascii=True) + ')')
 
-script += "\nwindow.restoreCharacterBody=(values=[])=>{['body','width','arms','legs','head'].forEach((key,i)=>{if(Number.isFinite(values[i]))controls[key].value=Math.round(Math.max(.8,Math.min(1.2,values[i]))*100);});update();};\n"
+script += "\nwindow.restoreCharacterBody=(values=[])=>{const mapped=parent.SeaProfile.bodyControls(values);['body','width','arms','legs','head'].forEach((key,i)=>{controls[key].value=mapped[i];});update();};\n"
 
 html = re.sub(r'<link rel="stylesheet"[^>]+>', '', html)
 html = html.replace('</head>', '<base href="__CHARACTER_BASE__"><style>' + css + '</style></head>')
