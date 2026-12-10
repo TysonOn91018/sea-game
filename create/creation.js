@@ -38,13 +38,13 @@
       }
     }else if(stage==='confirm'){
       picture('4.svg');copy(`「${name}」で決定しますか？`,396,420,575,100,'cream');
-      button('戻って変更する',405,548,291,81,()=>go('name'));button('この名前で決定',714,548,263,81,()=>{
+      button('戻って変更する',410.5,520.5,280.9,71.9641,()=>go('name'));button('この名前で決定',708.754,519.906,247.114,71.9641,()=>{
         const destination=nameReturnStage||'greeting';nameReturnStage=null;
         try{const saved=JSON.parse(localStorage.getItem('fishman-profile'));if(saved){saved.name=name;localStorage.setItem('fishman-profile',JSON.stringify(saved));}}catch{}
         go(destination);
       });
     }else if(stage==='greeting'){
-      picture('5.svg');copy(`${name}、よろしくね！`,388,82,570,66,'cream');button('次は見た目を決める',354,48,748,177,()=>go('editor'));
+      picture('5.svg');copy(`${name}、よろしくね！`,388,82,570,66,'cream');button('次は見た目を決める',334,52.5,698,163,()=>go('editor')).classList.add('dialogue-hit');
     }else if(stage==='editor'){
       picture('editor.svg?v=single-slider-1');namedHeader();
       const character=document.createElement('div');character.className='creation-character group-character';character.setAttribute('aria-label','魚人のプレビュー');point(character,515,240,340,530);controls.append(character);
@@ -72,7 +72,7 @@
       button('体型をランダムにする',1209,818,66,74,()=>{sizes=sizes.map(()=>.8+Math.random()*.4);render();});
       const confirm=button('この見た目で決定',460,870,445,110,()=>go('intro'));confirm.disabled=!catalog;
     }else if(stage==='intro'){
-      picture('7.svg');button('工場を選ぶ',180,48,1000,177,()=>go('sector'));button('見た目に戻る',54,890,190,86,()=>go('editor'));
+      picture('7.svg');button('工場を選ぶ',188.5,52.5,989,163,()=>go('sector')).classList.add('dialogue-hit');button('見た目に戻る',54,890,190,86,()=>go('editor'));
     }else if(stage==='sector'){
       picture('8.svg');namedHeader();button('農業を選ぶ',226.5,319.5,385.65,385.65,()=>{sector='agriculture';factory=-1;go('factory');}).classList.add('sector-hit');button('畜産業を選ぶ',753.151,319.5,385.65,385.65,()=>{sector='livestock';factory=-1;go('factory');}).classList.add('sector-hit');button('戻る',54,890,190,86,()=>go('intro'));
     }else if(stage==='factory'){
