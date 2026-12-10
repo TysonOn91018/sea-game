@@ -44,7 +44,7 @@
   if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
   else frame.querySelector('.start-hit')?.remove();
   const backdrop=document.createElement('div');backdrop.className='chapter-backdrop';backdrop.setAttribute('aria-hidden','true');backdrop.style.setProperty('--page',index);
-  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.230';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
+  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.231';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
   chapter.append(backdrop,frame);story.append(chapter);chapters.push(chapter);
  }
  const clamp=value=>Math.max(0,Math.min(1,value));
@@ -59,7 +59,14 @@
     const p=reduced.matches||atEnd?1:clamp((height-line.getBoundingClientRect().top-12)/90);
     line.style.opacity=p;line.style.transform=`translate3d(0,${(1-p)*14}px,0)`;
    }
-   const objects=frame.querySelectorAll('.third-object,.imagination-layer,.six-card,.seven-factories,.fourth-full-title');
+   const objects=frame.querySelectorAll('.third-object,.imagination-layer,.seven-factories,.fourth-full-title');
+   // Give each photograph its own reveal interval, with a pause before the next.
+   frame.querySelectorAll('.six-card').forEach((node,index)=>{
+    const amount=reduced.matches?1:clamp((progress-.18-index*.28)/.2);
+    const p=amount*amount*(3-2*amount);
+    node.style.opacity=p;
+    node.style.transform=`translate3d(0,${(1-p)*40}px,0) scale(${.97+p*.03})`;
+   });
    objects.forEach((node,index)=>{
     const p=reduced.matches?1:clamp((progress-.12-index*.11)/.3);
     node.style.opacity=p;node.style.transform=`translate3d(0,${(1-p)*32}px,0)`;
