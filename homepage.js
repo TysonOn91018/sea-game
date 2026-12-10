@@ -51,14 +51,15 @@
    const body=document.createElement('div');body.className='factory-body';
    const image=document.createElement('img');image.alt='';image.draggable=false;image.loading=animate?'eager':'lazy';image.decoding='async';
    const name=document.createElement('span');name.className='factory-name';
-   body.append(image);card.append(body,name);place(card,factories.size);$('worldFactories').append(card);
+   const floating=document.createElement('div');floating.className='factory-float';
+   body.append(image);floating.append(body,name);card.append(floating);place(card,factories.size);$('worldFactories').append(card);
    card.style.setProperty('--farm-delay',`${-(factories.size%7)*.8}s`);
    factoryVisibility.observe(card);
    entry={card,image,name};factories.set(factory.id,entry);
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  const source=`img/homepage/${factory.type}.svg?v=1.0.236`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.237`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){
    const version=entry.celebration=(entry.celebration||0)+1;
@@ -71,7 +72,7 @@
  }
  function notifyFactory(factory){
   const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
-  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.236';star.alt='';
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.237';star.alt='';
   const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
   notice.append(star,label);stack.append(notice);
   while(stack.children.length>3)stack.firstElementChild.remove();
@@ -80,7 +81,7 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.236`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.237`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   notifyFactory(factory);
