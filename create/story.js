@@ -44,9 +44,20 @@
   if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
   else frame.querySelector('.start-hit')?.remove();
   const backdrop=document.createElement('div');backdrop.className='chapter-backdrop';backdrop.setAttribute('aria-hidden','true');backdrop.style.setProperty('--page',index);
-  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.231';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
+  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.232';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
   chapter.append(backdrop,frame);story.append(chapter);chapters.push(chapter);
  }
+ // Inline the existing artwork so every factory can follow the reading progress.
+ const factoryImage=chapters[6].querySelector('.seven-factories');
+ fetch(factoryImage.src).then(response=>{if(!response.ok)throw new Error('Factory artwork unavailable');return response.text();}).then(source=>{
+  const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;
+  if(svg.localName!=='svg')throw new Error('Invalid factory artwork');
+  svg.querySelectorAll('style').forEach(node=>node.remove());
+  const holder=document.createElement('div');holder.className='seven-factories';holder.setAttribute('aria-hidden','true');
+  const order=[7,8,9,0,1,2,3,6,4,5];
+  order.forEach((id,index)=>{const node=svg.querySelector(`.factory-${id}`);node.dataset.revealOrder=index;node.style.opacity=reduced.matches?1:0;});
+  holder.append(document.importNode(svg,true));factoryImage.replaceWith(holder);schedule();
+ }).catch(()=>{factoryImage.style.opacity=1;});
  const clamp=value=>Math.max(0,Math.min(1,value));
  function update(){
   scheduled=false;
@@ -59,7 +70,12 @@
     const p=reduced.matches||atEnd?1:clamp((height-line.getBoundingClientRect().top-12)/90);
     line.style.opacity=p;line.style.transform=`translate3d(0,${(1-p)*14}px,0)`;
    }
-   const objects=frame.querySelectorAll('.third-object,.imagination-layer,.seven-factories,.fourth-full-title');
+   const objects=frame.querySelectorAll('.third-object,.imagination-layer,.fourth-full-title');
+   frame.querySelectorAll('.factory').forEach(node=>{
+    const amount=reduced.matches?1:clamp((progress-.1-Number(node.dataset.revealOrder)*.075)/.065);
+    const p=amount*amount*(3-2*amount);
+    node.style.opacity=p;node.style.transform=`translateY(${(1-p)*24}px) scale(${.94+p*.06})`;
+   });
    // Give each photograph its own reveal interval, with a pause before the next.
    frame.querySelectorAll('.six-card').forEach((node,index)=>{
     const amount=reduced.matches?1:clamp((progress-.18-index*.28)/.2);
