@@ -22,7 +22,7 @@
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<8;index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.354`;
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.355`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());

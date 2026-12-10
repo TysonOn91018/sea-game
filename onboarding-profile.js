@@ -24,7 +24,7 @@
  }
  // Keep QR slider values stable, with a wider visible range in both renderers.
  function bodyControls(values=[]){
-  const ranges=[[55,180],[60,150],[55,200],[55,165],[70,140]];
+  const ranges=[[55,220],[60,150],[55,200],[55,165],[70,140]];
   return ranges.map(([min,max],i)=>{
    const value=Number.isFinite(values[i])?Math.max(.8,Math.min(1.2,values[i])):1;
    const delta=(value-1)/.2;

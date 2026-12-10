@@ -7,7 +7,7 @@
   document.body.append(section);
   const art=section.querySelector('.creation-art'),backdrop=section.querySelector('.creation-backdrop'),controls=section.querySelector('.creation-controls');
   const renderer=document.createElement('iframe');
-  renderer.src='wardrobe/index.html?v=1.0.354';renderer.className='wardrobe-renderer';renderer.title='服装描画';renderer.setAttribute('aria-hidden','true');renderer.tabIndex=-1;document.body.append(renderer);
+  renderer.src='wardrobe/index.html?v=1.0.355';renderer.className='wardrobe-renderer';renderer.title='服装描画';renderer.setAttribute('aria-hidden','true');renderer.tabIndex=-1;document.body.append(renderer);
   const api=()=>renderer.contentWindow?.ipadWardrobe;
   let catalog=null,category='helmet',refreshEditor=null,previewFrame=0;
   window.addEventListener('message',event=>{if(event.source===renderer.contentWindow&&event.origin===location.origin&&event.data?.type==='ipad-wardrobe-ready'){catalog=api().catalog();if(stage==='editor')render();}});
@@ -49,7 +49,7 @@
     }else if(stage==='editor'){
       picture('editor.svg?v=single-slider-1');namedHeader();
       const character=document.createElement('div');character.className='creation-character group-character';character.setAttribute('aria-label','魚人のプレビュー');point(character,515,240,340,530);controls.append(character);
-      const update=()=>{if(previewFrame)return;previewFrame=requestAnimationFrame(()=>{previewFrame=0;if(character.isConnected&&api()?.ready()){api().body(sizes);character.innerHTML=api().snapshot();}});};
+      const update=()=>{if(previewFrame)return;previewFrame=requestAnimationFrame(()=>{previewFrame=0;if(character.isConnected&&api()?.ready()){api().body(sizes);const delta=(sizes[0]-1)/.2,height=530+delta*(delta<0?80:130);point(character,515,770-height,340,height);character.innerHTML=api().snapshot();}});};
       const categories=[['suit','セット'],['skin','肌'],['helmet','帽子'],['neck','首'],['shirt','トップス'],['outerwear','アウター'],['pants','ボトムス'],['gloves','手袋'],['cape','背中'],['shoes','靴']];
       const tabs=document.createElement('div');tabs.className='group-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','服装カテゴリー');point(tabs,42,202,64,577);controls.append(tabs);
       const heading=copy('',113,149,294,45,'group-heading');
