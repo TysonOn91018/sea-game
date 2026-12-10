@@ -39,15 +39,12 @@
   frame.querySelectorAll('img').forEach(img=>{img.draggable=false;img.loading=index<2?'eager':'lazy';img.decoding='async';});
   if(index===0){
    frame.querySelector('.story-button-hit').onclick=()=>scrollToChapter(1);
-   frame.querySelector('.home-skip-button').onclick=()=>scrollToChapter(7);
    const hint=document.createElement('p');hint.className='story-read-hint';hint.textContent='↓ 下へスクロールして物語を読む';frame.append(hint);
-  }else frame.querySelectorAll('.story-button-hit,.home-skip-button,.home-skip-cover').forEach(node=>node.remove());
-  if(index>0&&index<7)frame.querySelector('.story-skip-hit').onclick=()=>scrollToChapter(7);
-  else frame.querySelector('.story-skip-hit')?.remove();
+  }else frame.querySelectorAll('.story-button-hit').forEach(node=>node.remove());
   if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
   else frame.querySelector('.start-hit')?.remove();
   const backdrop=document.createElement('div');backdrop.className='chapter-backdrop';backdrop.setAttribute('aria-hidden','true');backdrop.style.setProperty('--page',index);
-  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=start-breath-2';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
+  const art=document.createElement('img');art.className='story-art';art.src='assets/story.svg?v=1.0.230';art.alt='';art.loading=index<2?'eager':'lazy';backdrop.append(art);
   chapter.append(backdrop,frame);story.append(chapter);chapters.push(chapter);
  }
  const clamp=value=>Math.max(0,Math.min(1,value));
