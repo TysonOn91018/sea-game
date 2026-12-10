@@ -219,3 +219,5 @@
 
 /* Match the rounded rectangles painted into the dialogue artwork. */
 .creation-hit.dialogue-hit{border-radius:2.82cqw}
+
+.sound-toggle{position:fixed;right:12px;bottom:12px;z-index:1000;border:1px solid #5b9bb2;border-radius:99px;padding:8px 13px;background:#fff9e8ed;color:#244959;font:600 13px sans-serif;cursor:pointer}.sound-toggle:focus-visible{outline:3px solid #19a6f4;outline-offset:2px}
