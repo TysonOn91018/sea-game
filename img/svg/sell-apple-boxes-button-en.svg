@@ -131,12 +131,6 @@
 <path d="M45.9851 54.2722C45.4832 54.6736 44.4012 55.4887 44.0881 55.5368C43.6966 55.5971 42.8234 55.8681 41.92 55.5368C41.1973 55.2719 39.7721 54.5833 39.1497 54.2722" stroke-width="0.18067" stroke-linecap="round" stroke="black" />
 <path d="M19.7578 37.5601L20.8117 47.3766" stroke-width="0.18067" stroke-linecap="round" stroke="black" />
 <path d="M21.4441 38.5538L22.1667 45.6" stroke-width="0.18067" stroke-linecap="round" stroke="black" />
-<path d="M18.1318 37.9516L24.7262 42.5888" stroke-width="0.18067" stroke-linecap="round" stroke="black" />
-<mask id="stroke32_198_4535" maskUnits="userSpaceOnUse" x="72.9443" y="24.1165" width="54" height="13" fill="black">
-<rect fill="white" x="72.9443" y="24.1165" width="54" height="13" />
-<use xlink:href="#stroke31_198_4535" />
-</mask>
-<use xlink:href="#stroke33_198_4535" fill="#FF3131" />
 <mask id="stroke34_198_4535" maskUnits="userSpaceOnUse" x="135.994" y="42.204" width="15" height="12" fill="black">
 <rect fill="white" x="135.994" y="42.204" width="15" height="12" />
 <use xlink:href="#stroke33_198_4535" />
@@ -150,12 +144,6 @@
 <path d="M143.219 44.621C144.025 44.2019 144.954 44.0781 145.853 44.3436C147.824 44.9267 148.901 47.1633 148.258 49.3387C147.615 51.5141 145.495 52.8053 143.524 52.2225C143.42 52.1917 143.318 52.1549 143.219 52.1151C143.12 52.1548 143.019 52.1918 142.915 52.2225C140.944 52.8054 138.824 51.5142 138.181 49.3387C137.538 47.1633 138.614 44.9268 140.585 44.3436C141.484 44.0779 142.413 44.2021 143.219 44.621Z" stroke-width="0.88" stroke="black" mask="url(#stroke36_198_4535)" />
 <path d="M142.211 45.3363C142.522 45.5943 143.317 45.9555 144.006 45.3363" stroke-width="0.275" stroke-linecap="round" stroke="black" />
 <path d="M143.148 45.6575C143.051 44.9986 143.183 43.6489 144.49 43.5206" stroke-width="0.275" stroke-linecap="round" stroke="black" />
-<line x1="161.082" y1="24.804" x2="161.082" y2="56.429" stroke-width="0.275" stroke-linecap="round" stroke="black" />
-<mask id="stroke38_198_4535" maskUnits="userSpaceOnUse" x="172.694" y="24.9665" width="49" height="13" fill="black">
-<rect fill="white" x="172.694" y="24.9665" width="49" height="13" />
-<use xlink:href="#stroke37_198_4535" />
-</mask>
-<ellipse cx="179.977" cy="48.7665" rx="5.28218" ry="5.28218" fill="#EED411" />
 <mask id="stroke39_198_4535" maskUnits="userSpaceOnUse" x="172.259" y="41.4843" width="15" height="15" fill="black">
 <rect fill="white" x="172.259" y="41.4843" width="15" height="15" />
 <path d="M174.694 48.7665C174.694 51.6838 177.059 54.0487 179.977 54.0487C182.894 54.0487 185.259 51.6838 185.259 48.7665C185.259 45.8493 182.894 43.4843 179.977 43.4843C177.059 43.4843 174.694 45.8493 174.694 48.7665Z" />

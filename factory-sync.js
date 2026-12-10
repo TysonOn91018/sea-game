@@ -21,19 +21,20 @@
   finally{sending=false;if(read())retryTimer=setTimeout(flush,5000)}
  }
  function publish(){
-  if(!['ready','operation'].includes(state.phase))return;
+  const progress=window.getFactoryDisplayProgress?.()||{complete:['ready','operation'].includes(state.phase),stage:farmStage()};
+  if(!progress.complete)return;
   let name='小鱼';try{name=localStorage.getItem('sea-game-world-name')?.trim().slice(0,24)||name}catch{}
   if(!state.worldFactoryId){state.worldFactoryId=globalThis.crypto?.randomUUID?.()||`build-${Date.now()}-${Math.random().toString(36).slice(2)}`;if(typeof save==='function')save();}
-  const completionId=state.worldFactoryId+':'+farmStage();
+  const completionId=state.worldFactoryId+':'+progress.stage;
   let receipt=null;try{receipt=JSON.parse(localStorage.getItem(RECEIPT))}catch{}
   if(receipt?.completionId===completionId&&receipt.name===name)return;
-  const old=read();const job={name,stage:Math.max(old?.stage||1,farmStage()),completionId};
+  const old=read();const job={name,stage:Math.max(old?.stage||1,progress.stage),completionId};
   if(write(job))flush();
  }
  window.reportFactoryToDisplay=publish;
  window.factoryWorldSync={getSummary:()=>({configured:!!window.factoryCloud?.configured,pending:read()?1:0,error:lastError})};
  window.addEventListener('factory-player-name-changed',()=>{
-  if(['ready','operation'].includes(state.phase)){publish();return}
+  if(window.getFactoryDisplayProgress?.().complete||['ready','operation'].includes(state.phase)){publish();return}
   let name;try{name=localStorage.getItem('sea-game-world-name')?.trim().slice(0,24)}catch{}
   if(!name)return;
   const old=read();
@@ -42,5 +43,5 @@
  window.addEventListener('online',flush);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
  window.addEventListener('storage',event=>{if(event.key===KEY)flush()});
- if(['ready','operation'].includes(state.phase))publish();else flush();
+ if(window.getFactoryDisplayProgress?.().complete||['ready','operation'].includes(state.phase))publish();else flush();
 })();
