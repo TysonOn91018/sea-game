@@ -81,7 +81,7 @@ window.MilkTutorial=(()=>{
   render();
  }
  function line(){
-  if(milkBuild.skipTutorial)return ''; 
+  if(milkBuild.skipTutorial)return '';
   const s=step();
   if(s.startsWith('opening'))return openingLines[Number(s.slice(-1))];
   if(s==='building')return milkBuild.clicks===10?'完成啦！做得好！':buildGuideLines.find(([threshold])=>milkBuild.clicks>=threshold)[1];
