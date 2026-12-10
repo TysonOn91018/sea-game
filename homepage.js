@@ -33,6 +33,7 @@
  }
  function pauseSea(){document.body.classList.toggle('sea-paused',document.hidden)}
  document.addEventListener('visibilitychange',pauseSea);pauseSea();
+ const factoryVisibility=new IntersectionObserver(entries=>{for(const entry of entries)entry.target.classList.toggle('is-in-view',entry.isIntersecting);},{root:$('worldViewport'),rootMargin:'150px'});
  const products={apple:'苹果工厂',juice:'苹果汁工厂',computer:'电脑工厂'};
  const later=(fn,delay)=>{const timer=setTimeout(()=>{timers.delete(timer);fn()},delay);timers.add(timer);return timer};
  function status(message,state){$('connectionStatus').textContent=message;$('connectionStatus').dataset.state=state}
@@ -51,11 +52,13 @@
    const image=document.createElement('img');image.alt='';image.draggable=false;image.loading=animate?'eager':'lazy';image.decoding='async';
    const name=document.createElement('span');name.className='factory-name';
    body.append(image);card.append(body,name);place(card,factories.size);$('worldFactories').append(card);
+   card.style.setProperty('--farm-delay',`${-(factories.size%7)*.8}s`);
+   factoryVisibility.observe(card);
    entry={card,image,name};factories.set(factory.id,entry);
   }
   entry.factory=factory;entry.name.textContent=`${factory.name}的工厂`;
   entry.card.setAttribute('aria-label',`${factory.name}的${products[factory.type]||'工厂'}，等级 ${factory.stage}`);
-  const source=`img/homepage/${factory.type}.svg?v=1.0.235`;
+  const source=`img/homepage/${factory.type}.svg?v=1.0.236`;
   if(entry.image.getAttribute('src')!==source)entry.image.src=source;
   if(animate){
    const version=entry.celebration=(entry.celebration||0)+1;
@@ -68,7 +71,7 @@
  }
  function notifyFactory(factory){
   const stack=$('factoryNotification'),notice=document.createElement('div');notice.className='world-notification';notice.setAttribute('aria-atomic','true');
-  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.235';star.alt='';
+  const star=document.createElement('img');star.src='img/homepage/notification-star.svg?v=1.0.236';star.alt='';
   const label=document.createElement('span');label.textContent=`${factory.name}的新工厂建成了！`;
   notice.append(star,label);stack.append(notice);
   while(stack.children.length>3)stack.firstElementChild.remove();
@@ -77,7 +80,7 @@
  async function celebrateNext(){
   if(busy||!queue.length||document.hidden)return;
   busy=true;const factory=queue.shift();
-  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.235`;
+  const generation=connectionGeneration,warmImage=new Image();warmImage.src=`img/homepage/${factory.type}.svg?v=1.0.236`;
   await warmImage.decode().catch(()=>{});if(generation!==connectionGeneration)return;
   const entry=renderFactory(factory,true);
   notifyFactory(factory);
@@ -103,7 +106,7 @@
   stream=await window.factoryCloud.subscribe({
    initial(items){
     connectionGeneration++;for(const timer of timers)clearTimeout(timer);timers.clear();
-    queue=[];queued.clear();busy=false;factories.clear();
+    queue=[];queued.clear();busy=false;factoryVisibility.disconnect();factories.clear();
     $('worldFactories').replaceChildren();fitScene(0);$('factoryNotification').replaceChildren();
     for(const factory of items)renderFactory(factory);updateCount();
     for(const factory of items){
@@ -113,7 +116,7 @@
     celebrateNext();
    },
    event:receive,
-   remove(id){const entry=factories.get(id);entry?.card.remove();factories.delete(id);updateCount();fitScene()},
+   remove(id){const entry=factories.get(id);if(entry){factoryVisibility.unobserve(entry.card);entry.card.remove();}factories.delete(id);updateCount();fitScene()},
    status,
    error(error){status('连接失败','error');$('worldEmpty').querySelector('p').textContent=`云端连接失败：${error.message}`}
   });
