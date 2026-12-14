@@ -20,7 +20,7 @@
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<8;index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.358`;
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.359`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());
@@ -30,13 +30,17 @@
    if(narration[index]?.type!==type){copy.remove();continue;}
    for(const area of ['top','bottom']){
     const target=copy.querySelector(`.story-${type}-${area}`);if(!target)continue;
-    target.replaceChildren();
-    for(const text of narration[index][area]||[]){const line=document.createElement('span');line.className='line scroll-story-line';line.textContent=text;target.append(line);}
+    target.replaceChildren();target.classList.add('story-text-group');let letterIndex=0;
+    for(const text of narration[index][area]||[]){
+     const line=document.createElement('span');line.className='line scroll-story-line';const accessible=document.createElement('span');accessible.className='story-a11y-text';accessible.textContent=text;const visual=document.createElement('span');visual.setAttribute('aria-hidden','true');line.append(accessible,visual);
+     for(const char of Array.from(text)){const letter=document.createElement('span');letter.className='story-letter';letter.textContent=char;letter.style.setProperty('--letter-delay',`${letterIndex++*.065}s`);visual.append(letter);}
+     target.append(line);
+    }
    }
   }
   frame.querySelectorAll('img').forEach(img=>{img.draggable=false;img.loading=index<2?'eager':'lazy';img.decoding='async';});
   if(index===0){
-   frame.querySelector('.story-button-hit').onclick=()=>reader.play();
+   frame.querySelector('.story-button-hit').onclick=()=>{frame.querySelector('.story-read-hint')?.remove();reader.play();};
    const skip=document.createElement('button');skip.type='button';skip.className='home-skip-button';skip.setAttribute('aria-label','ストーリーをスキップして魚人をつくる');skip.innerHTML='<span class="home-skip-label">ストーリーを<strong>スキップ</strong>してはじめる</span><span class="home-skip-arrow" aria-hidden="true"></span>';skip.onclick=()=>{reader.stop();window.openCreation();};frame.append(skip);
    const hint=document.createElement('p');hint.className='story-read-hint';hint.textContent='STORYを押すと、ゆっくり自動で読み進めます';frame.append(hint);
   }else frame.querySelectorAll('.story-button-hit').forEach(node=>node.remove());
@@ -66,13 +70,10 @@
   const height=story.clientHeight;
   const atEnd=story.scrollHeight-height-story.scrollTop<3;
   // Read geometry before writing styles, avoiding forced layout per line.
-  const measurements=[...visible].map(chapter=>{const frame=chapter.querySelector('.story-reading-frame');return {frame,rect:frame.getBoundingClientRect(),lines:[...frame.querySelectorAll('.scroll-story-line')].map(line=>({line,top:line.getBoundingClientRect().top}))};});
-  for(const {frame,rect,lines} of measurements){
+  const measurements=[...visible].map(chapter=>{const frame=chapter.querySelector('.story-reading-frame');return {frame,rect:frame.getBoundingClientRect(),groups:[...frame.querySelectorAll('.story-text-group')].map(group=>({group,top:group.getBoundingClientRect().top}))};});
+  for(const {frame,rect,groups} of measurements){
    const progress=clamp((height*.95-rect.top)/(height*.4+rect.height*.55));
-   for(const {line,top} of lines){
-    const p=reduced.matches||atEnd?1:clamp((height-top-12)/90);
-    line.style.opacity=p;line.style.transform=`translate3d(0,${(1-p)*14}px,0)`;
-   }
+   for(const {group,top} of groups)if(reduced.matches||atEnd||top<height*.84)group.classList.add('is-revealing');
    const objects=frame.querySelectorAll('.imagination-layer');
    frame.querySelectorAll('.third-object').forEach((node,index)=>{
     const amount=reduced.matches?1:clamp((progress-.16-index*.21)/.16),p=amount*amount*(3-2*amount);
