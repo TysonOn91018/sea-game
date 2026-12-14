@@ -250,3 +250,23 @@
 .story-scroll .fourth-full-title.is-emphasized{animation:story-title-emphasis 1s cubic-bezier(.22,.75,.3,1) both!important}
 @keyframes story-title-emphasis{0%{transform:scale(.72)}23%{transform:scale(1.12)}44%{transform:scale(.97)}66%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.story-scroll .fourth-full-title.is-emphasized{animation:none!important}}
+
+/* One continuous color field under softly blended chapter illustrations. */
+.story.story-scroll{
+ background:linear-gradient(to bottom,#fff9da 0%,#ffd3e7 8%,#89c9f0 12.5%,#617abd 16%,#422075 24%,#37165d 29%,#625db4 35%,#667cc1 40%,#8acbf0 48%,#98def2 100%);
+ background-size:100% 800dvh;background-repeat:no-repeat;background-attachment:local;
+}
+.story-chapter .chapter-backdrop{display:none}
+.story-reading-frame>.story-art,
+.story-reading-frame>.second-star-layer,
+.story-reading-frame>.third-star-layer,
+.story-reading-frame>.fourth-stars-a,
+.story-reading-frame>.fourth-stars-b{
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
+ mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.story-reading-frame[data-page="0"]>.story-art{
+ -webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent);
+ mask-image:linear-gradient(to bottom,#000 86%,transparent);
+}
