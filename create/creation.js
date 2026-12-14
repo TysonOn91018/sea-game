@@ -73,7 +73,9 @@
       button('体型をランダムにする',1209,818,66,74,()=>{sizes=sizes.map(()=>.8+Math.random()*.4);render();});
       const confirm=button('この見た目で決定',460,870,445,110,()=>go('intro'));confirm.disabled=!catalog;
     }else if(stage==='intro'){
-      picture('7.svg');button('工場を選ぶ',188.5,52.5,989,163,()=>go('sector')).classList.add('dialogue-hit');button('見た目に戻る',54,890,190,86,()=>go('editor'));
+      picture('intro-personal.svg?v=1.0.356');
+      const character=document.createElement('div');character.className='creation-character group-character intro-personal-character';character.setAttribute('aria-label','作った魚人のプレビュー');const height=Math.min(580,530+(sizes[0]-1)/.2*80);point(character,513,780-height,340,height);if(api()?.ready()){api().body(sizes);character.innerHTML=api().snapshot();}controls.append(character);
+      button('工場を選ぶ',188.5,52.5,989,163,()=>go('sector')).classList.add('dialogue-hit');button('見た目に戻る',54,890,190,86,()=>go('editor'));
     }else if(stage==='sector'){
       picture('8.svg');namedHeader();button('農業を選ぶ',226.5,319.5,385.65,385.65,()=>{sector='agriculture';factory=-1;go('factory');}).classList.add('sector-hit');button('畜産業を選ぶ',753.151,319.5,385.65,385.65,()=>{sector='livestock';factory=-1;go('factory');}).classList.add('sector-hit');button('戻る',54,890,190,86,()=>go('intro'));
     }else if(stage==='factory'){

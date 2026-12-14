@@ -22,7 +22,7 @@
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<8;index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.355`;
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.356`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());
@@ -39,6 +39,7 @@
   frame.querySelectorAll('img').forEach(img=>{img.draggable=false;img.loading=index<2?'eager':'lazy';img.decoding='async';});
   if(index===0){
    frame.querySelector('.story-button-hit').onclick=()=>scrollToChapter(1);
+   const skip=document.createElement('button');skip.type='button';skip.className='home-skip-button';skip.setAttribute('aria-label','ストーリーをスキップして魚人をつくる');skip.innerHTML='<span class="home-skip-label">ストーリーを<strong>スキップ</strong>してはじめる</span><span class="home-skip-arrow" aria-hidden="true"></span>';skip.onclick=()=>window.openCreation();frame.append(skip);
    const hint=document.createElement('p');hint.className='story-read-hint';hint.textContent='↓ 下へスクロールして物語を読む';frame.append(hint);
   }else frame.querySelectorAll('.story-button-hit').forEach(node=>node.remove());
   if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
@@ -74,7 +75,16 @@
     const p=reduced.matches||atEnd?1:clamp((height-top-12)/90);
     line.style.opacity=p;line.style.transform=`translate3d(0,${(1-p)*14}px,0)`;
    }
-   const objects=frame.querySelectorAll('.third-object,.imagination-layer,.fourth-full-title');
+   const objects=frame.querySelectorAll('.imagination-layer');
+   frame.querySelectorAll('.third-object').forEach((node,index)=>{
+    const amount=reduced.matches?1:clamp((progress-.16-index*.21)/.16),p=amount*amount*(3-2*amount);
+    node.style.opacity=p;node.style.transform=`translate3d(0,${(1-p)*30}px,0) scale(${.96+p*.04})`;
+   });
+   const title=frame.querySelector('.fourth-full-title');
+   if(title){
+    title.style.opacity=reduced.matches?1:clamp((progress-.38)/.12);
+    if(!reduced.matches&&progress>=.5)title.classList.add('is-emphasized');
+   }
    frame.querySelectorAll('.factory').forEach(node=>{
     const amount=reduced.matches?1:clamp((progress-.1-Number(node.dataset.revealOrder)*.075)/.065);
     const p=amount*amount*(3-2*amount);
@@ -95,10 +105,10 @@
  }
  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries){entry.target.classList.toggle('is-reading',entry.isIntersecting);if(entry.isIntersecting){visible.add(entry.target);if(entry.target===chapters[6])loadFactories();}else visible.delete(entry.target);}
+  for(const entry of entries){entry.target.classList.toggle('is-reading',entry.isIntersecting);if(entry.isIntersecting){visible.add(entry.target);if(entry.target===chapters[6])loadFactories();}else{visible.delete(entry.target);const title=entry.target.querySelector('.fourth-full-title');title?.classList.remove('is-emphasized');}}
   schedule();
  },{root:story,rootMargin:'160px 0px',threshold:0});
  chapters.forEach(chapter=>observer.observe(chapter));
- story.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);
+ story.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',()=>{for(const chapter of chapters){const title=chapter.querySelector('.fourth-full-title');title?.classList.remove('is-emphasized');}schedule();});
  document.querySelector('#coming-soon button').onclick=()=>document.querySelector('#coming-soon').close();
 })();

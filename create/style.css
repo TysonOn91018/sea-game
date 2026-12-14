@@ -235,3 +235,18 @@
 #creation{background:linear-gradient(135deg,#fce7f1,#e3f6fa 55%,#fff1d9)}
 .story-chapter:not(.is-reading) .story-reading-frame{visibility:hidden}
 .story-scroll .scroll-story-line,.story-scroll .third-object,.story-scroll .imagination-layer,.story-scroll .six-card,.story-scroll .seven-factories,.story-scroll .fourth-full-title,.story-scroll .seven-factories .factory{will-change:auto}
+
+/* Fit every story illustration to the same 1366×1024 stage as creation. */
+.story-chapter{min-height:100dvh;display:grid;place-items:center}
+.story-scroll .story-reading-frame{width:min(100vw,calc(100dvh * 1366 / 1024));height:min(100dvh,calc(100vw * 1024 / 1366));aspect-ratio:1366/1024}
+.story-scroll .home-skip-button{font-size:1.58cqw}
+.story-scroll .third-object{transform-origin:50% 60%}
+.story-scroll .fourth-full-title{transform-origin:51% 48%}
+.intro-personal-character{pointer-events:none}
+/* Keep the scroll container's usable width equal to creation on iPad. */
+.story.story-scroll{scrollbar-width:none}
+.story-scroll::-webkit-scrollbar{display:none}
+
+.story-scroll .fourth-full-title.is-emphasized{animation:story-title-emphasis 1s cubic-bezier(.22,.75,.3,1) both!important}
+@keyframes story-title-emphasis{0%{transform:scale(.72)}23%{transform:scale(1.12)}44%{transform:scale(.97)}66%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.story-scroll .fourth-full-title.is-emphasized{animation:none!important}}
