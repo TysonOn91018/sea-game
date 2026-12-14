@@ -3,6 +3,8 @@
  const story=document.querySelector('.story'),template=document.querySelector('#story-frame');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const chapters=[],visible=new Set();let scheduled=false;
+ const playback=document.createElement('button');playback.type='button';playback.className='story-playback-control';document.body.append(playback);
+ const reader=SeaStoryReader.create(story,playback);
  const narration={
   1:{type:'two',top:['むかしむかし…','ではなく、これは100年後のお話。'],bottom:['西暦2127年。','地球は今よりずっと','にぎやかになっていました。']},
   2:{type:'three',top:['空には空飛ぶ乗り物、街には大きなビル、地上には巨大な生き物たち！','そして海の中にも、魚人たちが暮らすにぎやかな世界が広がっていました。'],bottom:['地上は毎日がお祭り騒ぎ！']},
@@ -14,15 +16,11 @@
  };
  const titles=['海発のものがたり','100年後の地球','にぎやかな世界','地上がいっぱいに','海の中で新しい計画を','海発プロジェクト','仲間と工場を増やそう','海の未来をつくろう'];
  const layers=[['.second-star-layer',1],['.third-object,.third-star-layer',2],['.fourth-layer',3],['.imagination-layer',4],['.six-card',5],['.seven-factories',6]];
- function scrollToChapter(index){
-  const chapter=chapters[index];
-  story.scrollTo({top:chapter.offsetTop,behavior:reduced.matches?'instant':'smooth'});
- }
  story.replaceChildren();story.classList.add('story-scroll');story.tabIndex=0;
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<8;index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.357`;
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.358`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());
@@ -38,11 +36,11 @@
   }
   frame.querySelectorAll('img').forEach(img=>{img.draggable=false;img.loading=index<2?'eager':'lazy';img.decoding='async';});
   if(index===0){
-   frame.querySelector('.story-button-hit').onclick=()=>scrollToChapter(1);
-   const skip=document.createElement('button');skip.type='button';skip.className='home-skip-button';skip.setAttribute('aria-label','ストーリーをスキップして魚人をつくる');skip.innerHTML='<span class="home-skip-label">ストーリーを<strong>スキップ</strong>してはじめる</span><span class="home-skip-arrow" aria-hidden="true"></span>';skip.onclick=()=>window.openCreation();frame.append(skip);
-   const hint=document.createElement('p');hint.className='story-read-hint';hint.textContent='↓ 下へスクロールして物語を読む';frame.append(hint);
+   frame.querySelector('.story-button-hit').onclick=()=>reader.play();
+   const skip=document.createElement('button');skip.type='button';skip.className='home-skip-button';skip.setAttribute('aria-label','ストーリーをスキップして魚人をつくる');skip.innerHTML='<span class="home-skip-label">ストーリーを<strong>スキップ</strong>してはじめる</span><span class="home-skip-arrow" aria-hidden="true"></span>';skip.onclick=()=>{reader.stop();window.openCreation();};frame.append(skip);
+   const hint=document.createElement('p');hint.className='story-read-hint';hint.textContent='STORYを押すと、ゆっくり自動で読み進めます';frame.append(hint);
   }else frame.querySelectorAll('.story-button-hit').forEach(node=>node.remove());
-  if(index===7)frame.querySelector('.start-hit').onclick=()=>window.openCreation();
+  if(index===7)frame.querySelector('.start-hit').onclick=()=>{reader.stop();window.openCreation();};
   else frame.querySelector('.start-hit')?.remove();
   const backdrop=document.createElement('div');backdrop.className='chapter-backdrop';backdrop.setAttribute('aria-hidden','true');backdrop.style.setProperty('--page',index);
   chapter.append(backdrop,frame);story.append(chapter);chapters.push(chapter);
@@ -109,6 +107,12 @@
   schedule();
  },{root:story,rootMargin:'160px 0px',threshold:0});
  chapters.forEach(chapter=>observer.observe(chapter));
+ // Leave all wheel/touch/key scrolling native; only suspend automatic movement.
+ for(const event of ['wheel','touchstart','pointerdown'])story.addEventListener(event,()=>reader.pause(),{passive:true});
+ story.addEventListener('keydown',event=>{if(!event.target.closest('button,input,a')&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))reader.pause();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reader.pause();});
+ const playbackVisibility=new MutationObserver(()=>{if(story.hidden)reader.pause();reader.refresh();});playbackVisibility.observe(story,{attributes:true,attributeFilter:['hidden']});
+ window.addEventListener('pagehide',()=>reader.stop());
  story.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',()=>{for(const chapter of chapters){const title=chapter.querySelector('.fourth-full-title');title?.classList.remove('is-emphasized');}schedule();});
  document.querySelector('#coming-soon button').onclick=()=>document.querySelector('#coming-soon').close();
 })();

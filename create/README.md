@@ -9,3 +9,5 @@
 主要文件：`story.js` 组织连续章节与滚动显现；`creation.js` 处理角色创建；`wardrobe/` 包含 group 项目的服装目录与渲染源。二维码在本地生成，资料格式见根目录 `onboarding-profile.js`。
 
 海発プロジェクトの3枚の写真は、スクロール量に合わせて左・中央・右の順で、一枚ずつ浮かび上がります。
+
+STORY starts slow, continuous automatic reading (about 24 seconds per viewport). Pause/resume is available at the lower left. Native wheel, touch, pointer interaction, navigation keys, or hiding the tab pauses playback; resume continues from the current position. The reader stops at the final START scene without entering character creation. Cover SKIP opens creation directly.
