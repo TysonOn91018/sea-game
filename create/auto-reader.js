@@ -14,8 +14,8 @@
    if(story.hidden){pause();return;}
    const dt=last===null?0:Math.max(0,Math.min(.1,(now-last)/1000));last=now;elapsed+=dt;
    const end=Math.max(0,story.scrollHeight-story.clientHeight);
-   // About 24 seconds per viewport; ease into motion without jumping on resume.
-   position=Math.min(end,position+story.clientHeight/24*dt*Math.min(1,elapsed/1.6));
+   // About 23 seconds per viewport; ease into motion without jumping on resume.
+   position=Math.min(end,position+story.clientHeight/23*dt*Math.min(1,elapsed/1.6));
    story.scrollTop=position;
    if(position>=end){finished=true;pause();return;}
    frame=requestFrame(tick);

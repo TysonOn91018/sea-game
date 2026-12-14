@@ -10,4 +10,4 @@
 
 海発プロジェクトの3枚の写真は、スクロール量に合わせて左・中央・右の順で、一枚ずつ浮かび上がります。
 
-STORY starts slow, continuous automatic reading (about 24 seconds per viewport). Pause/resume is available at the lower left. Native wheel, touch, pointer interaction, navigation keys, or hiding the tab pauses playback; resume continues from the current position. The reader stops at the final START scene without entering character creation. Cover SKIP opens creation directly.
+STORY starts slow, continuous automatic reading (about 23 seconds per viewport). Pause/resume is available at the lower left. Native wheel, touch, pointer interaction, navigation keys, or hiding the tab pauses playback; resume continues from the current position. The reader stops at the final START scene without entering character creation. Cover SKIP opens creation directly.

@@ -26,3 +26,7 @@ test('hidden story or explicit stop cancels pending work without jumping forward
  const f=fixture();f.reader.play();f.step(16);f.story.hidden=true;f.step(16);assert(!f.reader.playing);assert(f.control.hidden);assert.equal(f.queue.size,0);
  f.story.hidden=false;f.reader.play();f.reader.stop();assert(f.control.hidden);assert.equal(f.queue.size,0);
 });
+test('one viewport now takes about 23 seconds, with a gentle startup',()=>{
+ const f=fixture();f.reader.play();for(let i=0;i<=1440;i++)f.step(1000/60);
+ assert(f.story.scrollTop>720&&f.story.scrollTop<735);
+});
