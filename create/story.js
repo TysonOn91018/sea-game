@@ -20,7 +20,7 @@
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<8;index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.363`;
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.364`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());
@@ -117,3 +117,6 @@
  story.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',()=>{for(const chapter of chapters){const title=chapter.querySelector('.fourth-full-title');title?.classList.remove('is-emphasized');}schedule();});
  document.querySelector('#coming-soon button').onclick=()=>document.querySelector('#coming-soon').close();
 })();
+
+// Prepare the full story before automatic reading can move into a new chapter.
+window.SeaLoading?.task(()=>window.SeaLoading.preload([...new Set([...document.querySelectorAll('.story img')].map(image=>image.src))]));
