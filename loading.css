@@ -8,3 +8,11 @@
 @keyframes sea-loading-float{0%,100%{transform:translateY(5px) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
 @keyframes sea-loading-bubble{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-7px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.sea-loading,.sea-loading-logo,.sea-loading-bubbles i{animation:none;transition:none}}
+/* Keep partial scenes (including top-layer dialogs) out of sight until ready. */
+html.sea-is-loading body>*:not(.sea-loading){visibility:hidden!important;pointer-events:none!important}
+html.sea-is-loading body>*:not(.sea-loading) *{visibility:hidden!important;pointer-events:none!important}
+.sea-loading[popover]{border:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;padding:24px;text-align:center;box-sizing:border-box}
+.sea-loading::backdrop{background:transparent}
+.sea-loading-retry{padding:12px 24px;border:1px solid #4c9bbb;border-radius:30px;background:white;color:#254e66;font:600 16px system-ui;cursor:pointer}
+.sea-loading.has-error .sea-loading-bubbles{display:none}
+.sea-loading-message{max-width:32em;line-height:1.6;text-align:center}
