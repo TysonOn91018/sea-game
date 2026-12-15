@@ -3,7 +3,7 @@
   if(new URLSearchParams(location.search).has('invalid')){const notice=document.createElement('p');notice.className='profile-error';notice.textContent='リンクを読み込めませんでした。もう一度、魚人を作ってください。';document.body.append(notice);}
   const section=document.createElement('section');
   section.id='creation'; section.hidden=true; section.setAttribute('aria-label','魚人づくり');
-  section.innerHTML='<img class="creation-backdrop" alt="" aria-hidden="true"><div class="creation-frame"><img class="creation-art" alt="" draggable="false"><div class="creation-controls"></div></div>';
+  section.innerHTML='<div class="creation-backdrop" aria-hidden="true"></div><div class="creation-frame"><img class="creation-art" alt="" draggable="false"><div class="creation-controls"></div></div>';
   document.body.append(section);
   const art=section.querySelector('.creation-art'),backdrop=section.querySelector('.creation-backdrop'),controls=section.querySelector('.creation-controls');
   const renderer=document.createElement('iframe');
@@ -22,14 +22,18 @@
   function copy(text,x,y,w,h,cls=''){const e=document.createElement('div');e.className='creation-copy '+cls;e.textContent=text;point(e,x,y,w,h);controls.append(e);return e;}
   function go(next){window.transitionScene(()=>{stage=next;render();});}
   function namedHeader(){button('名前を変更',496,46,374,84,()=>{nameReturnStage=stage;nameBeforeEdit=name;go('name');});copy(name,560,55,236,65,'name-header');}
-  function picture(file){art.src=base+file;}
+  function picture(file){
+    art.src=base+file;
+    const scene=file.split('?')[0].replace(/\.svg$/,'');
+    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.362.2"),url("${base}${scene}-edge-right.png?v=1.0.362.2")`;
+  }
   function render(){
     cancelAnimationFrame(previewFrame);previewFrame=0;
     controls.replaceChildren(); section.dataset.stage=stage;
     if(stage==='name'){
       picture('1.svg');
       const input=document.createElement('input');input.className='creation-name';input.type='text';input.maxLength=20;input.autocomplete='off';input.placeholder='好きな名前を入力してください';input.setAttribute('aria-label','魚人の名前');input.value=name;point(input,382,442,601,68);controls.append(input);
-      input.onfocus=()=>{art.src=base+'2.svg';};input.onblur=()=>{art.src=base+(name.trim()?'3.svg':'1.svg');};input.oninput=()=>{name=input.value;input.setCustomValidity('');};
+      input.onfocus=()=>{picture('2.svg');};input.onblur=()=>{picture(name.trim()?'3.svg':'1.svg');};input.oninput=()=>{name=input.value;input.setCustomValidity('');};
       const submit=()=>{name=input.value.trim();if(!name){input.setCustomValidity('名前を入力してください');input.reportValidity();return;}input.setCustomValidity('');go('confirm');};
       button('この名前にする',480,552,405,100,submit);input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)submit();};
       if(nameReturnStage){

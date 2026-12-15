@@ -231,7 +231,7 @@
 /* Avoid duplicate blurred SVG surfaces and unnecessary offscreen layers. */
 .chapter-backdrop{filter:none;transform:none;background:linear-gradient(#bcebf6,#8acdf0)}
 .story-chapter:first-child .chapter-backdrop{background:linear-gradient(#fff9da,#ffd3e7)}
-.creation-backdrop{display:none}
+.creation-backdrop{display:block}
 #creation{background:linear-gradient(135deg,#fce7f1,#e3f6fa 55%,#fff1d9)}
 .story-chapter:not(.is-reading) .story-reading-frame{visibility:hidden}
 .story-scroll .scroll-story-line,.story-scroll .third-object,.story-scroll .imagination-layer,.story-scroll .six-card,.story-scroll .seven-factories,.story-scroll .fourth-full-title,.story-scroll .seven-factories .factory{will-change:auto}
@@ -291,3 +291,7 @@
  .story-scroll .home-skip-arrow::after{width:8px;height:8px}
 }
 @media (min-width:700px){.story.story-scroll{background-size:100% calc(800vw * 1024 / 1366)}}
+
+/* Extend the exact left/right scene colors without resizing its controls. */
+.creation-backdrop{inset:0;margin:auto;width:100%;height:min(100dvh,calc(100vw * 1024 / 1366));filter:none;transform:none;opacity:1;background-size:50.1% 100%;background-position:left center,right center;background-repeat:no-repeat}
+#creation:not([data-stage="editor"]) .creation-art{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
