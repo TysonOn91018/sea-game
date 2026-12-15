@@ -1,0 +1,10 @@
+.sea-loading{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at 50% 40%,#e8fbff,#c2e8f5 65%,#dcdff4);color:#254e66;opacity:1;visibility:visible;transition:opacity .25s ease,visibility .25s;pointer-events:auto;font:600 15px system-ui,sans-serif;letter-spacing:.15em}
+.sea-loading[hidden]{display:none!important}
+.sea-loading.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.sea-loading-logo{display:block;width:clamp(120px,36vw,210px);height:auto;animation:sea-loading-float 2s ease-in-out infinite;filter:drop-shadow(0 10px 12px #397c9e24)}
+.sea-loading-bubbles{display:flex;gap:9px;height:14px;align-items:center}
+.sea-loading-bubbles i{display:block;width:9px;height:9px;border:1px solid #4c9bbb;border-radius:50%;background:#ffffffb3;animation:sea-loading-bubble 1.2s ease-in-out infinite}
+.sea-loading-bubbles i:nth-child(2){animation-delay:.16s}.sea-loading-bubbles i:nth-child(3){animation-delay:.32s}
+@keyframes sea-loading-float{0%,100%{transform:translateY(5px) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes sea-loading-bubble{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-7px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.sea-loading,.sea-loading-logo,.sea-loading-bubbles i{animation:none;transition:none}}

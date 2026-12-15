@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="874" viewBox="0 0 402 874" fill="none">
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="874" viewBox="0 0 402 874" fill="none">
 <style>[data-milk-step]:not([data-milk-step="0"]),[data-milk-operating-ui]{visibility:hidden}
 .milk-moving-belt{display:none}
 .milk-operating .milk-moving-belt{display:inline}
