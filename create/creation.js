@@ -28,13 +28,13 @@
     art.src=base+file;
     cancelPictureLoading=window.SeaLoading?.track(art)||(()=>{});
     const scene=file.split('?')[0].replace(/\.svg$/,'');
-    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.364.2"),url("${base}${scene}-edge-right.png?v=1.0.364.2")`;
+    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.365.2"),url("${base}${scene}-edge-right.png?v=1.0.365.2")`;
   }
   function render(){
     cancelAnimationFrame(previewFrame);previewFrame=0;
     controls.replaceChildren(); section.dataset.stage=stage;
     if(stage==='name'){
-      window.SeaLoading?.task(()=>window.SeaLoading.preload(['1.svg','2.svg','3.svg'].map(file=>base+file).concat(['1','2','3'].flatMap(file=>['left','right'].map(side=>`${base}${file}-edge-${side}.png?v=1.0.364.2`)))));
+      window.SeaLoading?.task(()=>window.SeaLoading.preload(['1.svg','2.svg','3.svg'].map(file=>base+file).concat(['1','2','3'].flatMap(file=>['left','right'].map(side=>`${base}${file}-edge-${side}.png?v=1.0.365.2`)))));
       picture('1.svg');
       const input=document.createElement('input');input.className='creation-name';input.type='text';input.maxLength=20;input.autocomplete='off';input.placeholder='好きな名前を入力してください';input.setAttribute('aria-label','魚人の名前');input.value=name;point(input,382,442,601,68);controls.append(input);
       input.onfocus=()=>{picture('2.svg');};input.onblur=()=>{picture(name.trim()?'3.svg':'1.svg');};input.oninput=()=>{name=input.value;input.setCustomValidity('');};
