@@ -284,10 +284,10 @@
 .story-a11y-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Tablet landscape: use the available width without separate side panels. */
-@media (min-width:700px) and (pointer:coarse){
+@media (min-width:700px){
  .story-scroll .story-reading-frame{width:100%;height:auto;aspect-ratio:1366/1024}
  .story-chapter{min-height:0}
  .story-scroll .home-skip-button{left:37%;width:29%;height:5%;top:3%;font-size:1.2cqw;padding:0 1.8%}
  .story-scroll .home-skip-arrow::after{width:8px;height:8px}
 }
-@media (min-width:700px) and (pointer:coarse){.story.story-scroll{background-size:100% calc(800vw * 1024 / 1366)}}
+@media (min-width:700px){.story.story-scroll{background-size:100% calc(800vw * 1024 / 1366)}}
