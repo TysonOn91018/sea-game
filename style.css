@@ -2670,3 +2670,10 @@ html:lang(ja) .phone :is(.milk-sale-title,.milk-reward-title){visibility:visible
 .player-name-settings{position:absolute;top:54%;left:20%;width:60%;padding:9px 4px;border:1px solid #574b44;border-radius:12px;background:#fff9e9;color:#3b3936;font-size:4cqw;cursor:pointer}
 
 .game-paused *,.game-paused *::before,.game-paused *::after{animation-play-state:paused!important}
+
+/* A phone uses its full viewport; keep the fixed artboard only on larger screens. */
+@media(max-width:600px) and (orientation:portrait){
+ body{overflow-x:hidden}
+ .phone{width:100vw;max-width:none;height:100dvh;min-height:100dvh;max-height:none;aspect-ratio:auto;margin:0}
+ .settings-dialog{width:100vw;height:100dvh;max-height:none;aspect-ratio:auto}
+}

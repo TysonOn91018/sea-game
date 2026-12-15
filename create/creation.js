@@ -22,10 +22,13 @@
   function copy(text,x,y,w,h,cls=''){const e=document.createElement('div');e.className='creation-copy '+cls;e.textContent=text;point(e,x,y,w,h);controls.append(e);return e;}
   function go(next){window.transitionScene(()=>{stage=next;render();});}
   function namedHeader(){button('名前を変更',496,46,374,84,()=>{nameReturnStage=stage;nameBeforeEdit=name;go('name');});copy(name,560,55,236,65,'name-header');}
+  let cancelPictureLoading=()=>{};
   function picture(file){
+    cancelPictureLoading();
     art.src=base+file;
+    cancelPictureLoading=window.SeaLoading?.track(art)||(()=>{});
     const scene=file.split('?')[0].replace(/\.svg$/,'');
-    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.362.2"),url("${base}${scene}-edge-right.png?v=1.0.362.2")`;
+    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.363.2"),url("${base}${scene}-edge-right.png?v=1.0.363.2")`;
   }
   function render(){
     cancelAnimationFrame(previewFrame);previewFrame=0;
