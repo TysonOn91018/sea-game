@@ -297,9 +297,12 @@
 #creation:not([data-stage="editor"]) .creation-art{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
 
 /* The confirmation controls own their visuals and their complete hit areas. */
-.creation-hit.confirmation-action{display:flex;align-items:center;justify-content:center;padding:0 .6cqw;border:2px solid;border-radius:99px;font-size:2.15cqw;font-weight:900;line-height:1.15;white-space:nowrap;box-shadow:inset 0 0 0 3px #ffffff85,inset 0 -.6cqw .3cqw #0002;transition:filter .15s,box-shadow .15s}
+.creation-hit.confirmation-action{display:flex;align-items:center;justify-content:center;padding:0 .6cqw;border:2px solid;border-radius:99px;font-size:2.15cqw;font-weight:900;line-height:1.5;overflow:visible;appearance:none;-webkit-appearance:none;white-space:nowrap;box-shadow:inset 0 0 0 3px #ffffff85,inset 0 -.6cqw .3cqw #0002;transition:filter .15s,box-shadow .15s}
 .creation-hit.confirmation-back{background:linear-gradient(#b9b9b9,#999);border-color:#888;color:#fff;text-shadow:0 1px 2px #666}
-.creation-hit.confirmation-confirm{background:linear-gradient(#fff4bd,#ffe7a0);border-color:#ef8708;color:#ed8205;-webkit-text-stroke:.4cqw #fff;paint-order:stroke fill}
+.creation-hit.confirmation-confirm{background:linear-gradient(#fff4bd,#ffe7a0);border-color:#ef8708;color:#ed8205;-webkit-text-stroke:.28cqw #fff;paint-order:stroke fill}
 @media(hover:hover){.creation-hit.confirmation-action:hover{filter:brightness(1.07);box-shadow:inset 0 0 0 3px #fff,inset 0 -.6cqw .3cqw #0002}}
 .creation-hit.confirmation-action:active{filter:brightness(.96);box-shadow:inset 0 0 0 3px #ffffff85,inset 0 .3cqw .5cqw #0002}
 @media(prefers-reduced-motion:reduce){.creation-hit.confirmation-action{transition:none}}
+
+/* Give Japanese glyphs and their outline their own unclipped line box. */
+.confirmation-label{display:block;flex:none;line-height:1.5;padding:.15em .08em;overflow:visible}
