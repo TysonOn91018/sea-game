@@ -31,3 +31,9 @@ test('retry can recover a failed task and reveal the completed scene',async()=>{
 test('a superseded timed-out attempt cannot complete its replacement',async()=>{
  const s=setup();await s.advance(1000);let first,second,count=0;s.api.task(()=>new Promise(resolve=>{if(++count===1)first=resolve;else second=resolve;}));await s.flush();await s.advance(31000);s.retry.onclick();await s.flush();first();await s.advance(1000);assert.equal(s.covered(),true);second();await s.flush();await s.advance(500);assert.equal(s.covered(),false);
 });
+test('initial load and repeated rendering do not open a loading screen',async()=>{
+ const s=setup();assert.equal(s.covered(),false);s.api.enter('apple:construction:1');await s.advance(1000);s.api.enter('apple:construction:1');await s.advance(1000);assert.equal(s.covered(),false);
+});
+test('only a different game scene opens the loading screen',async()=>{
+ const s=setup();s.api.enter('apple:construction:1');s.api.enter('apple:operation:1');assert.equal(s.covered(),true);await s.flush();await s.flush();await s.advance(1000);assert.equal(s.covered(),false);
+});

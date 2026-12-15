@@ -4,7 +4,6 @@
   window.transitionScene=change=>{
     animations.forEach(animation=>animation.cancel());animations=[];
     change();
-    window.SeaLoading?.refresh();
     if(reduced.matches)return;
     const frame=document.querySelector('#creation:not([hidden]) .creation-frame, .story:not([hidden]) .story-frame');
     const backdrop=document.querySelector('#creation:not([hidden]) .creation-backdrop, .story:not([hidden]) .story-backdrop');
