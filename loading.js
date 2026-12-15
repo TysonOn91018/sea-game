@@ -5,7 +5,7 @@
  overlay.innerHTML=`<img class="sea-loading-logo" src="${new URL('img/ui/loading-logo.svg',root)}" alt=""><span class="sea-loading-message">Loading...</span><span class="sea-loading-bubbles" aria-hidden="true"><i></i><i></i><i></i></span><button class="sea-loading-retry" type="button" hidden>再試行 / Retry</button>`;
  document.body.append(overlay);
  const message=overlay.querySelector('.sea-loading-message'),retry=overlay.querySelector('button');
- let timer=0,revision=0,checking=false,again=false,visibleAt=performance.now();
+ let timer=0,revision=0,visibleAt=performance.now();
  function show(){
   clearTimeout(timer);revision++;
   overlay.hidden=false;overlay.classList.remove('is-leaving');document.documentElement.classList.add('sea-is-loading');
@@ -81,66 +81,18 @@
   }));
   if(document.fonts)await document.fonts.ready;
  }
- function refresh(){
-  if(checking){again=true;return;}
-  const needed=sources(document.body);
-  if([...needed].every(url=>decoded.has(new URL(url,location.href).href))&&document.fonts?.status!=='loading'){settle();return;}
-  checking=true;
+ // Only explicit game scene changes may open this overlay.
+ let sceneKey=null;
+ function enter(key){
+  const previous=sceneKey;sceneKey=key;
+  if(previous===null||previous===key)return;
   task(async()=>{
-   do{again=false;await ready();await new Promise(requestAnimationFrame);}while(again);
-   checking=false;
+   await new Promise(requestAnimationFrame);
+   await ready();
+   await new Promise(requestAnimationFrame);
+   await ready();
   });
  }
- function track(image){
-  const source=image.src||image.currentSrc;if(!source||decoded.has(new URL(source,location.href).href))return ()=>{};
-  return task(()=>asset(source));
- }
- function waitFor(predicate){if(predicate())return ()=>{};return task(()=>new Promise((resolve,reject)=>{
-  const started=performance.now();
-  const poll=()=>{try{if(predicate())return resolve();if(performance.now()-started>29000)return reject(Error('Scene not ready'));setTimeout(poll,50);}catch(error){reject(error);}};poll();
- }));}
- window.SeaLoading={hold,track,task,ready,refresh,waitFor,preload:urls=>Promise.all(urls.map(asset))};
- window.addEventListener('error',event=>{
-  const target=event.target;
-  if(target?.tagName==='SCRIPT'||target?.tagName==='LINK'&&target.rel==='stylesheet'){
-   const failed=hold();failed.fail(Error('Required script or stylesheet failed'));
-  }
- },true);
- show();
- const boot=hold();
- const finishPage=()=>{refresh();boot();};
- if(document.readyState==='complete')finishPage();else window.addEventListener('load',finishPage,{once:true});
- const watched=new WeakSet();
- const visibilityObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting&&entry.target.src&&!decoded.has(new URL(entry.target.src,location.href).href)))refresh();
- }):null;
- function watchImages(scope){
-  if(!visibilityObserver||!scope.querySelectorAll)return;
-  for(const image of [scope,...scope.querySelectorAll('img')])if(image.tagName==='IMG'&&!overlay.contains(image)&&!watched.has(image)){watched.add(image);visibilityObserver.observe(image);}
- }
- watchImages(document.body);
- const observer=new MutationObserver(records=>{
-  let changed=false;
-  for(const record of records){
-   const node=record.target;if(node===overlay||overlay.contains(node))continue;
-   if(record.type==='attributes'){
-    if(record.oldValue===node.getAttribute(record.attributeName))continue;
-    if(record.attributeName==='class'&&!node.matches('.phone,#creation,dialog'))continue;
-    if(record.attributeName==='src'&&node.tagName==='SCRIPT')continue;
-    if(onScreen(node))changed=true;
-   }else for(const added of record.addedNodes){
-    if(added.nodeType===1)watchImages(added);
-    if(added.nodeType===1&&onScreen(added)&&(added.matches('img,image,iframe')||added.querySelector('img,image,iframe')))changed=true;
-   }
-  }
-  if(changed)refresh();
- });
- observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['src','srcset','href','hidden','open','class']});
- window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
- document.addEventListener('click',event=>{
-  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  const link=event.target.closest?.('a[href]');if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
-  const destination=new URL(link.href,location.href);
-  if(destination.origin===location.origin&&(destination.pathname!==location.pathname||destination.search!==location.search)){show();}
- });
+ overlay.hidden=true;
+ window.SeaLoading={hold,task,ready,enter,isTransitioning:()=>jobs.size>0,preload:urls=>Promise.all(urls.map(asset))};
 })();

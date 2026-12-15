@@ -22,19 +22,15 @@
   function copy(text,x,y,w,h,cls=''){const e=document.createElement('div');e.className='creation-copy '+cls;e.textContent=text;point(e,x,y,w,h);controls.append(e);return e;}
   function go(next){window.transitionScene(()=>{stage=next;render();});}
   function namedHeader(){button('名前を変更',496,46,374,84,()=>{nameReturnStage=stage;nameBeforeEdit=name;go('name');});copy(name,560,55,236,65,'name-header');}
-  let cancelPictureLoading=()=>{};
   function picture(file){
-    cancelPictureLoading();
     art.src=base+file;
-    cancelPictureLoading=window.SeaLoading?.track(art)||(()=>{});
     const scene=file.split('?')[0].replace(/\.svg$/,'');
-    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.365.2"),url("${base}${scene}-edge-right.png?v=1.0.365.2")`;
+    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.366.2"),url("${base}${scene}-edge-right.png?v=1.0.366.2")`;
   }
   function render(){
     cancelAnimationFrame(previewFrame);previewFrame=0;
     controls.replaceChildren(); section.dataset.stage=stage;
     if(stage==='name'){
-      window.SeaLoading?.task(()=>window.SeaLoading.preload(['1.svg','2.svg','3.svg'].map(file=>base+file).concat(['1','2','3'].flatMap(file=>['left','right'].map(side=>`${base}${file}-edge-${side}.png?v=1.0.365.2`)))));
       picture('1.svg');
       const input=document.createElement('input');input.className='creation-name';input.type='text';input.maxLength=20;input.autocomplete='off';input.placeholder='好きな名前を入力してください';input.setAttribute('aria-label','魚人の名前');input.value=name;point(input,382,442,601,68);controls.append(input);
       input.onfocus=()=>{picture('2.svg');};input.onblur=()=>{picture(name.trim()?'3.svg':'1.svg');};input.oninput=()=>{name=input.value;input.setCustomValidity('');};
@@ -80,11 +76,9 @@
       button('体型を元に戻す',1123,818,66,74,()=>{sizes=[1,1,1,1,1];render();});
       button('体型をランダムにする',1209,818,66,74,()=>{sizes=sizes.map(()=>.8+Math.random()*.4);render();});
       const confirm=button('この見た目で決定',460,870,445,110,()=>go('intro'));confirm.disabled=!catalog;
-      window.SeaLoading?.waitFor(()=>Boolean(catalog&&api()?.ready()&&character.querySelector('svg')));
     }else if(stage==='intro'){
       picture('intro-personal.svg?v=1.0.356');
       const character=document.createElement('div');character.className='creation-character group-character intro-personal-character';character.setAttribute('aria-label','作った魚人のプレビュー');const height=Math.min(580,530+(sizes[0]-1)/.2*80);point(character,513,780-height,340,height);if(api()?.ready()){api().body(sizes);character.innerHTML=api().snapshot();}controls.append(character);
-      window.SeaLoading?.waitFor(()=>Boolean(api()?.ready()&&character.querySelector('svg')));
       button('工場を選ぶ',188.5,52.5,989,163,()=>go('sector')).classList.add('dialogue-hit');button('見た目に戻る',54,890,190,86,()=>go('editor'));
     }else if(stage==='sector'){
       picture('8.svg');namedHeader();button('農業を選ぶ',226.5,319.5,385.65,385.65,()=>{sector='agriculture';factory=-1;go('factory');}).classList.add('sector-hit');button('畜産業を選ぶ',753.151,319.5,385.65,385.65,()=>{sector='livestock';factory=-1;go('factory');}).classList.add('sector-hit');button('戻る',54,890,190,86,()=>go('intro'));
