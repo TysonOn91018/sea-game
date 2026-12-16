@@ -2677,3 +2677,9 @@ html:lang(ja) .phone :is(.milk-sale-title,.milk-reward-title){visibility:visible
  .phone{width:100vw;max-width:none;height:100dvh;min-height:100dvh;max-height:none;aspect-ratio:auto;margin:0}
  .settings-dialog{width:100vw;height:100dvh;max-height:none;aspect-ratio:auto}
 }
+
+/* Level 3 needs headroom above the resident, especially with taller bodies.
+   The embedded preview's floor is 62.5% down its iframe. Raising the top by
+   (90%-40%)*.625 preserves that floor exactly; the shadow stays in place. */
+.phone.farm-level-three:not(.milk-preview-active,.wardrobe-open) #residentCharacter{top:7.25%;height:90%}
+.phone.milk-preview-active.milk-resident-active[data-active-farm-level="3"]:not(.wardrobe-open) #residentCharacter{top:11.25%;height:90%}
