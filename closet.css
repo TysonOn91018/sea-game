@@ -314,3 +314,16 @@ body:has(.phone[data-closet-tutorial-step]) #mobileDemoToggle{visibility:hidden;
 /* Capsule focus follows its silhouette rather than a rectangular button box. */
 #gachaDialog.mission-reward .gacha-capsule{border-radius:50%;overflow:visible}
 #gachaDialog.mission-reward .gacha-capsule:focus-visible{outline:none;filter:drop-shadow(0 0 .8cqw #fff4b5)}
+/* Supplied Adjustment.svg cards, with actual interactive native sliders. */
+.body-adjustment-active :is(.wardrobe-rarity-filters,.wardrobe-unlock-row){display:none}
+.body-adjustment-active .wardrobe-scroll{padding:0 2cqw 3cqw;background:#f8f1e6}
+.body-adjustment-active .wardrobe-slots{display:block}
+.wardrobe-body-panel{position:relative;width:100%;aspect-ratio:378/575}
+.wardrobe-body-panel>img{display:block;width:100%;height:100%;pointer-events:none}
+.wardrobe-body-label{position:absolute;left:7.275%;width:85.45%;height:5.391%;display:flex;align-items:center;justify-content:center;color:#392f2a;font:700 3.7cqw/1.2 var(--game-font)}
+.wardrobe-body-range{position:absolute;left:7.275%;width:85.45%;height:5.217%;margin:0;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
+.wardrobe-body-range::-webkit-slider-runnable-track{height:1cqw;background:#99938c;border:1px solid #514d47;border-radius:2cqw}
+.wardrobe-body-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:5.2cqw;height:5.2cqw;border:1px solid #604f56;border-radius:50%;background:#ffa1c7;margin-top:-2.1cqw}
+.wardrobe-body-range::-moz-range-track{height:1cqw;background:#99938c;border:1px solid #514d47;border-radius:2cqw}
+.wardrobe-body-range::-moz-range-thumb{width:5.2cqw;height:5.2cqw;border:1px solid #604f56;border-radius:50%;background:#ffa1c7}
+.wardrobe-body-range:focus-visible{outline:2px solid #19a6f4;outline-offset:3px;border-radius:2cqw}
