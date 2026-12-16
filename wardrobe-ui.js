@@ -1,5 +1,5 @@
 // Live wardrobe controls over the room and category artwork supplied in Closet.svg.
-const wardrobeCategoryOrder=['suit','skin','helmet','neck','shirt','outerwear','pants','gloves','cape','shoes'];
+const wardrobeCategoryOrder=['body','suit','skin','helmet','neck','shirt','outerwear','pants','gloves','cape','shoes'];
 // Unread discoveries belong to the shared wardrobe, not an individual farm.
 const WARDROBE_ALERT_KEY='sea-game-wardrobe-unseen-categories-v1';
 const wardrobeNewCategories=new Set();
@@ -45,25 +45,32 @@ function renderWardrobeCategoryTabs(category){
   const selected=button.dataset.category===category;
   button.setAttribute('aria-pressed',String(selected));
   const hasNew=wardrobeNewCategories.has(button.dataset.category);
-  button.querySelector('.closet-category-alert').hidden=!hasNew;
+  const alert=button.querySelector('.closet-category-alert');if(alert)alert.hidden=!hasNew;
   const group=WARDROBE_CATEGORIES.find(item=>item.id===button.dataset.category);
   const notice={ja:'新しいアイテムあり',en:'New items',zh:'有新衣服'}[GameI18n.language];
-  button.setAttribute('aria-label',t(group.name)+(hasNew?'、'+notice:''));
+  button.setAttribute('aria-label',(group?t(group.name):({ja:'体型調整',en:'Body adjustment',zh:'身體調整'})[GameI18n.language])+(hasNew?'、'+notice:''));
  });
- $('wardrobeUndo').disabled=wardrobeHistory.length===0;
+ $('wardrobeUndo').disabled=category==='body'?wardrobeBodyHistory.length===0:wardrobeHistory.length===0;
+ const bodyActions=({ja:['体型をランダムにする','入室時の体型に戻す','体型を元に戻す'],en:['Randomize body','Restore starting body','Undo body adjustment'],zh:['隨機體型','還原進入時的體型','撤銷體型調整']})[GameI18n.language];
+ ['wardrobeShuffle','clearWardrobe','wardrobeUndo'].forEach((id,index)=>{
+  const button=$(id);if(!button)return;
+  button.dataset.clothingLabel ||= button.getAttribute('aria-label')||'';
+  button.setAttribute('aria-label',category==='body'?bodyActions[index]:button.dataset.clothingLabel);button.title=button.getAttribute('aria-label');
+ });
+
  const unlockedFilter=$('wardrobeUnlockedOnly');if(unlockedFilter)unlockedFilter.setAttribute('aria-pressed',String(wardrobeUnlockedOnly));
  const status=$('wardrobeUnlockStatus');if(status)setText(status,`${t('已解锁')} ${unlockedWardrobeCount()}/${wardrobeCatalogByKey.size} · ${t('扭蛋解锁新服装')}`);
  document.querySelectorAll('[data-rarity-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.rarityFilter===wardrobeRarity)));
 }
 function chooseWardrobeCategory(category,{rarity='N'}={}){
  wardrobeRarity=['N','R','SR','SSR'].includes(rarity)?rarity:'N';
- wardrobeMode=category==='suit'?'suit':'single';
- if(category!=='suit')wardrobeCategory=category;
+ wardrobeMode=category==='body'?'body':category==='suit'?'suit':'single';
+ if(category!=='suit'&&category!=='body')wardrobeCategory=category;
  $('wardrobeScroll').scrollTop=0;renderWardrobe();
 }
 const wardrobeNav=document.createElement('nav');wardrobeNav.id='wardrobeCategoryTabs';wardrobeNav.className='closet-category-tabs';wardrobeNav.setAttribute('aria-label',t('服装类型'));
 for(const id of wardrobeCategoryOrder){
- const group=WARDROBE_CATEGORIES.find(group=>group.id===id);if(!group)continue;
+ const group=WARDROBE_CATEGORIES.find(group=>group.id===id)||(id==='body'?{name:({ja:'体型調整',en:'Body adjustment',zh:'身體調整'})[GameI18n.language]}:null);if(!group)continue;
  const button=document.createElement('button');button.type='button';button.dataset.category=id;button.setAttribute('aria-label',t(group.name));button.title=t(group.name);button.setAttribute('aria-pressed','false');
  const img=document.createElement('img');img.alt='';img.src=`img/closet/tab-${id}.svg?v=1.0.351`;img.draggable=false;
  const alert=document.createElement('span');alert.className='closet-category-alert';alert.hidden=true;alert.setAttribute('aria-hidden','true');
@@ -96,6 +103,7 @@ const clear=$('clearWardrobe');clear.textContent='';clear.setAttribute('aria-lab
 const undo=quickButton('wardrobeUndo','撤销换装','M12 8 4 15l8 7M5 15h14c7 0 9 5 9 9');
 $('wardrobeView').append(quick);
 shuffle.onclick=()=>{
+ if(wardrobeMode==='body'){wardrobeBodyAction('shuffle');return;}
  const fish=document.querySelector('.fish-character')?.contentWindow;if(!fish?.characterWardrobeReady?.())return;
  const suits=WARDROBE_CATEGORIES.find(group=>group.id==='suit').items.filter(item=>item.pieces&&isWardrobeItemUnlocked('suit',item.id));
  rememberWardrobeOutfit();
@@ -115,6 +123,7 @@ shuffle.onclick=()=>{
  save();renderWardrobe();
 };
 undo.onclick=()=>{
+ if(wardrobeMode==='body'){wardrobeBodyAction('undo');return;}
  const fish=document.querySelector('.fish-character')?.contentWindow;if(!fish?.characterWardrobeReady?.()||!wardrobeHistory.length)return;
  state.outfit=fish.restoreCharacterOutfit(sanitizeWardrobeOutfit(wardrobeHistory.pop()));wardrobeSelected=null;save();renderWardrobe();
 };
