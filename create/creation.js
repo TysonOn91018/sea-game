@@ -26,7 +26,7 @@
     art.src=base+file;
     const stem=file.split('?')[0].replace(/\.svg$/,'');
     const scene=({'confirm-personal':'4','last-personal':'last'})[stem]||stem;
-    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.371.2"),url("${base}${scene}-edge-right.png?v=1.0.371.2")`;
+    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.372.2"),url("${base}${scene}-edge-right.png?v=1.0.372.2")`;
   }
   function render(){
     cancelAnimationFrame(previewFrame);previewFrame=0;
@@ -43,7 +43,7 @@
         button('ストーリーに戻る',24,930,180,65,()=>window.transitionScene(()=>{section.hidden=true;document.querySelector('.story').hidden=false;})).textContent='戻る';
       }
     }else if(stage==='confirm'){
-      picture('confirm-personal.svg?v=1.0.371');copy(`「${name}」で決定しますか？`,396,420,575,100,'cream');
+      picture('confirm-personal.svg?v=1.0.372');copy(`「${name}」で決定しますか？`,396,420,575,100,'cream');
       const back=button('戻って変更する',405,520,260,74,()=>go('name'));back.innerHTML='<span class="confirmation-label">戻って変更する</span>';back.classList.add('confirmation-action','confirmation-back');
       const confirm=button('この名前で決定',705,520,260,74,()=>{
         const destination=nameReturnStage||'greeting';nameReturnStage=null;
@@ -104,7 +104,7 @@
       }
       button('業種の選択に戻る',54,890,190,86,()=>go('sector'));
     }else if(stage==='done'){
-      picture('last-personal.svg?v=1.0.371');
+      picture('last-personal.svg?v=1.0.372');
       const character=document.createElement('div');character.className='creation-character group-character completion-character';character.setAttribute('aria-label','完成した魚人のプレビュー');
       const height=400+(sizes[0]-1)/.2*60;point(character,30,940-height,310,height);
       if(api()?.ready()){api().body(sizes);character.innerHTML=api().snapshot();}controls.append(character);
