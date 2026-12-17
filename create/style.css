@@ -315,3 +315,6 @@
 .creation-hit.confirmation-action>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 @media(hover:hover){.creation-hit.confirmation-action:hover{filter:brightness(1.06);box-shadow:none}}
 .creation-hit.confirmation-action:active{filter:brightness(.96);box-shadow:none}
+
+/* Match the SVG sidebar silhouette and hide the original static tab artwork. */
+.group-tabs{background:transparent;border-radius:1.52cqw 0 0 1.52cqw;clip-path:inset(0 round 1.52cqw 0 0 1.52cqw)}
