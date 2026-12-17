@@ -1,4 +1,4 @@
-// Outing map owns personal factories; public display synchronization stays separate.
+// Default outing view reads the shared public map; My factories shows private progress.
 (()=>{
  const M=FactoryOutingModel,initial=M.OPEN.includes(SeaOnboarding?.profile?.factory)?SeaOnboarding.profile.factory:'apple';
  const loaded=window.savedFactoryBook;
@@ -60,8 +60,9 @@
  }
  function switchToPurchased(id){busy=false;switchTo(id)}
  const dialog=document.createElement('dialog');dialog.className='outing-dialog';dialog.id='outingDialog';dialog.setAttribute('data-translated','');
- dialog.innerHTML='<div class="outing-screen"><header class="outing-hud"><img class="outing-hud-art" src="img/outing/hud.svg" alt=""><img class="outing-coin-art" src="img/svg/level-one-coin.svg" alt=""><span class="outing-level"></span><span class="outing-coins"></span><span class="outing-stock"></span><button class="outing-settings" aria-label="Settings">⚙</button></header><button class="outing-return"></button><nav class="outing-nav"><button class="outing-add"><img src="img/outing/add.svg" alt=""><span></span></button><button class="outing-mine"><img src="img/outing/mine.svg" alt=""><span></span></button></nav><div class="outing-map" tabindex="0"></div><p class="outing-hint"></p><section class="outing-picker" hidden><h2></h2><div class="outing-sector-options"></div><div class="outing-factory-options"></div><p class="outing-price"></p><p class="outing-status" role="status"></p><button class="outing-buy"></button><button class="outing-picker-back"></button></section></div>';
- document.body.append(dialog);const q=s=>dialog.querySelector(s),map=q('.outing-map'),picker=q('.outing-picker'),status=q('.outing-status');let selection=null,pickerPage='sector';
+ dialog.innerHTML='<div class="outing-screen"><header class="outing-hud"><img class="outing-hud-art" src="img/outing/hud.svg" alt=""><img class="outing-coin-art" src="img/svg/level-one-coin.svg" alt=""><span class="outing-level"></span><span class="outing-coins"></span><span class="outing-stock"></span><button class="outing-settings" aria-label="Settings">⚙</button></header><button class="outing-return"></button><nav class="outing-nav"><button class="outing-add"><img src="img/outing/add.svg" alt=""><span></span></button><button class="outing-mine"><img src="img/outing/mine.svg" alt=""><span></span></button></nav><div class="outing-map" tabindex="0"></div><p class="outing-hint"></p><div class="outing-map-status" role="status"></div><button class="outing-retry" hidden></button><section class="outing-picker" hidden><h2></h2><div class="outing-sector-options"></div><div class="outing-factory-options"></div><p class="outing-price"></p><p class="outing-status" role="status"></p><button class="outing-buy"></button><button class="outing-picker-back"></button></section></div>';
+ document.body.append(dialog);const q=s=>dialog.querySelector(s),map=q('.outing-map'),picker=q('.outing-picker'),status=q('.outing-status');let selection=null,pickerPage='sector',mapMode='all';
+ const publicFeed=OutingPublic.create(handlers=>{if(!window.factoryCloud?.configured)throw Error('Cloud unavailable');return factoryCloud.subscribe(handlers)},()=>{if(dialog.open&&mapMode==='all')paint()});
  const button=(label,action,cls)=>{const b=document.createElement('button');b.type='button';b.className=cls||'';b.textContent=label;b.onclick=action;return b};
  function product(id,level=1){return id}
  function globe(id,level=1){const e=document.createElement('span');e.className='outing-globe '+id+(level>1&&M.OPEN.includes(id)?' '+(id==='apple'?(level===2?'juice':'computer'):(level===2?'butter':'cheese')):'');const img=document.createElement('img');img.src='img/outing/map-'+(level>1?(id==='apple'?(level===2?'juice':'computer'):(level===2?'butter':'cheese')):id)+'.svg';img.alt='';img.draggable=false;e.append(img);return e}
@@ -71,13 +72,26 @@
   q('.outing-level').textContent='Lv.'+activeLevel;q('.outing-coins').textContent=number(state.coins);q('.outing-coins').setAttribute('aria-label',t('wallet'));
   const d=MilkTutorial.getProgress(),l=milkBuild.previewLevel||1;q('.outing-stock').textContent=number(Math.floor(previewFarm==='apple'?state.apples:l===1?d.stock:d[l===2?'butter':'cheese']?.stock||0));
   q('.outing-return').textContent='↩ '+t('back');q('.outing-add span').textContent=t('add');q('.outing-mine span').textContent=t('mine');q('.outing-hint').textContent='↔ '+t('hint');
-  map.replaceChildren();const player=localStorage.getItem('sea-game-world-name')||SeaOnboarding?.profile?.name||'魚人';
-  book.owned.forEach((id,i)=>{
-   const level=id==='apple'?farmStage():milkBuild.previewLevel||1,b=button('',()=>switchTo(id),'outing-owned-factory');b.setAttribute('aria-label',name(id)+' · '+t('enter'));b.setAttribute('aria-current',String(id===previewFarm));
-   const tag=document.createElement('span');tag.className='outing-name';tag.textContent=player+(language()==='ja'?'の工場':' · '+name(id));const title=document.createElement('span');title.className='outing-factory-name';title.textContent=name(id)+' · Lv.'+level;b.append(tag,globe(id,level),title);
-   const fish=avatar();if(fish){const host=document.createElement('span');host.className='outing-avatar';host.append(fish);b.append(host)}
-   const positions=[[130,200],[-3,281],[274,281],[40,482],[221,562]],position=positions[i%5];b.style.setProperty('--factory-x',position[0]);b.style.setProperty('--factory-y',position[1]);map.append(b);
+  const previousScroll=map.scrollLeft,canvas=document.createElement('div');canvas.className='outing-map-canvas';map.replaceChildren(canvas);
+  q('.outing-screen').dataset.mapMode=mapMode;q('.outing-mine').setAttribute('aria-pressed',String(mapMode==='mine'));
+  const player=localStorage.getItem('sea-game-world-name')||SeaOnboarding?.profile?.name||'魚人',feed=publicFeed.snapshot();
+  const entries=mapMode==='mine'?book.owned.map(id=>({id,level:id==='apple'?farmStage():milkBuild.previewLevel||1,player})):feed.factories.map(f=>({id:f.id,level:f.stage,player:f.name,type:f.type||['apple','juice','computer'][f.stage-1],public:true}));
+  const pages=Math.max(1,Math.ceil(entries.length/5));canvas.style.width=pages*100+'%';
+  entries.forEach((entry,i)=>{
+   const {id,level}=entry,b=entry.public?document.createElement('article'):button('',()=>switchTo(id),'outing-owned-factory');b.className='outing-owned-factory';
+   b.setAttribute('aria-label',entry.public?entry.player+' · Lv.'+level:name(id)+' · '+t('enter'));if(!entry.public)b.setAttribute('aria-current',String(id===previewFarm));
+   const tag=document.createElement('span');tag.className='outing-name';tag.textContent=entry.player+(language()==='ja'?'の工場':' · '+(entry.public?'Lv.'+level:name(id)));
+   let art;if(entry.public){art=document.createElement('span');art.className='outing-globe';const image=document.createElement('img');image.alt='';image.draggable=false;const type=['apple','juice','computer','milk','butter','cheese'].includes(entry.type)?entry.type:'apple';image.src='img/homepage/'+type+'.svg';art.append(image)}else art=globe(id,level);
+   b.append(tag,art);
+   if(!entry.public){const fish=avatar();if(fish){const host=document.createElement('span');host.className='outing-avatar';host.append(fish);b.append(host)}}
+   const positions=[[130,200],[-3,281],[274,281],[40,482],[221,562]],position=positions[i%5],page=Math.floor(i/5);
+   b.style.left=(position[0]+page*402)/(pages*402)*100+'%';b.style.top=position[1]/874*100+'%';b.style.width=143.4/(pages*402)*100+'%';canvas.append(b);
   });
+  map.scrollLeft=previousScroll;
+  const copy={ja:{loading:'工場を読み込み中…',error:'工場を読み込めませんでした',empty:'公開された工場はまだありません',retry:'再試行'},zh:{loading:'正在讀取工廠…',error:'未能讀取公開工廠',empty:'暫時未有公開工廠',retry:'重試'},en:{loading:'Loading factories…',error:'Could not load factories',empty:'No public factories yet',retry:'Retry'}}[language()];
+  q('.outing-map-status').textContent=mapMode==='all'?(feed.status==='error'?copy.error:feed.status==='loading'?copy.loading:entries.length?'':copy.empty):'';
+  q('.outing-retry').textContent=copy.retry;q('.outing-retry').hidden=mapMode!=='all'||feed.status!=='error';
+
  }
  function showPicker(page='sector'){
   picker.dataset.page=page;pickerPage=page;selection=null;picker.hidden=false;map.inert=true;q('.outing-nav').inert=true;q('.outing-return').disabled=true;status.textContent='';const sectors=q('.outing-sector-options'),choices=q('.outing-factory-options');sectors.replaceChildren();choices.replaceChildren();q('.outing-buy').hidden=true;q('.outing-price').textContent='';q('.outing-picker-back').textContent=t('back');if(language()==='ja'){const backArt=document.createElement('img');backArt.src='img/outing/back.svg';backArt.alt=t('back');q('.outing-picker-back').replaceChildren(backArt)}q('.outing-add').setAttribute('aria-expanded','true');
@@ -90,10 +104,10 @@
   }
  }
  function dismissPicker(){picker.hidden=true;map.inert=false;q('.outing-nav').inert=false;q('.outing-return').disabled=false;q('.outing-add').setAttribute('aria-expanded','false')}
- function close(){dialog.close();dismissPicker()}
- function open(){if(wardrobeOpen)showWardrobe(false);checkpoint();paint();dismissPicker();dialog.setAttribute('aria-label',t('outing'));dialog.showModal();q('.outing-return').focus()}
- q('.outing-return').onclick=close;q('.outing-settings').onclick=()=>document.querySelector('.settings').click();q('.outing-add').onclick=()=>showPicker();q('.outing-mine').onclick=()=>{dismissPicker();paint();map.scrollTo({left:0,behavior:'smooth'})};q('.outing-picker-back').onclick=()=>pickerPage==='sector'?dismissPicker():showPicker();q('.outing-buy').onclick=()=>{if(selection)buy(selection)};
- dialog.addEventListener('cancel',dismissPicker);
+ function close(){publicFeed.stop();dialog.close();dismissPicker()}
+ function open(){if(wardrobeOpen)showWardrobe(false);checkpoint();mapMode='all';paint();dismissPicker();dialog.setAttribute('aria-label',t('outing'));dialog.showModal();q('.outing-return').focus();publicFeed.start()}
+ q('.outing-return').onclick=close;q('.outing-settings').onclick=()=>document.querySelector('.settings').click();q('.outing-add').onclick=()=>showPicker();q('.outing-mine').onclick=()=>{dismissPicker();mapMode=mapMode==='all'?'mine':'all';if(mapMode==='mine')publicFeed.stop();paint();map.scrollTo({left:0,behavior:'smooth'});if(mapMode==='all')publicFeed.start()};q('.outing-retry').onclick=()=>publicFeed.start();q('.outing-picker-back').onclick=()=>pickerPage==='sector'?dismissPicker():showPicker();q('.outing-buy').onclick=()=>{if(selection)buy(selection)};
+ dialog.addEventListener('cancel',()=>{publicFeed.stop();dismissPicker()});
  const launch=document.createElement('button');launch.className='outing-construction-entry';launch.type='button';launch.innerHTML='<img src="img/svg/dairy-submarine.svg" alt="">';launch.onclick=open;document.querySelector('.phone').append(launch);
  function syncEntry(){launch.setAttribute('aria-label',t('outing'));const native=previewFarm==='apple'?$('openShop'):document.querySelector((milkBuild.previewLevel||1)>1?'.dairy-outdoor':'.milk-outdoor-entry');launch.hidden=wardrobeOpen||!!native?.getClientRects().length;for(const e of document.querySelectorAll('#openShop,#wardrobeOutdoor'))e.setAttribute('aria-label',t('outing'))}
  syncEntry();setInterval(syncEntry,1000);
@@ -105,5 +119,5 @@
  setInterval(()=>{checkpoint();if(dialog.open){q('.outing-coins').textContent=number(state.coins);if(selection)q('.outing-buy').disabled=state.coins<M.PRICE}},15000);
  if(book.active!==previewFarm){switchFarmPreview(book.active);if(book.active==='milk')loadMilkBuildScene()}
  document.title=(SeaOnboarding?.profile?.name||'海')+' · '+name(previewFarm);rates.apple=snapshotRate('apple');rates.milk=snapshotRate('milk');persist();
- window.FactoryOuting={open,checkpoint,owned:()=>[...book.owned],getSummary:()=>({owned:[...book.owned],active:previewFarm,coins:state.coins,price:M.PRICE})};
+ window.FactoryOuting={open,checkpoint,owned:()=>[...book.owned],getSummary:()=>({mode:mapMode,publicCount:publicFeed.snapshot().factories.length,owned:[...book.owned],active:previewFarm,coins:state.coins,price:M.PRICE})};
 })();

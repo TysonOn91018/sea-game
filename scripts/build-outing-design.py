@@ -16,7 +16,7 @@ def emit(r,nodes,box,name):
   needed.update(refs)
  (dest/(name+'.svg')).write_text(E.tostring(out,encoding='unicode'))
 r=E.parse(base/'お出掛け.svg').getroot();g=list(r[0])
-for name,indices,box in [('hud',range(6,82),'0 0 402 60'),('map-back',range(82,85),'12 66 73 70'),('gesture',range(434,436),'163 779 75.2 75.2')]:emit(r,[g[i] for i in indices],box,name)
+for name,indices,box in [('hud',range(6,82),'0 0 402 60'),('map-back',range(82,85),'12 66 73 70'),('gesture',range(434,436),'163 779 75.2 75.2')]:emit(r,[g[i] for i in indices if name!='hud' or i not in {*range(18,21),*range(40,43),*range(65,68)}],box,name)
 # Each choice retains its original globe, stem, label paths and shadows.
 sets={'agriculture':('農業',{'coffee':(460,478,36.7,471.329,144.6),'cocoa':(478,501,231.311,471.329,128.6),'apple':(501,519,52.2,210.329,113.6),'strawberry':(519,557,238.811,210.329,113.6),'tea':(557,575,153.2,340.329,97.6)},(457,460)), 'livestock':('畜産業',{'milk':(457,543,236,471.36,119),'wool':(687,718,49,210.09,120),'honey':(543,687,231.523,210.09,128.6),'egg':(687,734,49,471.569,120),'pork':(734,763,142,339.09,120)},(763,766))}
 for sector,(file,items,head) in sets.items():
