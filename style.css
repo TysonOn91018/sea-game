@@ -2684,18 +2684,13 @@ html:lang(ja) .phone :is(.milk-sale-title,.milk-reward-title){visibility:visible
 .phone.farm-level-three:not(.milk-preview-active,.wardrobe-open) #residentCharacter{top:7.25%;height:90%}
 .phone.milk-preview-active.milk-resident-active[data-active-farm-level="3"]:not(.wardrobe-open) #residentCharacter{top:11.25%;height:90%}
 
-/* Independent audio sliders occupy the former sound buttons without changing the artwork below. */
-.settings-volume{position:absolute;top:27.8%;width:27%;height:12%;box-sizing:border-box;padding:1.3cqw 1.5cqw;border:1px solid #574b44;border-radius:3cqw;background:#fff9e9;color:#3b3936;display:flex;flex-direction:column;justify-content:space-around;gap:1cqw}
-.settings-volume-sfx{left:21.5%}.settings-volume-music{left:51.5%}
-.volume-caption{display:flex;align-items:center;gap:.7cqw;white-space:nowrap;font-size:2.9cqw;font-weight:700}
-.volume-caption img{width:6.5cqw;height:6.5cqw;object-fit:contain}.volume-caption output{margin-left:auto;font-size:2.6cqw;font-variant-numeric:tabular-nums}
-.settings-volume input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:6cqw;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
-.settings-volume input::-webkit-slider-runnable-track{height:1.2cqw;background:#aaa397;border:1px solid #574b44;border-radius:2cqw}
-.settings-volume input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:4.4cqw;height:4.4cqw;margin-top:-1.8cqw;border:1px solid #574b44;border-radius:50%;background:#ed91b6}
-.settings-volume input::-moz-range-track{height:1.2cqw;background:#aaa397;border:1px solid #574b44;border-radius:2cqw}
-.settings-volume input::-moz-range-thumb{width:4.4cqw;height:4.4cqw;border:1px solid #574b44;border-radius:50%;background:#ed91b6}
-.settings-volume input:focus-visible{outline:2px solid #269cce;outline-offset:2px;border-radius:2cqw}
-.settings-volume{left:21.5%;width:57%;height:5.8%;padding:.5cqw 1.5cqw;gap:0}
-.settings-volume-sfx{top:27.5%}.settings-volume-music{top:34%}
-.volume-caption{font-size:3.4cqw}.volume-caption img{width:5cqw;height:5cqw}.volume-caption output{font-size:3.1cqw}
-.settings-volume input{height:3.8cqw;min-height:0}
+/* Slider artwork follows Settings (Sound Bar).svg; native ranges retain touch and keyboard access. */
+.settings-volume{position:absolute;left:15.3%;width:67.66%;height:6.3%;padding:0;border:0;background:transparent;display:block;--volume-fill:#FFB8DF;--volume-position:100%;--volume-knob:url('img/svg/settings-sfx-knob.svg?v=1.0.373')}
+.settings-volume-sfx{top:27.23%}.settings-volume-music{top:33.07%;--volume-fill:#FFF4A6;--volume-position:21%;--volume-knob:url('img/svg/settings-music-knob.svg?v=1.0.373')}
+.volume-caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.settings-volume input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:100%;padding:0;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;border:0;overflow:visible}
+.settings-volume input::-webkit-slider-runnable-track{height:6.2cqw;border:1px solid black;border-radius:5cqw;background:linear-gradient(to right,var(--volume-fill) 0 var(--volume-position),#d9d9d9 var(--volume-position) 100%);box-shadow:0 0 0 1cqw white}
+.settings-volume input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14.68cqw;height:13.68cqw;margin-top:-4cqw;border:0;border-radius:50%;background:var(--volume-knob) center/contain no-repeat;box-shadow:none}
+.settings-volume input::-moz-range-track{height:6.2cqw;border:1px solid black;border-radius:5cqw;background:linear-gradient(to right,var(--volume-fill) 0 var(--volume-position),#d9d9d9 var(--volume-position) 100%);box-shadow:0 0 0 1cqw white}
+.settings-volume input::-moz-range-thumb{width:14.68cqw;height:13.68cqw;border:0;border-radius:50%;background:var(--volume-knob) center/contain no-repeat;box-shadow:none}
+.settings-volume input:focus-visible{outline:2px solid #269cce;outline-offset:1cqw;border-radius:7cqw}
