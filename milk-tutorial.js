@@ -51,6 +51,7 @@ window.MilkTutorial=(()=>{
   data.claimedMissions??=[];data.unlockedOutfits??=[];
   if(data.reward&&!data.claimedMissions.includes('hire'))data.claimedMissions.push('hire');
   if(data.buildReward&&!data.claimedMissions.includes('build'))data.claimedMissions.push('build');
+  window.FactoryOutingWallet?.attach(data);
   return data;
  }
  function step(){return progress().step}
