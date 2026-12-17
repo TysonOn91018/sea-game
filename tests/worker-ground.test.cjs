@@ -9,10 +9,10 @@ for(const parentTop of [0,75]){
  const shadow={style:{}};
  const wrap={style:{},parentElement:{getBoundingClientRect:()=>({top:parentTop})},querySelector:()=>shadow};
  const resident={getBoundingClientRect:()=>({top:320,width:186,height:405})};
- const ctx={$:id=>id==='residentCharacter'?resident:{},getComputedStyle:()=>({top:'227.6px'})};
+ const ctx={$:id=>id==='residentCharacter'?resident:{getBoundingClientRect:()=>({top:320})},getComputedStyle:()=>({top:'227.6px',height:'19.44px'})};
  vm.createContext(ctx);vm.runInContext(fn,ctx);ctx.sizeRecruitWorker(wrap);
  assert.equal(parseFloat(wrap.style.top)+parentTop,320);
  assert.equal(wrap.style.width,'186px');assert.equal(wrap.style.height,'405px');
- assert.equal(shadow.style.top,'227.6px');
+ assert.ok(Math.abs(parseFloat(shadow.style.top)-227.6)<1e-8);
 }
 console.log('Worker rigs and shadows share the resident ground in both parent coordinate spaces.');
