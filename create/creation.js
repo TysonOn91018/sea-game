@@ -26,7 +26,7 @@
     art.src=base+file;
     const stem=file.split('?')[0].replace(/\.svg$/,'');
     const scene=({'confirm-personal':'4','last-personal':'last'})[stem]||stem;
-    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.379.2"),url("${base}${scene}-edge-right.png?v=1.0.379.2")`;
+    backdrop.style.backgroundImage=`url("${base}${scene}-edge-left.png?v=1.0.380.2"),url("${base}${scene}-edge-right.png?v=1.0.380.2")`;
   }
   function render(){
     cancelAnimationFrame(previewFrame);previewFrame=0;
@@ -43,17 +43,17 @@
         button('ストーリーに戻る',24,930,180,65,()=>window.transitionScene(()=>{section.hidden=true;document.querySelector('.story').hidden=false;})).textContent='戻る';
       }
     }else if(stage==='confirm'){
-      picture('confirm-personal.svg?v=1.0.379');copy(`「${name}」で決定しますか？`,396,420,575,100,'cream');
-      const back=button('戻って変更する',405,515,292,84,()=>go('name'));back.innerHTML='<img src="assets/creation/name-button-back.svg?v=1.0.379" alt="">';back.classList.add('confirmation-action','confirmation-back');
+      picture('confirm-personal.svg?v=1.0.380');copy(`「${name}」で決定しますか？`,396,420,575,100,'cream');
+      const back=button('戻って変更する',405,515,292,84,()=>go('name'));back.innerHTML='<img src="assets/creation/name-button-back.svg?v=1.0.380" alt="">';back.classList.add('confirmation-action','confirmation-back');
       const confirm=button('この名前で決定',703,515,258,84,()=>{
         const destination=nameReturnStage||'greeting';nameReturnStage=null;
         try{const saved=JSON.parse(localStorage.getItem('fishman-profile'));if(saved){saved.name=name;localStorage.setItem('fishman-profile',JSON.stringify(saved));}}catch{}
         go(destination);
-      });confirm.innerHTML='<img src="assets/creation/name-button-confirm.svg?v=1.0.379" alt="">';confirm.classList.add('confirmation-action','confirmation-confirm');
+      });confirm.innerHTML='<img src="assets/creation/name-button-confirm.svg?v=1.0.380" alt="">';confirm.classList.add('confirmation-action','confirmation-confirm');
     }else if(stage==='greeting'){
       picture('5.svg');copy(`${name}、よろしくね！`,388,82,570,66,'cream');button('次は見た目を決める',334,52.5,698,163,()=>go('editor')).classList.add('dialogue-hit');
     }else if(stage==='editor'){
-      picture('editor.svg?v=1.0.379');namedHeader();
+      picture('editor.svg?v=1.0.380');namedHeader();
       const character=document.createElement('div');character.className='creation-character group-character';character.setAttribute('aria-label','魚人のプレビュー');point(character,515,240,340,530);controls.append(character);
       const update=()=>{if(previewFrame)return;previewFrame=requestAnimationFrame(()=>{previewFrame=0;if(character.isConnected&&api()?.ready()){api().body(sizes);const delta=(sizes[0]-1)/.2,height=530+delta*(delta<0?80:130);point(character,515,770-height,340,height);character.innerHTML=api().snapshot();}});};
       const categories=[['suit','セット'],['skin','肌'],['helmet','帽子'],['neck','首'],['shirt','トップス'],['outerwear','アウター'],['pants','ボトムス'],['gloves','手袋'],['cape','背中'],['shoes','靴']];
@@ -105,7 +105,7 @@
       }
       button('業種の選択に戻る',54,890,190,86,()=>go('sector'));
     }else if(stage==='done'){
-      picture('last-personal.svg?v=1.0.379');
+      picture('last-personal.svg?v=1.0.380');
       const character=document.createElement('div');character.className='creation-character group-character completion-character';character.setAttribute('aria-label','完成した魚人のプレビュー');
       const height=400+(sizes[0]-1)/.2*60;point(character,30,940-height,310,height);
       if(api()?.ready()){api().body(sizes);character.innerHTML=api().snapshot();}controls.append(character);
