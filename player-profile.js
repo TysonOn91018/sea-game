@@ -5,7 +5,7 @@
  const message=document.getElementById('playerNameMessage'),cancel=document.getElementById('cancelPlayerName');
  function savedName(){try{return localStorage.getItem(KEY)?.trim().slice(0,24)||''}catch{return ''}}
  function open(){input.value=savedName();cancel.hidden=!input.value;message.textContent='';if(!dialog.open)dialog.showModal()}
- document.getElementById('editPlayerName').onclick=()=>{document.getElementById('settingsDialog').close();open()};
+ const renameButton=document.getElementById('editPlayerName');if(renameButton)renameButton.onclick=()=>{document.getElementById('settingsDialog').close();open()};
  cancel.onclick=()=>dialog.close();
  dialog.addEventListener('cancel',event=>{if(!savedName())event.preventDefault()});
  document.getElementById('playerNameForm').onsubmit=event=>{
