@@ -5,7 +5,6 @@
  const returnToGame=()=>location.replace('../index.html?skipCreate=1');
  if(replay){
   document.title='海発 KAIHATSU｜ストーリー';
-  const back=document.createElement('button');back.className='story-return-game';back.textContent='工場に戻る';back.onclick=returnToGame;document.body.append(back);
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const chapters=[],visible=new Set();let scheduled=false;
@@ -26,7 +25,7 @@
  story.setAttribute('aria-label','海発のものがたり。下にスクロールして読む');
  for(let index=0;index<(replay?7:8);index++){
   const chapter=document.createElement('article');chapter.className='story-chapter';chapter.id=`story-chapter-${index}`;chapter.setAttribute('aria-label',titles[index]);
-  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.382`;
+  const frame=template.cloneNode(true);frame.removeAttribute('id');frame.dataset.page=index;frame.classList.add('story-reading-frame');frame.style.setProperty('--page',index);frame.querySelector('.story-art').src=`assets/story-chapter-${index}.svg?v=1.0.383`;
   for(const node of frame.querySelectorAll('[id]'))node.removeAttribute('id');
   frame.querySelector('.advance-hit')?.remove();frame.querySelector('.story-swipe-hint')?.remove();
   for(const [selector,owner] of layers)if(index!==owner)frame.querySelectorAll(selector).forEach(node=>node.remove());
@@ -47,7 +46,7 @@
   frame.querySelectorAll('img').forEach(img=>{img.draggable=false;img.loading=index<2?'eager':'lazy';img.decoding='async';});
   if(index===0){
    frame.querySelector('.story-button-hit').onclick=()=>{frame.querySelector('.story-read-hint')?.remove();reader.play();};
-   const skip=document.createElement('button');skip.type='button';skip.className='home-skip-button';skip.setAttribute('aria-label','ストーリーをスキップして魚人をつくる');skip.innerHTML='<span class="home-skip-label">ストーリーを<strong>スキップ</strong>してはじめる</span><span class="home-skip-arrow" aria-hidden="true"></span>';skip.onclick=()=>{reader.stop();if(replay)returnToGame();else window.openCreation();};if(replay){skip.setAttribute('aria-label','工場に戻る');skip.querySelector('.home-skip-label').textContent='工場に戻る';}frame.append(skip);
+   const skip=document.createElement('button');skip.type='button';skip.className='home-skip-button';skip.setAttribute('aria-label','ストーリーをスキップして魚人をつくる');skip.innerHTML='<span class="home-skip-label">ストーリーを<strong>スキップ</strong>してはじめる</span><span class="home-skip-arrow" aria-hidden="true"></span>';skip.onclick=()=>{reader.stop();if(replay)returnToGame();else window.openCreation();};if(replay){skip.classList.add('replay-return');skip.setAttribute('aria-label','工場に戻る');skip.querySelector('.home-skip-label').textContent='工場に戻る';}frame.append(skip);
    const hint=document.createElement('p');hint.className='story-read-hint';hint.textContent='STORYを押すと、ゆっくり自動で読み進めます';frame.append(hint);
   }else frame.querySelectorAll('.story-button-hit').forEach(node=>node.remove());
   if(index===7)frame.querySelector('.start-hit').onclick=()=>{reader.stop();window.openCreation();};
