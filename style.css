@@ -2694,3 +2694,5 @@ html:lang(ja) .phone :is(.milk-sale-title,.milk-reward-title){visibility:visible
 .settings-volume input::-moz-range-track{height:6.2cqw;border:1px solid black;border-radius:5cqw;background:linear-gradient(to right,var(--volume-fill) 0 var(--volume-position),#d9d9d9 var(--volume-position) 100%);box-shadow:0 0 0 1cqw white}
 .settings-volume input::-moz-range-thumb{width:14.68cqw;height:13.68cqw;border:0;border-radius:50%;background:var(--volume-knob) center/contain no-repeat;box-shadow:none}
 .settings-volume input:focus-visible{outline:2px solid #269cce;outline-offset:1cqw;border-radius:7cqw}
+
+.settings-story{cursor:pointer}

@@ -318,3 +318,5 @@
 
 /* Match the SVG sidebar silhouette and hide the original static tab artwork. */
 .group-tabs{background:transparent;border-radius:1.52cqw 0 0 1.52cqw;clip-path:inset(0 round 1.52cqw 0 0 1.52cqw)}
+
+.story-return-game{position:fixed;right:16px;top:16px;z-index:100;padding:10px 20px;border:1px solid #594e39;border-radius:30px;background:#fffbd5;color:#392f29;font:700 16px sans-serif;cursor:pointer}
