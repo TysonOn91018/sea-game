@@ -44,7 +44,7 @@
    if(wardrobeOpen)showWardrobe(false);
    switchFarmPreview(id);if(id==='milk')loadMilkBuildScene();
   }
-  book.active=id;persist();close();document.title=(SeaOnboarding?.profile?.name||'海')+' · '+name(id);render();MilkTutorial.render();
+  book.active=id;persist();close();updatePageTitle();render();MilkTutorial.render();
  }
  function buy(id){
   if(busy)return;busy=true;
@@ -60,8 +60,8 @@
  }
  function switchToPurchased(id){busy=false;switchTo(id)}
  const dialog=document.createElement('dialog');dialog.className='outing-dialog';dialog.id='outingDialog';dialog.setAttribute('data-translated','');
- dialog.innerHTML='<div class="outing-screen"><header class="outing-hud"><img class="outing-hud-art" src="img/outing/hud.svg" alt=""><img class="outing-coin-art" src="img/svg/level-one-coin.svg" alt=""><span class="outing-level"></span><span class="outing-coins"></span><span class="outing-stock"></span><button class="outing-settings" aria-label="Settings">⚙</button></header><button class="outing-return"></button><nav class="outing-nav"><button class="outing-add"><img src="img/outing/add.svg" alt=""><span></span></button><button class="outing-mine"><img src="img/outing/mine.svg" alt=""><span></span></button></nav><div class="outing-map" tabindex="0"></div><p class="outing-hint"></p><div class="outing-map-status" role="status"></div><button class="outing-retry" hidden></button><section class="outing-picker" hidden><h2></h2><div class="outing-sector-options"></div><div class="outing-factory-options"></div><p class="outing-price"></p><p class="outing-status" role="status"></p><button class="outing-buy"></button><button class="outing-picker-back"></button></section></div>';
- document.body.append(dialog);const q=s=>dialog.querySelector(s),map=q('.outing-map'),picker=q('.outing-picker'),status=q('.outing-status');let selection=null,pickerPage='sector',mapMode='all';
+ dialog.innerHTML='<div class="outing-screen"><header class="outing-hud"><img class="outing-hud-art" src="img/outing/hud.svg" alt=""><img class="outing-coin-art" src="img/svg/level-one-coin.svg" alt=""><span class="outing-level"></span><span class="outing-coins"></span><span class="outing-stock"></span></header><button class="outing-return"></button><nav class="outing-nav"><button class="outing-add"><img src="img/outing/add.svg" alt=""><span></span></button><button class="outing-mine"><img src="img/outing/mine.svg" alt=""><span></span></button></nav><div class="outing-map" tabindex="0"></div><p class="outing-hint"></p><div class="outing-map-status" role="status"></div><button class="outing-retry" hidden></button><section class="outing-picker" hidden><h2></h2><div class="outing-sector-options"></div><div class="outing-factory-options"></div><p class="outing-price"></p><p class="outing-status" role="status"></p><button class="outing-buy"></button><button class="outing-picker-back"></button></section></div>';
+ document.body.append(dialog);settingsDialogObserver.observe(dialog,{attributes:true,attributeFilter:['open']});const q=s=>dialog.querySelector(s),map=q('.outing-map'),picker=q('.outing-picker'),status=q('.outing-status');let selection=null,pickerPage='sector',mapMode='all';
  const publicFeed=OutingPublic.create(handlers=>{if(!window.factoryCloud?.configured)throw Error('Cloud unavailable');return factoryCloud.subscribe(handlers)},()=>{if(dialog.open&&mapMode==='all')paint()});
  const button=(label,action,cls)=>{const b=document.createElement('button');b.type='button';b.className=cls||'';b.textContent=label;b.onclick=action;return b};
  function product(id,level=1){return id}
@@ -104,10 +104,11 @@
   }
  }
  function dismissPicker(){picker.hidden=true;map.inert=false;q('.outing-nav').inert=false;q('.outing-return').disabled=false;q('.outing-add').setAttribute('aria-expanded','false')}
- function close(){publicFeed.stop();dialog.close();dismissPicker()}
- function open(){if(wardrobeOpen)showWardrobe(false);checkpoint();mapMode='all';paint();dismissPicker();dialog.setAttribute('aria-label',t('outing'));dialog.showModal();q('.outing-return').focus();publicFeed.start()}
- q('.outing-return').onclick=close;q('.outing-settings').onclick=()=>document.querySelector('.settings').click();q('.outing-add').onclick=()=>showPicker();q('.outing-mine').onclick=()=>{dismissPicker();mapMode=mapMode==='all'?'mine':'all';if(mapMode==='mine')publicFeed.stop();paint();map.scrollTo({left:0,behavior:'smooth'});if(mapMode==='all')publicFeed.start()};q('.outing-retry').onclick=()=>publicFeed.start();q('.outing-picker-back').onclick=()=>pickerPage==='sector'?dismissPicker():showPicker();q('.outing-buy').onclick=()=>{if(selection)buy(selection)};
- dialog.addEventListener('cancel',()=>{publicFeed.stop();dismissPicker()});
+ function updatePageTitle(){document.title='海発 KAIHATSU｜'+(dialog.open?t('outing'):name(previewFarm))}
+ function close(){publicFeed.stop();dialog.close();dismissPicker();syncSettingsLauncher();updatePageTitle()}
+ function open(){if(wardrobeOpen)showWardrobe(false);checkpoint();mapMode='all';paint();dismissPicker();dialog.setAttribute('aria-label',t('outing'));dialog.showModal();syncSettingsLauncher();updatePageTitle();q('.outing-return').focus();publicFeed.start()}
+ q('.outing-return').onclick=close;q('.outing-add').onclick=()=>showPicker();q('.outing-mine').onclick=()=>{dismissPicker();mapMode=mapMode==='all'?'mine':'all';if(mapMode==='mine')publicFeed.stop();paint();map.scrollTo({left:0,behavior:'smooth'});if(mapMode==='all')publicFeed.start()};q('.outing-retry').onclick=()=>publicFeed.start();q('.outing-picker-back').onclick=()=>pickerPage==='sector'?dismissPicker():showPicker();q('.outing-buy').onclick=()=>{if(selection)buy(selection)};
+ dialog.addEventListener('cancel',()=>{publicFeed.stop();dismissPicker()});dialog.addEventListener('close',()=>{syncSettingsLauncher();updatePageTitle()});window.addEventListener('factory-player-name-changed',updatePageTitle);
  const launch=document.createElement('button');launch.className='outing-construction-entry';launch.type='button';launch.innerHTML='<img src="img/svg/dairy-submarine.svg" alt="">';launch.onclick=open;document.querySelector('.phone').append(launch);
  function syncEntry(){launch.setAttribute('aria-label',t('outing'));const native=previewFarm==='apple'?$('openShop'):document.querySelector((milkBuild.previewLevel||1)>1?'.dairy-outdoor':'.milk-outdoor-entry');launch.hidden=wardrobeOpen||!!native?.getClientRects().length;for(const e of document.querySelectorAll('#openShop,#wardrobeOutdoor'))e.setAttribute('aria-label',t('outing'))}
  syncEntry();setInterval(syncEntry,1000);
@@ -118,6 +119,6 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint();foreground=!document.hidden;clocks.apple=clocks.milk=Date.now()});window.addEventListener('pagehide',checkpoint);
  setInterval(()=>{checkpoint();if(dialog.open){q('.outing-coins').textContent=number(state.coins);if(selection)q('.outing-buy').disabled=state.coins<M.PRICE}},15000);
  if(book.active!==previewFarm){switchFarmPreview(book.active);if(book.active==='milk')loadMilkBuildScene()}
- document.title=(SeaOnboarding?.profile?.name||'海')+' · '+name(previewFarm);rates.apple=snapshotRate('apple');rates.milk=snapshotRate('milk');persist();
+ updatePageTitle();rates.apple=snapshotRate('apple');rates.milk=snapshotRate('milk');persist();
  window.FactoryOuting={open,checkpoint,owned:()=>[...book.owned],getSummary:()=>({mode:mapMode,publicCount:publicFeed.snapshot().factories.length,owned:[...book.owned],active:previewFarm,coins:state.coins,price:M.PRICE})};
 })();

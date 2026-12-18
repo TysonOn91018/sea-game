@@ -8,3 +8,6 @@
 /* Live values have no fill: the unmodified rounded SVG fields supply the background. */
 .outing-hud .outing-level,.outing-hud .outing-coins,.outing-hud .outing-stock{background:transparent!important}
 .outing-map-canvas{position:relative;height:100%;min-width:100%}.outing-screen[data-map-mode=all] .outing-name{background:#639fcf}.outing-screen[data-map-mode=all] .outing-owned-factory:nth-child(3n) .outing-name{background:#d78cc9}.outing-screen[data-map-mode=all] article.outing-owned-factory{cursor:default}.outing-mine[aria-pressed=false]{opacity:.7}.outing-mine[aria-pressed=true]{opacity:1}.outing-map-status{position:absolute;top:16%;left:4%;right:20%;font-size:2.8cqw;color:#254b61;pointer-events:none}.outing-map-status:empty{display:none}.outing-retry{position:absolute;top:20%;left:6%;z-index:3;border:1px solid #254b61;border-radius:4cqw;background:#fff9da;color:#254b61;padding:1cqw 3cqw;font-size:3cqw;cursor:pointer}.outing-retry[hidden]{display:none}
+
+/* Match the main game's outlined HUD numbers without covering the vector fields. */
+.outing-hud>span{color:#fff;-webkit-text-fill-color:#fff;-webkit-text-stroke:.32cqw #171717;paint-order:stroke fill;font-weight:900;text-shadow:none}
